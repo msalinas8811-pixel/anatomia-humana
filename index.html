@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e0809">
+<title>Anatomía 3D: cuerpo humano</title>
+<meta name="claude:search" content="App de anatomía humana en 3D para celular y computadora: un cuerpo translúcido con esqueleto y órganos que se tocan para abrir el corazón, los pulmones, el cerebro y los riñones en vistas detalladas y animadas. El corazón late con flujo de sangre, los pulmones respiran, el cerebro muestra señales nerviosas y el riñón filtra la sangre. Incluye un módulo de ginecología (ciclo menstrual, fecundación, embarazo, enfermedades y estudios) y exámenes de opción múltiple que se generan al azar con código para compartir. Es un atlas anatómico interactivo.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Atlas de anatomía humana en 3D: cuerpo, corazón, pulmones, cerebro, riñones, ginecología y exámenes generados al azar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0809;--surf:rgba(26,15,17,.8);--surf2:#170d0f;--line:rgba(255,222,216,.1);--line2:rgba(255,222,216,.18);--ink:#f7eeec;--mute:#c9b0ad;--red:#e5484d;--blue:#6680f5;--gold:#f1c27a;--ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1);--rail:92px;--panel:392px;--nav-h:64px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform 140ms var(--ease-out),background-color 180ms ease,border-color 180ms ease,color 180ms ease}
+button:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.skip{position:fixed;left:12px;top:-60px;z-index:99;padding:10px 14px;border-radius:10px;background:var(--ink);color:#170d0f;font-weight:700;transition:transform 200ms var(--ease-out)}
+.skip:focus{transform:translateY(72px)}
+body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-brain) .mbr,body:not(.m-kidneys) .mk,body:not(.m-gyn) .mg,body.m-body .md{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:1ms!important}}
+</style>
+</head>
+<body class="m-body">
+<a class="skip" href="#panel">Ir a la información</a>
+<div id="app">
+
+<style>
+#app{position:fixed;inset:0;display:grid;grid-template-columns:var(--rail) minmax(0,1fr) var(--panel)}
+#rail{display:flex;flex-direction:column;align-items:stretch;padding:16px 10px;background:#110a0b;border-right:1px solid var(--line);z-index:30}
+.brand{display:grid;place-items:center;gap:6px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:radial-gradient(circle at 30% 25%,#ff7a7e,#b3242b 70%);box-shadow:0 6px 20px rgba(229,72,77,.35)}
+.mark svg{width:24px;height:24px}
+.brand small{font-size:11px;font-weight:700;color:var(--mute)}
+.navlist{position:relative;display:flex;flex-direction:column;gap:6px;margin-top:16px}
+#navInd{position:absolute;left:0;top:0;border-radius:16px;background:rgba(229,72,77,.16);box-shadow:inset 0 0 0 1px rgba(229,72,77,.5);transition:transform 340ms var(--ease-out),width 340ms var(--ease-out),height 340ms var(--ease-out);pointer-events:none}
+.nav{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:68px;padding:8px 4px;border:0;border-radius:16px;background:transparent;color:var(--mute);font-size:12px;font-weight:600}
+.nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform 340ms var(--ease-out)}
+.nav.on{color:var(--ink)}
+.nav.on svg{color:#ff8a8e;transform:translateY(-1px)}
+@media (hover:hover) and (pointer:fine){.nav:hover{color:var(--ink)}}
+</style>
+<nav id="rail" aria-label="Órganos">
+  <div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><path d="M12 8v7M8 10l4-1.6 4 1.6M9.5 21l2.5-6 2.5 6"/></svg></span><small>Anatomía 3D</small></div>
+  <div class="navlist">
+    <span id="navInd" aria-hidden="true"></span>
+    <button class="nav on" id="chipBody"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.6" r="2.2"/><path d="M12 7.6v7.2M7.5 9.8 12 8.3l4.5 1.5M9.4 21l2.6-6.2 2.6 6.2"/></svg>Cuerpo</button>
+    <button class="nav" id="chipHeart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.2-4.4-7.2-10.2A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.2 2.7c0 5.8-7.2 10.2-7.2 10.2z"/><path d="M10 6.8V3.5M14.2 7.2V3.5"/></svg>Corazón</button>
+    <button class="nav" id="chipLungs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8.5M12 9.5c-1.2 0-2.4 1-2.4 1M12 9.5c1.2 0 2.4 1 2.4 1"/><path d="M9.6 7.2C6.6 7.2 4 12 4 17c0 2 1.2 3 2.8 2.6l3.2-1V10.4"/><path d="M14.4 7.2c3 0 5.6 4.8 5.6 9.8 0 2-1.2 3-2.8 2.6l-3.2-1V10.4"/></svg>Pulmones</button>
+    <button class="nav" id="chipBrain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.6A3 3 0 0 0 6.3 6.8a3 3 0 0 0-2 5 3 3 0 0 0 1.9 5A3.2 3.2 0 0 0 12 18.6z"/><path d="M12 5.6a3 3 0 0 1 5.7 1.2 3 3 0 0 1 2 5 3 3 0 0 1-1.9 5 3.2 3.2 0 0 1-5.8 1.8"/><path d="M12 5.6v13M8.4 10.2c1.2 0 2 .7 2 1.8M15.6 13.8c-1.2 0-2-.7-2-1.8"/></svg>Cerebro</button>
+    <button class="nav" id="chipKid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 4C5.6 4 4 7.4 4 11.4S5.6 19.6 8.6 19.6c2 0 2.6-1.7 2-3.3-.5-1.4-1.6-2.4-1.6-3.9s1.1-2.4 1.6-3.8C11.2 6.9 10.6 4 8.6 4z"/><path d="M15.4 4c3 0 4.6 3.4 4.6 7.4s-1.6 8.2-4.6 8.2c-2 0-2.6-1.7-2-3.3.5-1.4 1.6-2.4 1.6-3.9s-1.1-2.4-1.6-3.8C12.8 6.9 13.4 4 15.4 4z"/></svg>Riñones</button>
+    <button class="nav" id="chipGyn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7.5c0-1.5 1.8-2.3 4-2.3s4 .8 4 2.3c0 3-1.6 5.6-2.4 7.1V19h-3.2v-4.4C9.6 13.1 8 10.5 8 7.5z"/><path d="M8.2 7.2C6.6 6.6 5 7.4 4.4 9M15.8 7.2c1.6-.6 3.2.2 3.8 1.8"/><circle cx="3.9" cy="10.6" r="1.4"/><circle cx="20.1" cy="10.6" r="1.4"/></svg>Gineco</button>
+    <button class="nav navx" id="chipExam" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 3.5V5h6V3.5M8.5 10.5l1.5 1.5 3-3M8.5 16h7"/></svg>Examen</button>
+  </div>
+</nav>
+
+<style>
+#stage{position:relative;overflow:hidden;background:radial-gradient(110% 90% at 50% 42%,#3d161a 0,#1b0c0e 46%,#0e0809 82%)}
+#stage canvas{display:block;touch-action:none}
+#loading{position:absolute;inset:0;z-index:5;display:grid;place-items:center;align-content:center;gap:14px;background:var(--bg);color:var(--mute);font-weight:600;transition:opacity 420ms ease}
+#loading.done{opacity:0;pointer-events:none}
+.pulse{width:46px;height:46px;border-radius:50%;background:var(--red);animation:beat 1s var(--ease-out) infinite}
+@keyframes beat{0%,100%{transform:scale(.85);opacity:.6}20%{transform:scale(1);opacity:1}40%{transform:scale(.9)}55%{transform:scale(.97)}}
+#labels{position:absolute;inset:0;pointer-events:none;transition:opacity 200ms ease}
+.lbl{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:600;white-space:nowrap;padding:4px 9px;border-radius:8px;background:rgba(14,8,9,.78);border:1px solid var(--line2);backdrop-filter:blur(6px)}
+.lbl.r{transform:translate(0,-50%)}.lbl.l{transform:translate(-100%,-50%)}
+.lbl.v{border-color:rgba(241,194,122,.6);color:var(--gold)}
+.top{position:absolute;top:18px;left:22px;right:22px;z-index:3;display:flex;align-items:center;gap:12px;pointer-events:none}
+.top>*{pointer-events:auto}
+#modeTitle{margin:0;font-size:clamp(24px,2.6vw,34px);line-height:1.05;font-weight:800;letter-spacing:-.015em}
+.hint{margin:0 0 0 auto;font-size:13px;color:var(--mute)}
+#back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px;border-radius:12px;border:1px solid var(--line2);background:var(--surf);backdrop-filter:blur(12px);font-size:14px;font-weight:600}
+#back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tools{position:absolute;left:50%;bottom:22px;z-index:3;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:5px;border-radius:18px;background:var(--surf);border:1px solid var(--line2);backdrop-filter:blur(16px);box-shadow:0 12px 40px rgba(0,0,0,.35);max-width:calc(100% - 32px);overflow-x:auto;scrollbar-width:none}
+.tools::-webkit-scrollbar{display:none}
+.tools button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:13px;background:transparent;color:var(--mute);font-size:14px;font-weight:600}
+.tools button[aria-pressed=true]{background:rgba(255,255,255,.09);color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;background:#5e4a48;transition:background-color 180ms ease,box-shadow 180ms ease}
+.tools button[aria-pressed=true] .dot{background:var(--red);box-shadow:0 0 0 3px rgba(229,72,77,.22)}
+.bpm{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;font-size:14px;color:var(--mute)}
+.bpm input{width:96px;accent-color:var(--red)}
+.bpm b{min-width:2.2ch;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+#exitStereo{display:none;position:absolute;top:12px;right:12px;z-index:6;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:var(--surf)}
+#stage.stereo{position:fixed;inset:0;z-index:60}
+#stage.stereo .tools,#stage.stereo #labels,#stage.stereo .top{display:none}
+#stage.stereo #exitStereo{display:block}
+</style>
+<main id="stage" aria-label="Modelo 3D interactivo">
+  <div id="loading" role="status"><div class="pulse"></div>Preparando el modelo 3D…</div>
+  <div id="labels"></div>
+  <div class="top">
+    <button id="back" class="md"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Cuerpo</button>
+    <h1 id="modeTitle">Cuerpo humano</h1>
+    <p class="hint">Arrastra para girar, pellizca para acercar, toca una parte</p>
+  </div>
+  <button id="exitStereo">Salir del visor</button>
+  <div class="tools" role="toolbar" aria-label="Opciones de la vista">
+    <button id="tSkin" class="mb" aria-pressed="true"><span class="dot"></span>Piel</button>
+    <button id="tBone" class="mb" aria-pressed="true"><span class="dot"></span>Esqueleto</button>
+    <button id="tBeat" class="mh" aria-pressed="true"><span class="dot"></span>Latido</button>
+    <button id="tFlow" class="mh" aria-pressed="true"><span class="dot"></span>Flujo de sangre</button>
+    <button id="tBreath" class="ml" aria-pressed="true"><span class="dot"></span>Respiración</button>
+    <button id="tAir" class="ml" aria-pressed="true"><span class="dot"></span>Flujo de aire</button>
+    <button id="tSignal" class="mbr" aria-pressed="true"><span class="dot"></span>Señales nerviosas</button>
+    <button id="tLobes" class="mbr" aria-pressed="false"><span class="dot"></span>Lóbulos en color</button>
+    <button id="tFilter" class="mk" aria-pressed="true"><span class="dot"></span>Filtrado</button>
+    <button id="tPlay" class="mg" aria-pressed="true"><span class="dot"></span>Animación</button>
+    <button id="tCut" class="md" aria-pressed="false"><span class="dot"></span>Ver por dentro</button>
+    <button id="tLbl" aria-pressed="true"><span class="dot"></span>Nombres</button>
+    <label class="bpm mh">Ritmo <input id="bpm" type="range" min="40" max="160" value="70" aria-label="Latidos por minuto"> <b id="bpmV">70</b> lpm</label>
+    <label class="bpm ml">Ritmo <input id="rpm" type="range" min="6" max="40" value="14" aria-label="Respiraciones por minuto"> <b id="rpmV">14</b> resp/min</label>
+  </div>
+</main>
+
+<style>
+#panel{background:var(--surf2);border-left:1px solid var(--line);overflow-y:auto;overscroll-behavior:contain;padding:24px 22px 36px;z-index:20}
+.grab{display:none}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--mute)}
+.tag.o2{background:rgba(229,72,77,.18);color:#ffb3b6}.tag.co2{background:rgba(102,128,245,.2);color:#c4cfff}.tag.v{background:rgba(241,194,122,.16);color:var(--gold)}
+#infoName{margin:10px 0 8px;font-size:clamp(26px,2.2vw,32px);line-height:1.08;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+#infoTxt{margin:0 0 10px;max-width:62ch}
+#facts{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+#facts li{margin:3px 0}
+#infoGo{display:none}
+#panel h3{margin:26px 0 10px;font-size:14px;font-weight:700;color:var(--mute)}
+.olist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.olist button{min-height:46px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02);text-align:left;font-size:14px;font-weight:600}
+.olist button.big{grid-column:1/-1;border-color:rgba(229,72,77,.45);background:linear-gradient(90deg,rgba(229,72,77,.22),rgba(229,72,77,.06))}
+.olist button.on{border-color:var(--red)}
+.steps{display:grid;gap:8px}
+.steps button{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;min-height:48px;padding:11px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02);text-align:left}
+.steps button.on{border-color:var(--red);background:rgba(229,72,77,.1)}
+.steps i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-style:normal;font-weight:800;font-size:13px;color:#170d0f}
+.steps b{display:block;font-size:14px}.steps span{font-size:13px;color:var(--mute)}
+.steps button,.olist button{animation:rise 360ms var(--ease-out) both}
+.steps button:nth-child(2),.olist button:nth-child(2){animation-delay:40ms}.steps button:nth-child(3),.olist button:nth-child(3){animation-delay:80ms}
+.steps button:nth-child(4),.olist button:nth-child(4){animation-delay:120ms}.steps button:nth-child(5),.olist button:nth-child(5){animation-delay:160ms}
+.steps button:nth-child(n+6),.olist button:nth-child(n+6){animation-delay:200ms}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:50%;background:var(--red)}
+.legend .b::before{background:var(--blue)}.legend .o::before{background:#6fe0ff}.legend .g::before{background:#9a90a4}.legend .y::before{background:#ffd23a}.legend .s::before{background:#ffb640}
+.legend .f::before{background:#86a8ff}.legend .p::before{background:#ffd36e}.legend .t::before{background:#86dc92}.legend .c::before{background:#ff96a6}
+.vr{display:grid;gap:8px}
+.vr button{min-height:48px;border-radius:14px;border:0;background:var(--red);font-weight:700}
+.vr button.alt{background:transparent;border:1px solid var(--line2)}
+.vr p{margin:0 0 6px;font-size:13px;color:var(--mute)}
+@media (hover:hover) and (pointer:fine){.olist button:hover,.steps button:hover{border-color:var(--line2);background:rgba(255,255,255,.05)}}
+</style>
+<aside id="panel" tabindex="-1" aria-label="Información">
+  <div class="grab" id="grab" role="button" tabindex="0" aria-label="Mostrar u ocultar la información"><span></span></div>
+  <div class="mg gtabs" id="gTabs" role="tablist" aria-label="Secciones de ginecología">
+    <button role="tab" data-t="anat" aria-selected="true">Anatomía</button><button role="tab" data-t="ciclo" aria-selected="false" tabindex="-1">Ciclo</button><button role="tab" data-t="fec" aria-selected="false" tabindex="-1">Fecundación</button><button role="tab" data-t="emb" aria-selected="false" tabindex="-1">Embarazo</button><button role="tab" data-t="pat" aria-selected="false" tabindex="-1">Enfermedades</button><button role="tab" data-t="est" aria-selected="false" tabindex="-1">Estudios</button>
+  </div>
+  <div id="info">
+    <span class="tag" id="infoTag">Vista general</span>
+    <h2 id="infoName">El cuerpo humano</h2>
+    <p id="infoTxt"></p>
+    <ul id="facts"></ul>
+    <button id="infoGo">Ver en detalle</button>
+  </div>
+  <div class="mb"><h3>Órganos</h3><div class="olist" id="olist"></div></div>
+  <div class="mh">
+    <div class="legend"><span>Sangre con oxígeno</span><span class="b">Sangre sin oxígeno</span></div>
+    <h3>Recorrido de la sangre, paso a paso</h3>
+    <div class="steps" id="steps"></div>
+  </div>
+  <div class="ml">
+    <div class="legend"><span class="o">Aire con oxígeno</span><span class="g">Aire con CO₂</span></div>
+    <h3>Recorrido del aire, paso a paso</h3>
+    <div class="steps" id="lsteps"></div>
+  </div>
+  <div class="mbr">
+    <div class="legend"><span class="s">Señal nerviosa</span><span class="f">Frontal</span><span class="p">Parietal</span><span class="t">Temporal</span><span class="c">Occipital</span></div>
+    <h3>Cómo viaja una señal, paso a paso</h3>
+    <div class="steps" id="brSteps"></div>
+  </div>
+  <div class="mk">
+    <div class="legend"><span>Sangre que llega</span><span class="b">Sangre filtrada</span><span class="y">Orina</span></div>
+    <h3>Cómo se forma la orina, paso a paso</h3>
+    <div class="steps" id="kSteps"></div>
+  </div>
+  <div class="mg">
+    <div data-gt="anat"><h3>Partes</h3><div class="olist" id="gParts"></div></div>
+    <div data-gt="ciclo" hidden>
+      <div class="dayrow"><label for="gDay">Día del ciclo</label><b id="gDayV">1</b></div>
+      <input id="gDay" type="range" min="1" max="28" value="1">
+      <div class="phase" aria-hidden="true"><span data-a="1" data-b="5" style="flex:5">Menstruación</span><span data-a="6" data-b="13" style="flex:8">Folicular</span><span data-a="14" data-b="14" style="flex:1.6">Ovul.</span><span data-a="15" data-b="28" style="flex:14">Lútea</span></div>
+      <h3>Hormonas durante el ciclo</h3>
+      <svg id="gChart" class="chart" role="img" aria-label="Niveles relativos de FSH, LH, estrógeno y progesterona a lo largo de 28 días; la LH tiene un pico el día 14 y la progesterona sube en la fase lútea"></svg>
+      <div class="legend"><span class="hf">FSH</span><span class="hl">LH</span><span class="he">Estrógeno</span><span class="hp">Progesterona</span></div>
+      <p class="note">Niveles relativos, para entender el patrón; no son valores de laboratorio.</p>
+    </div>
+    <div data-gt="fec" hidden><h3>Paso a paso</h3><div class="steps" id="gFec"></div></div>
+    <div data-gt="emb" hidden><h3>Semana de embarazo</h3><div class="weeks" id="gWeeks"></div></div>
+    <div data-gt="pat" hidden><h3>Elige una condición</h3><div class="olist" id="gPat"></div><p class="note">Contenido educativo. Ante cualquier síntoma, consulta a tu ginecólogo o ginecóloga.</p></div>
+    <div data-gt="est" hidden><h3>Elige un estudio</h3><div class="olist" id="gEst"></div><p class="note">Contenido educativo. Los estudios y su frecuencia dependen de tu edad, tu historia y la guía de tu país.</p></div>
+  </div>
+  <h3>Realidad virtual</h3>
+  <div class="vr">
+    <button id="btnStereo">Modo visor VR (celular)</button>
+    <p>Pon el celular en horizontal dentro de unas gafas tipo cardboard. Arrastra con el dedo para girar el modelo.</p>
+    <button id="btnXR" class="alt">Entrar con gafas VR (WebXR)</button>
+    <p id="xrMsg">Para Meta Quest y otros visores: abre esta página en su navegador.</p>
+  </div>
+</aside>
+
+<style>
+@media (max-width:1023px){
+  #app{display:block}
+  #stage{position:fixed;inset:0}
+  #rail{position:fixed;left:0;right:0;bottom:0;flex-direction:row;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);background:rgba(17,10,11,.94);backdrop-filter:blur(18px)}
+  .brand{display:none}
+  .navlist{flex-direction:row;justify-content:space-around;gap:2px;width:100%;margin:0}
+  .nav{flex:1;min-height:56px;padding:6px 2px;font-size:11px;border-radius:14px}
+  .nav svg{width:24px;height:24px}
+  #panel{position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));height:min(74dvh,640px);border:1px solid var(--line2);border-bottom:0;border-radius:24px 24px 0 0;padding:0 18px 24px;transform:translateY(calc(100% - 124px));transition:transform 420ms var(--ease-drawer);overflow:hidden;box-shadow:0 -16px 40px rgba(0,0,0,.4);background:rgba(23,13,15,.96);backdrop-filter:blur(18px)}
+  #panel.open{transform:translateY(0);overflow-y:auto}
+  .grab{display:flex;justify-content:center;position:sticky;top:0;z-index:2;margin:0 -18px;padding:10px 0 12px;cursor:grab;touch-action:none;background:inherit}
+  .grab span{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.28)}
+  #infoName{font-size:24px;margin:6px 0}
+  .top{top:calc(12px + env(safe-area-inset-top));left:14px;right:14px}
+  #modeTitle{font-size:22px}
+  .hint{display:none}
+  .tools{top:calc(66px + env(safe-area-inset-top));bottom:auto;left:12px;right:12px;transform:none;max-width:none}
+  .lbl{font-size:11px;padding:3px 7px}
+}
+</style>
+<style>
+.gtabs{display:flex;gap:4px;margin:0 0 16px;padding:4px;border-radius:14px;background:rgba(255,255,255,.05);overflow-x:auto;scrollbar-width:none}
+.gtabs::-webkit-scrollbar{display:none}
+.gtabs button{flex:none;min-height:40px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-size:13px;font-weight:700}
+.gtabs button[aria-selected=true]{background:var(--ink);color:#170d0f}
+.dayrow{display:flex;align-items:baseline;justify-content:space-between;margin-top:18px;font-weight:600}
+.dayrow b{font-size:28px;font-variant-numeric:tabular-nums}
+#gDay{width:100%;accent-color:var(--red);min-height:32px}
+.phase{display:flex;gap:3px;margin-top:4px;font-size:11px;font-weight:700}
+.phase span{padding:6px 4px;border-radius:7px;background:rgba(255,255,255,.06);color:var(--mute);text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;transition:background-color 200ms ease,color 200ms ease}
+.phase span.on{background:var(--red);color:#fff}
+.chart{display:block;width:100%;border-radius:12px;background:rgba(255,255,255,.03)}
+.legend .hf::before{background:#6fa8ff}.legend .hl::before{background:#ffd36e}.legend .he::before{background:#ff8fb0}.legend .hp::before{background:#86dc92}
+.note{margin:12px 0 0;font-size:13px;color:var(--mute)}
+.weeks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.weeks button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02);font-weight:700;font-variant-numeric:tabular-nums}
+.weeks button.on{background:var(--red);border-color:var(--red)}
+.nav.navx{margin-top:auto}
+.exam{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,4,5,.6);backdrop-filter:blur(6px);opacity:0;transition:opacity 180ms ease}
+.exam[hidden]{display:none}
+.exam.in{opacity:1}
+.exCard{display:flex;flex-direction:column;width:min(720px,100%);max-height:min(860px,calc(100dvh - 40px));min-height:0;border-radius:24px;background:#1a0f11;border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.5);transform:scale(.96);transition:transform 240ms var(--ease-out)}
+.exam.in .exCard{transform:none}
+.exHead{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}
+.exHead h2{margin:0;font-size:24px;font-weight:800}
+#exClose{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:transparent}
+#exClose svg,.rmk svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#exBody{flex:1;min-height:0;padding:20px 22px 26px;overflow-y:auto;overscroll-behavior:contain}
+.exLead{margin:0 0 6px;color:var(--mute)}
+.exLbl{display:block;margin:18px 0 8px;font-size:14px;font-weight:700;color:var(--mute)}
+.exIn{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--ink);font:16px Manrope,system-ui,sans-serif}
+.exChips{display:flex;flex-wrap:wrap;gap:8px}
+.exChips button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:transparent;font-size:14px;font-weight:600;color:var(--mute)}
+.exChips button[aria-pressed=true]{color:var(--ink);background:rgba(255,255,255,.08)}
+.exChips button[aria-pressed=true] .dot{background:var(--red);box-shadow:0 0 0 3px rgba(229,72,77,.22)}
+.exSeg{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:rgba(255,255,255,.05)}
+.exSeg button{min-width:64px;min-height:42px;border:0;border-radius:10px;background:transparent;font-weight:700;color:var(--mute)}
+.exSeg button[aria-checked=true]{background:var(--ink);color:#170d0f}
+.exErr{min-height:1.2em;margin:10px 0 0;color:#ff9a9e;font-size:14px}
+.exPrimary{min-height:52px;padding:0 22px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:800;font-size:16px}
+.exPrimary:disabled,.exSecondary:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.exSecondary{min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--line2);background:transparent;font-weight:700}
+#exGen{width:100%;margin-top:6px}
+.exCodeRow div{display:flex;gap:8px}
+.exHist{margin:0;padding-left:18px;color:var(--mute);font-size:14px}
+.exTop{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:700;color:var(--mute)}
+.exCode{font-variant-numeric:tabular-nums}
+.exBar{height:6px;margin:10px 0 18px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.exBar span{display:block;height:100%;background:var(--red);transform-origin:left;transition:transform 300ms var(--ease-out)}
+.exQ h3{margin:10px 0 16px;font-size:clamp(19px,2.2vw,23px);line-height:1.3;font-weight:800;text-wrap:balance}
+.exOpts{display:grid;gap:8px}
+.exOpts button{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;min-height:56px;padding:10px 14px;border-radius:14px;border:1px solid var(--line2);background:rgba(255,255,255,.02);text-align:left;font-size:15px}
+.exOpts i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.07);font-style:normal;font-weight:800}
+.exOpts button[aria-checked=true]{border-color:var(--red);background:rgba(229,72,77,.12)}
+.exOpts button[aria-checked=true] i{background:var(--red);color:#fff}
+.exNav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.exScore{display:flex;align-items:center;gap:20px}
+.exScore svg{width:120px;height:120px;flex:none;transform:rotate(-90deg)}
+.exScore circle{fill:none;stroke-width:10}
+.exScore .trk{stroke:rgba(255,255,255,.08)}.exScore .val{stroke:var(--red);stroke-linecap:round;transition:stroke-dashoffset 900ms var(--ease-out)}
+.exBig{margin:0;font-size:44px;font-weight:800;line-height:1}
+.exScore p{margin:4px 0}
+.exMute{color:var(--mute);font-size:14px}
+.exActs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.exRevT{margin:24px 0 10px;font-size:16px}
+.exRev{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.exRev li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:14px;border-radius:14px;border:1px solid var(--line)}
+.exRev li.no{border-color:rgba(229,72,77,.35)}
+.exRev p{margin:2px 0}.rq{font-weight:700}
+.rmk{display:grid;place-items:center;width:34px;height:34px;border-radius:50%}
+.ok .rmk{background:rgba(134,220,146,.18);color:#86dc92}.no .rmk{background:rgba(229,72,77,.18);color:#ff8a8e}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.exLink{margin-top:6px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:transparent;font-size:13px;font-weight:700}
+@media (max-width:1023px){.nav.navx{margin-top:0}.exam{padding:0;align-items:flex-end}.exCard{width:100%;max-height:94dvh;border-radius:24px 24px 0 0;transform:translateY(24px)}.weeks{grid-template-columns:repeat(4,minmax(0,1fr))}.navlist{overflow-x:auto;scrollbar-width:none}.nav{min-width:52px}}
+</style>
+<div id="exam" class="exam" role="dialog" aria-modal="true" aria-labelledby="exTitle" hidden>
+  <div class="exCard">
+    <div class="exHead"><h2 id="exTitle">Evaluación</h2><button type="button" id="exClose" aria-label="Cerrar evaluación"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+    <div id="exBody"></div>
+  </div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/effects/StereoEffect.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- contenido ---------- */
+const INFO = {
+  corazon:{n:'El corazón',t:'Órgano',c:'',x:'Es un músculo del tamaño de un puño que funciona como dos bombas unidas: la derecha envía sangre a los pulmones para cargarse de oxígeno y la izquierda la reparte por todo el cuerpo. Tiene 4 cámaras y 4 válvulas.',f:['Late unas 100.000 veces al día','Mueve unos 5 litros de sangre por minuto en reposo','Ritmo normal en reposo: 60 a 100 latidos por minuto','Toca cualquier parte del modelo para ver qué hace']},
+  ad:{n:'Aurícula derecha',t:'Cámara',c:'co2',x:'Recibe la sangre pobre en oxígeno que vuelve del cuerpo por las venas cavas. En su pared está el nodo sinusal, el marcapasos natural que inicia cada latido.',f:['Presión baja: unos 2–6 mmHg','Pasa la sangre al ventrículo derecho por la válvula tricúspide']},
+  vd:{n:'Ventrículo derecho',t:'Cámara',c:'co2',x:'Bombea la sangre hacia los pulmones por la válvula pulmonar. Como solo tiene que empujarla hasta los pulmones, su pared es más delgada que la del ventrículo izquierdo.',f:['Pared de unos 3–5 mm','Presión máxima cercana a 25 mmHg']},
+  ai:{n:'Aurícula izquierda',t:'Cámara',c:'o2',x:'Recibe la sangre recién oxigenada que llega de los pulmones por las cuatro venas pulmonares y la pasa al ventrículo izquierdo por la válvula mitral.',f:['Aquí desembocan 4 venas pulmonares','Su contracción termina de llenar el ventrículo']},
+  vi:{n:'Ventrículo izquierdo',t:'Cámara',c:'o2',x:'La cámara más fuerte del corazón: impulsa la sangre oxigenada hacia todo el cuerpo a través de la válvula aórtica y la aorta.',f:['Pared de unos 8–12 mm','Presión máxima cercana a 120 mmHg','Expulsa unos 70 ml por latido en reposo']},
+  tabique:{n:'Tabique interventricular',t:'Pared',c:'',x:'Pared de músculo que separa el lado derecho (sangre sin oxígeno) del izquierdo (con oxígeno) para que no se mezclen. Por dentro baja el haz de His, parte del sistema eléctrico.',f:['Se contrae junto con los ventrículos']},
+  tricuspide:{n:'Válvula tricúspide',t:'Válvula',c:'v',x:'Separa la aurícula y el ventrículo derechos. Sus 3 valvas están sujetas por cuerdas tendinosas que evitan que se den vuelta cuando el ventrículo se contrae.',f:['Abierta mientras el ventrículo se llena','Se cierra al empezar la contracción']},
+  pvalv:{n:'Válvula pulmonar',t:'Válvula',c:'v',x:'Válvula semilunar de 3 valvas a la salida del ventrículo derecho. Se abre cuando el ventrículo se contrae y se cierra para que la sangre no regrese.',f:['Lleva la sangre hacia la arteria pulmonar']},
+  mitral:{n:'Válvula mitral',t:'Válvula',c:'v',x:'Separa la aurícula y el ventrículo izquierdos. Es la única con 2 valvas (bicúspide). Su cierre, junto con la tricúspide, produce el primer ruido del latido, el “lub”.',f:['También llamada bicúspide']},
+  aortica:{n:'Válvula aórtica',t:'Válvula',c:'v',x:'Válvula semilunar de 3 valvas a la salida del ventrículo izquierdo. Su cierre, junto con la pulmonar, produce el segundo ruido, el “dub”. Justo encima nacen las arterias coronarias.',f:['Se abre con cada contracción del ventrículo izquierdo']},
+  aorta:{n:'Aorta',t:'Arteria',c:'o2',x:'La arteria más grande del cuerpo. Sube desde el ventrículo izquierdo, forma el arco aórtico y baja por detrás del corazón hacia el abdomen. Del arco salen 3 ramas que llevan sangre a la cabeza y los brazos.',f:['Unos 2,5–3 cm de diámetro','Ramas del arco: tronco braquiocefálico, carótida común izquierda y subclavia izquierda']},
+  pulmonar:{n:'Arteria pulmonar',t:'Arteria',c:'co2',x:'Sale del ventrículo derecho y se divide en una rama para cada pulmón. Es la única arteria que lleva sangre pobre en oxígeno.',f:['Rama derecha y rama izquierda']},
+  vcs:{n:'Vena cava superior',t:'Vena',c:'co2',x:'Trae a la aurícula derecha la sangre que vuelve de la cabeza, el cuello y los brazos.',f:[]},
+  vci:{n:'Vena cava inferior',t:'Vena',c:'co2',x:'Trae a la aurícula derecha la sangre del abdomen y las piernas. Es la vena más grande del cuerpo.',f:[]},
+  vpulm:{n:'Venas pulmonares',t:'Venas',c:'o2',x:'Cuatro venas, dos de cada pulmón, que llevan sangre recién oxigenada a la aurícula izquierda. Son las únicas venas con sangre rica en oxígeno.',f:[]},
+  coronarias:{n:'Arterias coronarias',t:'Arterias',c:'o2',x:'Alimentan al propio músculo del corazón. La coronaria izquierda se divide en descendente anterior y circunfleja; la derecha rodea el lado derecho. Si una se tapa, parte del músculo se queda sin oxígeno: eso es un infarto.',f:['Nacen en la raíz de la aorta','Reciben sangre sobre todo cuando el corazón se relaja']},
+  electrico:{n:'Sistema eléctrico',t:'Conducción',c:'v',x:'El nodo sinusal genera el impulso, que recorre las aurículas hasta el nodo auriculoventricular. Allí se retrasa una fracción de segundo para que los ventrículos terminen de llenarse, y luego baja por el haz de His y las fibras de Purkinje.',f:['Los dos puntos brillantes se encienden con cada latido','Nodo sinusal: arriba en la aurícula derecha','Nodo AV: entre aurículas y ventrículos']}
+};
+const STEPS = [
+  {ids:['vcs','vci','ad'],c:'var(--blue)',n:'Regresa del cuerpo',x:'Las venas cavas llevan la sangre sin oxígeno a la aurícula derecha.'},
+  {ids:['ad','tricuspide','vd'],c:'var(--blue)',n:'Baja al ventrículo derecho',x:'Atraviesa la válvula tricúspide.'},
+  {ids:['vd','pvalv','pulmonar'],c:'var(--blue)',n:'Va a los pulmones',x:'El ventrículo la empuja por la válvula pulmonar hacia la arteria pulmonar.'},
+  {ids:['vpulm','ai'],c:'var(--red)',n:'Vuelve con oxígeno',x:'Las venas pulmonares la llevan a la aurícula izquierda.'},
+  {ids:['ai','mitral','vi'],c:'var(--red)',n:'Baja al ventrículo izquierdo',x:'Atraviesa la válvula mitral.'},
+  {ids:['vi','aortica','aorta','coronarias'],c:'var(--red)',n:'Sale a todo el cuerpo',x:'El ventrículo izquierdo la impulsa por la válvula aórtica hacia la aorta.'}
+];
+
+/* ---------- escena ---------- */
+const stage = $('stage');
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.xr.enabled = true;
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+renderer.localClippingEnabled = true;
+stage.insertBefore(renderer.domElement, $('labels'));
+const scene = new THREE.Scene();
+// Iluminación de estudio para reflejos húmedos realistas
+{
+  const env = new THREE.Scene();
+  const panel = (c, w, h, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color:c, side:THREE.DoubleSide})); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); };
+  env.add(new THREE.Mesh(new THREE.SphereGeometry(20, 16, 12), new THREE.MeshBasicMaterial({color:0x1a0c0d, side:THREE.BackSide})));
+  panel(0xffffff, 8, 4, 0, 9, 4); panel(0xffe2dc, 5, 6, 9, 2, 3); panel(0x9fb4ff, 4, 6, -9, 1, -4); panel(0xffffff, 3, 3, 0, 2, 10);
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(env, 0.04).texture;
+}
+// Texturas procedurales: fibras del músculo y manchas del tejido
+function tissueTex(base, vary, fibers) {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = base; g.fillRect(0, 0, 1024, 512);
+  for (let i = 0; i < 1400; i++) {
+    g.fillStyle = vary[i % vary.length]; g.globalAlpha = Math.random() * 0.18;
+    g.beginPath(); g.ellipse(Math.random()*1024, Math.random()*512, 4 + Math.random()*40, 3 + Math.random()*18, Math.random()*3, 0, 7); g.fill();
+  }
+  if (fibers) {
+    g.strokeStyle = '#000'; g.lineWidth = 1;
+    for (let i = 0; i < 2600; i++) {
+      const x = Math.random()*1024, y = Math.random()*512, l = 20 + Math.random()*70;
+      g.globalAlpha = 0.05 + Math.random()*0.12; g.beginPath(); g.moveTo(x, y);
+      g.quadraticCurveTo(x + l*.5, y + l*.18, x + l, y + l*.42); g.stroke();
+    }
+  }
+  g.globalAlpha = 1;
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.encoding = THREE.sRGBEncoding; t.anisotropy = 4;
+  return t;
+}
+function bumpTex() {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
+  const g = c.getContext('2d'); g.fillStyle = '#808080'; g.fillRect(0, 0, 1024, 512);
+  for (let i = 0; i < 5000; i++) {
+    const x = Math.random()*1024, y = Math.random()*512, l = 15 + Math.random()*60, w = Math.random() < .5;
+    g.strokeStyle = w ? '#fff' : '#000'; g.globalAlpha = 0.06 + Math.random()*0.1; g.lineWidth = 1 + Math.random()*2;
+    g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + l*.5, y + l*.2, x + l, y + l*.4); g.stroke();
+  }
+  for (let i = 0; i < 900; i++) { g.fillStyle = '#fff'; g.globalAlpha = Math.random()*0.1; g.beginPath(); g.arc(Math.random()*1024, Math.random()*512, 2 + Math.random()*10, 0, 7); g.fill(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+}
+const TEX = {
+  muscle: tissueTex('#8a1f27', ['#5a0e14', '#b3343c', '#6e1820', '#c44a4f'], true),
+  atrium: tissueTex('#a03a42', ['#6a1a20', '#c75a5e', '#8a2a32'], true),
+  fat: tissueTex('#d8b467', ['#f1d48a', '#b88f45', '#e9c77a', '#c79b52'], false),
+  bump: bumpTex()
+};
+
+// Redes de venas pintadas en la superficie, con relieve real (mapa de relieve propio)
+function addVeins(tex, sets) {
+  const C = tex.image.getContext('2d');
+  const bc = document.createElement('canvas'); bc.width = 1024; bc.height = 512;
+  const B = bc.getContext('2d'); B.drawImage(TEX.bump.image, 0, 0);
+  const br = (x, y, a, l, wd, d, cfg) => {
+    if (d < 0 || wd < .35) return;
+    const bend = (Math.random() - .5) * .9, cx = x + Math.cos(a + bend) * l * .5, cy = y + Math.sin(a + bend) * l * .5, ex = x + Math.cos(a) * l, ey = y + Math.sin(a) * l;
+    for (const [g, c, lw, al, oy] of [[C, cfg.shade, wd * 1.6, .25, 1], [C, cfg.col, wd, .9, 0], [C, cfg.hi, wd * .35, .55, -wd * .25], [B, '#ffffff', wd * 1.3, .9, 0]]) {
+      g.globalAlpha = al; g.strokeStyle = c; g.lineWidth = lw; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(x, y + oy); g.quadraticCurveTo(cx, cy + oy, ex, ey + oy); g.stroke();
+    }
+    const k = Math.random() < .3 ? 3 : 2;
+    for (let i = 0; i < k; i++) br(ex, ey, a + (Math.random() - .5) * 1.4, l * (.6 + Math.random() * .22), wd * .66, d - 1, cfg);
+  };
+  for (const cfg of sets) for (let i = 0; i < cfg.n; i++) br(Math.random() * 1024, Math.random() * 512, Math.random() * 6.28, cfg.len, cfg.w, cfg.d, cfg);
+  C.globalAlpha = B.globalAlpha = 1;
+  tex.needsUpdate = true;
+  const bt = new THREE.CanvasTexture(bc); bt.wrapS = bt.wrapT = THREE.RepeatWrapping; tex.vbump = bt;
+  return tex;
+}
+const VR = {col:'#7a0f1c', hi:'#e06a70', shade:'#2a0508'}, VB = {col:'#3a3f86', hi:'#8f9bd8', shade:'#141532'}, VP = {col:'#e8c9b8', hi:'#fff4ea', shade:'#6a3a3a'};
+addVeins(TEX.muscle, [{...VR, n:14, len:70, w:5, d:5}, {...VB, n:8, len:55, w:4, d:4}]);
+addVeins(TEX.atrium, [{...VR, n:10, len:50, w:4, d:4}, {...VB, n:8, len:45, w:3.5, d:4}]);
+// Deforma una geometría para que se vea orgánica, no perfecta
+function organic(geo, amp, seed) {
+  const p = geo.attributes.position, v = new THREE.Vector3(), n = new THREE.Vector3();
+  geo.computeVertexNormals();
+  const nr = geo.attributes.normal;
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i); n.fromBufferAttribute(nr, i);
+    const d = Math.sin(v.x*4.1 + seed)*Math.sin(v.y*3.7 + seed*.7)*Math.sin(v.z*4.6 + seed*1.3)
+            + 0.45*Math.sin(v.x*9.3 + v.y*7.1 + seed) * Math.sin(v.z*8.7 - seed)
+            + 0.2*Math.sin(v.x*19 + v.y*17 + v.z*13);
+    v.addScaledVector(n, d * amp); p.setXYZ(i, v.x, v.y, v.z);
+  }
+  geo.computeVertexNormals(); return geo;
+}
+const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 100);
+camera.position.set(0.4, 0.5, 6.2);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.target.set(0, 0.25, 0);
+controls.minDistance = 2.2; controls.maxDistance = 12; controls.enablePan = false;
+const stereo = new THREE.StereoEffect(renderer);
+scene.add(new THREE.HemisphereLight(0xffe6e6, 0x2a0a0a, 0.75));
+const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(3, 4, 5); scene.add(key);
+const rim = new THREE.DirectionalLight(0x8fa8ff, 0.55); rim.position.set(-4, 1, -4); scene.add(rim);
+const world = new THREE.Group(); scene.add(world);
+const heart = new THREE.Group(); world.add(heart);
+heart.rotation.set(0.08, -0.15, -0.18); // inclinación anatómica: la punta mira hacia la izquierda del paciente
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+const parts = {}, pick = [], walls = [], chamberIds = new Set(['ad','vd','ai','vi']);
+function reg(id, mesh, anchor) {
+  const p = parts[id] || (parts[id] = {meshes:[], anchor:anchor || mesh.position.clone()});
+  p.meshes.push(mesh); mesh.userData.id = id; pick.push(mesh); return mesh;
+}
+function mat(col, o = {}) { return new THREE.MeshPhysicalMaterial(Object.assign({color:col, roughness:.42, metalness:0, clearcoat:.55, clearcoatRoughness:.35, envMapIntensity:1, sheen:new THREE.Color(0x140f1c)}, o)); }
+let seed = 1;
+function chamber(id, col, pos, sc, anchor, atrium) {
+  const m = new THREE.Mesh(organic(new THREE.SphereGeometry(1, 96, 64), atrium ? 0.05 : 0.035, seed++ * 1.7),
+    mat(0xffffff, {map: atrium ? TEX.atrium : TEX.muscle, bumpMap:(atrium ? TEX.atrium : TEX.muscle).vbump, bumpScale:.05, transparent:true, clearcoat:.7, sheen:new THREE.Color(0x2c2440), roughness:.38}));
+  m.position.copy(pos); m.scale.set(...sc); m.userData.base = sc;
+  heart.add(m); walls.push(m); return reg(id, m, anchor);
+}
+const RA = chamber('ad', 0, V(-0.75, 0.38, 0.05), [0.5, 0.5, 0.48], V(-1.25, 0.5, 0.3), true);
+const RV = chamber('vd', 0, V(-0.2, -0.35, 0.25), [0.75, 0.85, 0.55], V(-0.45, -0.55, 0.85));
+const LA = chamber('ai', 0, V(0.38, 0.45, -0.5), [0.55, 0.4, 0.45], V(0.95, 0.75, -0.6), true);
+const LV = chamber('vi', 0, V(0.38, -0.5, -0.05), [0.7, 1.0, 0.7], V(1.05, -0.7, 0.2));
+// Orejuela derecha (pequeña bolsa de la aurícula)
+{ const o = new THREE.Mesh(organic(new THREE.SphereGeometry(1, 48, 32), .08, 9), RA.material);
+  o.position.set(-0.45, 0.72, 0.42); o.scale.set(.3, .2, .22); o.rotation.z = .6; heart.add(o); walls.push(o); reg('ad', o); }
+// Grasa epicárdica en los surcos (le da el aspecto real del corazón)
+const fatMat = mat(0xffffff, {map:TEX.fat, bumpMap:TEX.bump, bumpScale:.06, roughness:.55, clearcoat:.4, transparent:true});
+function fat(pts, r, sd) {
+  const g = organic(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, r, 14, false), r * .45, sd);
+  const m = new THREE.Mesh(g, fatMat); heart.add(m); walls.push(m); reg('coronarias', m);
+}
+fat([V(0.08,0.42,0.42),V(-0.45,0.2,0.62),V(-0.86,-0.04,0.4),V(-0.9,-0.3,-0.1),V(-0.5,-0.6,-0.48)], .09, 3);
+fat([V(0.12,0.5,0.36),V(0.25,0.15,0.6),V(0.35,-0.4,0.68),V(0.5,-1.08,0.48)], .075, 5);
+fat([V(0.3,0.45,0.22),V(0.8,0.2,0.2),V(0.96,-0.1,-0.3),V(0.6,-0.3,-0.7)], .08, 7);
+
+const septum = new THREE.Mesh(new THREE.BoxGeometry(0.07, 1.3, 0.9), mat(0x6e1a20));
+septum.position.set(0.12, -0.4, 0.12); septum.rotation.y = 0.5; heart.add(septum);
+reg('tabique', septum, V(0.12, -0.4, 0.12));
+
+function tube(id, pts, r, col, anchor) {
+  const curve = new THREE.CatmullRomCurve3(pts);
+  const m = new THREE.Mesh(organic(new THREE.TubeGeometry(curve, 96, r, 20, false), r * .07, seed++),
+    mat(col, {roughness:.38, clearcoat:.85, clearcoatRoughness:.25, bumpMap:TEX.bump, bumpScale:.012, sheen:new THREE.Color(0x401010)}));
+  heart.add(m); reg(id, m, anchor || curve.getPoint(0.5)); return m;
+}
+const capOf = (id, p, r, col) => { const s = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), mat(col)); s.position.copy(p); heart.add(s); reg(id, s); };
+
+const RED = 0x8a0e1a, BLUE = 0x22307e, PV = 0xa82a34;
+// Aorta y ramas del arco
+tube('aorta', [V(0.12,0.4,0.1),V(-0.12,1.0,0.15),V(0.0,1.7,-0.15),V(0.45,1.65,-0.5),V(0.6,0.9,-0.85),V(0.6,-1.6,-0.85)], 0.17, RED, V(-0.25,1.25,0.35));
+tube('aorta', [V(-0.1,1.6,-0.05),V(-0.25,2.0,0),V(-0.38,2.4,0)], 0.075, RED);
+tube('aorta', [V(0.12,1.72,-0.25),V(0.14,2.05,-0.22),V(0.16,2.45,-0.2)], 0.055, RED);
+tube('aorta', [V(0.36,1.68,-0.42),V(0.5,2.0,-0.46),V(0.72,2.35,-0.5)], 0.06, RED);
+// Arteria pulmonar
+tube('pulmonar', [V(0.05,0.6,0.42),V(0.12,1.05,0.25),V(0.15,1.25,0.0)], 0.15, BLUE, V(0.55,1.0,0.45));
+tube('pulmonar', [V(0.15,1.25,0.0),V(0.8,1.3,-0.2),V(1.55,1.2,-0.35)], 0.1, BLUE);
+tube('pulmonar', [V(0.15,1.25,0.0),V(-0.5,1.28,-0.25),V(-1.45,1.15,-0.4)], 0.1, BLUE);
+// Venas cavas
+tube('vcs', [V(-0.7,2.1,0.05),V(-0.72,1.4,0.05),V(-0.74,0.7,0.05)], 0.13, BLUE, V(-0.95,1.7,0.2));
+tube('vci', [V(-0.7,-1.6,-0.25),V(-0.71,-0.9,-0.15),V(-0.73,-0.1,0)], 0.14, BLUE, V(-0.95,-1.2,0));
+// Venas pulmonares
+[[V(1.5,0.7,-0.65),V(0.6,0.55,-0.55)],[V(1.45,0.3,-0.7),V(0.6,0.38,-0.55)],[V(-1.2,0.62,-0.8),V(0.1,0.55,-0.62)],[V(-1.15,0.25,-0.8),V(0.1,0.38,-0.62)]]
+  .forEach(([a,b]) => tube('vpulm', [a, a.clone().lerp(b,.5).add(V(0,0.04,0)), b], 0.065, PV, V(1.45,0.5,-0.7)));
+// Coronarias
+const out = pts => pts.map(p => p.clone().sub(V(0,-0.15,0)).multiplyScalar(1.09).add(V(0,-0.15,0)));
+tube('coronarias', out([V(0.12,0.5,0.32),V(0.25,0.15,0.62),V(0.35,-0.4,0.7),V(0.5,-1.1,0.5)]), 0.03, 0xa8101c, V(0.4,-0.3,0.85));
+tube('coronarias', out([V(0.0,0.45,0.35),V(-0.45,0.22,0.62),V(-0.88,-0.05,0.42),V(-0.92,-0.32,-0.1),V(-0.5,-0.62,-0.5)]), 0.028, 0xa8101c);
+tube('coronarias', out([V(0.3,0.45,0.2),V(0.82,0.2,0.22),V(0.98,-0.1,-0.3),V(0.62,-0.3,-0.72)]), 0.028, 0xa8101c);
+// Venas cardíacas (más finas, azuladas) junto a las arterias
+tube('coronarias', out([V(0.2,0.42,0.36),V(0.32,0.1,0.64),V(0.42,-0.45,0.7),V(0.56,-1.02,0.5)]), 0.02, 0x2c3480);
+tube('coronarias', out([V(-0.2,-0.2,0.72),V(-0.4,-0.55,0.62),V(-0.3,-0.95,0.4)]), 0.016, 0xa8101c);
+tube('coronarias', out([V(0.7,-0.2,0.5),V(0.85,-0.6,0.3),V(0.75,-1.0,0.1)]), 0.016, 0xa8101c);
+
+// Válvulas
+const valves = {};
+function valve(id, pos, dir, r, n) {
+  const g = new THREE.Group(); g.position.copy(pos); g.lookAt(pos.clone().add(dir)); heart.add(g);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(r, r*.16, 10, 36), mat(0xf1d9a8, {roughness:.35}));
+  g.add(ring); reg(id, ring, pos.clone());
+  const leaves = [];
+  for (let i = 0; i < n; i++) {
+    const l = new THREE.Mesh(new THREE.CircleGeometry(r*.96, 24, i*2*Math.PI/n + .04, 2*Math.PI/n - .08), mat(0xfff1dc, {side:THREE.DoubleSide, transparent:true, opacity:.92}));
+    g.add(l); reg(id, l); leaves.push(l);
+  }
+  valves[id] = leaves;
+}
+valve('tricuspide', V(-0.45,0.02,0.25), V(0.4,-0.7,0.2), 0.2, 3);
+valve('pvalv', V(0.05,0.6,0.42), V(0.1,1,-0.3), 0.14, 3);
+valve('mitral', V(0.4,0.05,-0.18), V(0.1,-0.8,0.3), 0.2, 2);
+valve('aortica', V(0.12,0.4,0.1), V(-0.3,1,0.1), 0.15, 3);
+
+// Nodos eléctricos
+const nodeMat = () => mat(0xffe9a8, {emissive:0xffc040, emissiveIntensity:0});
+const SA = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12), nodeMat()); SA.position.set(-0.62,0.78,0.3); heart.add(SA); reg('electrico', SA, V(-0.62,0.78,0.3));
+const AV = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 12), nodeMat()); AV.position.set(-0.15,0.05,0.12); heart.add(AV); reg('electrico', AV);
+
+/* ---------- flujo de sangre ---------- */
+const flows = [];
+function flow(pts, col, n) {
+  const curve = new THREE.CatmullRomCurve3(pts);
+  // Glóbulos en forma de disco bicóncavo aproximado (esfera aplanada)
+  const g = new THREE.SphereGeometry(0.042, 12, 8); g.scale(1, 1, 0.38);
+  const im = new THREE.InstancedMesh(g, new THREE.MeshPhysicalMaterial({color:col, roughness:.3, clearcoat:1, emissive:col, emissiveIntensity:.25}), n);
+  heart.add(im);
+  const q = Array.from({length:n}, () => new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.random()*6, Math.random()*6, Math.random()*6)));
+  const jit = Array.from({length:n}, () => V((Math.random()-.5)*.07, (Math.random()-.5)*.07, (Math.random()-.5)*.07));
+  flows.push({curve, im, n, q, jit, off:Array.from({length:n}, (_, i) => (i + Math.random()*.6) / n)});
+}
+const rightIn = [V(-0.75,0.38,0.1),V(-0.45,0.02,0.25),V(-0.25,-0.55,0.38),V(-0.05,-0.2,0.5),V(0.02,0.35,0.5),V(0.05,0.62,0.42),V(0.12,1.05,0.25),V(0.15,1.25,0.0)];
+flow([V(-0.7,2.1,0.05),V(-0.72,1.2,0.05),...rightIn,V(0.8,1.3,-0.2),V(1.55,1.2,-0.35)], 0x2a48e0, 70);
+flow([V(-0.7,-1.6,-0.25),V(-0.72,-0.6,-0.05),...rightIn,V(-0.5,1.28,-0.25),V(-1.45,1.15,-0.4)], 0x2a48e0, 70);
+const leftIn = [V(0.38,0.45,-0.5),V(0.4,0.05,-0.18),V(0.5,-0.55,0.0),V(0.55,-0.95,0.05),V(0.3,-0.3,0.15),V(0.12,0.4,0.1),V(-0.12,1.0,0.15),V(0.0,1.7,-0.15)];
+flow([V(1.5,0.6,-0.68),V(0.9,0.5,-0.6),...leftIn,V(0.45,1.65,-0.5),V(0.6,0.9,-0.85),V(0.6,-1.6,-0.85)], 0xd8101e, 75);
+flow([V(-1.2,0.45,-0.8),V(-0.3,0.45,-0.68),...leftIn,V(-0.25,2.0,0),V(-0.38,2.4,0)], 0xd8101e, 70);
+
+/* ---------- cuerpo humano ---------- */
+const body = new THREE.Group(); world.add(body);
+const bodyPick = [], organMats = [], boneMats = [], BLBL = [];
+const HP = V(0.04, 0.78, 0.08), HS = 0.14, ORIGIN = V(0, 0, 0);
+const CAM = {body:{p:V(0.25, 0.35, 6.1), t:V(0, -0.12, 0)}, heart:{p:V(0.4, 0.5, 6.2), t:V(0, 0.25, 0)}, lungs:{p:V(0.8, 0.5, 8.0), t:V(0.6, 0.3, 0)}};
+const BINFO = {
+  cuerpo:{n:'El cuerpo humano',t:'Vista general',c:'',x:'Toca un órgano para conocerlo. El corazón se abre en una vista 3D detallada donde puedes verlo latir por dentro.',f:['Un adulto tiene unos 5 litros de sangre','La sangre da una vuelta completa al cuerpo en cerca de 1 minuto','El esqueleto adulto tiene 206 huesos']},
+  cerebro:{n:'Cerebro',t:'Sistema nervioso',c:'',x:'El centro de control del cuerpo: piensa, recuerda, siente y coordina cada movimiento. Tócalo para verlo en detalle.',f:['Pesa alrededor de 1,3–1,4 kg','Usa cerca del 20% de la energía del cuerpo','Tiene unos 86.000 millones de neuronas']},
+  pulmones:{n:'Pulmones',t:'Sistema respiratorio',c:'',x:'Pasan el oxígeno del aire a la sangre y sacan el dióxido de carbono. Tócalos para verlos en detalle.',f:['Unos 300–500 millones de alvéolos','Respiramos unas 12–20 veces por minuto en reposo']},
+  heart:{n:'Corazón',t:'Sistema circulatorio',c:'o2',x:'La bomba que mueve la sangre por todo el cuerpo. Tócalo para verlo en detalle.',f:[]},
+  higado:{n:'Hígado',t:'Sistema digestivo',c:'',x:'El órgano interno más grande. Limpia la sangre de sustancias tóxicas, produce la bilis que ayuda a digerir las grasas y guarda energía.',f:['Pesa cerca de 1,5 kg','Puede regenerarse en parte']},
+  estomago:{n:'Estómago',t:'Sistema digestivo',c:'',x:'Mezcla y deshace los alimentos con ácido y enzimas antes de pasarlos al intestino.',f:['Puede estirarse para guardar más de 1 litro']},
+  intestino_d:{n:'Intestino delgado',t:'Sistema digestivo',c:'',x:'Aquí se absorbe la mayor parte de los nutrientes de la comida. Su pared interna tiene millones de pequeñas vellosidades.',f:['Mide unos 6–7 metros']},
+  intestino_g:{n:'Intestino grueso',t:'Sistema digestivo',c:'',x:'Rodea al intestino delgado como un marco. Absorbe agua y sales y forma las heces.',f:['Mide alrededor de 1,5 metros']},
+  rinones:{n:'Riñones',t:'Sistema urinario',c:'',x:'Filtran la sangre, eliminan los desechos en forma de orina y ayudan a controlar el agua del cuerpo y la presión arterial. Tócalos para verlos en detalle.',f:['Filtran unos 180 litros de sangre al día','Están detrás, a los lados de la columna']},
+  vejiga:{n:'Vejiga',t:'Sistema urinario',c:'',x:'Bolsa muscular que guarda la orina hasta que se elimina.',f:['Contiene unos 400–500 ml']},
+  bazo:{n:'Bazo',t:'Sistema inmune',c:'',x:'Filtra la sangre, retira los glóbulos rojos viejos y ayuda a defender el cuerpo de infecciones.',f:[]},
+  pancreas:{n:'Páncreas',t:'Sistema digestivo',c:'',x:'Produce enzimas para digerir la comida y hormonas como la insulina, que controla el azúcar en la sangre.',f:[]}
+};
+Object.assign(TEX, {
+  brain: tissueTex('#d9a3a0', ['#c48886','#efc2bd','#b8706e']),
+  lung: tissueTex('#c98585', ['#a86068','#e6aaa6','#8f4f5a','#6f5560']),
+  liver: tissueTex('#6a2018', ['#4a120c','#85302a','#5a1810']),
+  gut: tissueTex('#d99484', ['#c07870','#f0b4a2','#b86a60']),
+  kidney: tissueTex('#7a2622', ['#5a1814','#93403a']),
+  bladder: tissueTex('#e0a898', ['#c98a7c','#f2c2b2']),
+  spleen: tissueTex('#5e1f33', ['#46142a','#7a3048']),
+  panc: tissueTex('#e2b98a', ['#d29d6c','#f0cfa2']),
+  stomach: tissueTex('#d98a7c', ['#bd6e62','#ecac9c'])
+});
+addVeins(TEX.brain, [{...VR, n:16, len:45, w:3, d:4}, {...VB, n:10, len:50, w:3.5, d:4}]);
+addVeins(TEX.lung, [{...VP, n:12, len:55, w:4, d:5}, {...VR, n:8, len:40, w:2.5, d:4}]);
+addVeins(TEX.liver, [{...VP, n:12, len:70, w:5, d:5}, {...VB, n:8, len:60, w:4, d:4}]);
+addVeins(TEX.gut, [{...VR, n:22, len:35, w:2.5, d:4}]);
+addVeins(TEX.stomach, [{...VR, n:16, len:50, w:3.5, d:5}, {...VB, n:8, len:40, w:3, d:4}]);
+addVeins(TEX.kidney, [{...VR, n:10, len:40, w:3, d:4}, {...VB, n:8, len:40, w:3, d:4}]);
+addVeins(TEX.spleen, [{...VR, n:8, len:40, w:3, d:4}]);
+addVeins(TEX.bladder, [{...VR, n:10, len:40, w:2.5, d:4}]);
+function organ(id, geo, tex, pos, sc, rot, lbl) {
+  const mt = mat(0xffffff, {map:tex, bumpMap:tex.vbump || TEX.bump, bumpScale:.04, transparent:true, clearcoat:.65, sheen:new THREE.Color(0x2a2438), roughness:.4});
+  organMats.push(mt);
+  const o = new THREE.Mesh(geo, mt); o.position.copy(pos);
+  if (sc) o.scale.set(...sc); if (rot) o.rotation.set(...rot);
+  o.userData.id = id; body.add(o); bodyPick.push(o);
+  if (lbl) BLBL.push({id, p:lbl});
+  return o;
+}
+const blob = (a, sd) => organic(new THREE.SphereGeometry(1, 64, 48), a, sd);
+const gut = (pts, r, a, sd, seg = 220) => organic(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), seg, r, 14, false), a, sd);
+const tab = a => t => { const x = t * (a.length - 1), i = Math.min(a.length - 2, Math.floor(x)), f = x - i; return a[i] + (a[i+1] - a[i]) * f * f * (3 - 2 * f); };
+function limb(pts, rf, seg = 60) {
+  const c = new THREE.CatmullRomCurve3(pts), g = new THREE.TubeGeometry(c, seg, 1, 28, false);
+  const p = g.attributes.position, P = V(0,0,0), v = V(0,0,0);
+  for (let i = 0; i <= seg; i++) { c.getPointAt(i / seg, P); const r = rf(i / seg);
+    for (let j = 0; j <= 28; j++) { const k = i * 29 + j; v.fromBufferAttribute(p, k).sub(P).multiplyScalar(r).add(P); p.setXYZ(k, v.x, v.y, v.z); } }
+  g.computeVertexNormals(); return g;
+}
+function brainGeo(sd) {
+  const g = new THREE.SphereGeometry(1, 140, 100), p = g.attributes.position, v = V(0,0,0);
+  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).normalize();
+    const d = Math.abs(Math.sin(v.x*15 + Math.sin(v.y*9 + sd)*2.3) * Math.sin(v.z*13 + Math.sin(v.x*7 + sd)*2)) * .075 + Math.sin(v.y*31 + v.z*23) * .012;
+    v.multiplyScalar(1 - d); p.setXYZ(i, v.x, v.y, v.z); }
+  g.computeVertexNormals(); return g;
+}
+
+// Piel translúcida (efecto rayos X con brillo en los bordes)
+const skinMat = new THREE.ShaderMaterial({
+  uniforms:{c:{value:new THREE.Color(0xffc4ae)}, o:{value:1}},
+  vertexShader:'varying vec3 vN;varying vec3 vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',
+  fragmentShader:'uniform vec3 c;uniform float o;varying vec3 vN;varying vec3 vV;void main(){float f=pow(1.-abs(dot(normalize(vN),vV)),2.4);gl_FragColor=vec4(c*(.18+f*1.2),(.035+f*.6)*o);}',
+  transparent:true, depthWrite:false, side:THREE.DoubleSide, blending:THREE.AdditiveBlending
+});
+const skin = new THREE.Group(); body.add(skin);
+const sk = g => { const m = new THREE.Mesh(g, skinMat); skin.add(m); return m; };
+const prof = [[0,-.34],[.3,-.34],[.4,-.26],[.45,-.12],[.44,0],[.38,.22],[.36,.38],[.41,.62],[.47,.88],[.5,1.0],[.45,1.09],[.24,1.17],[.13,1.21],[0,1.22]].map(([r, y]) => new THREE.Vector2(r, y));
+sk(new THREE.LatheGeometry(prof, 72)).scale.set(1, 1, .6);
+sk(limb([V(0,1.16,0),V(0,1.3,.01),V(0,1.42,.02)], () => .115, 12));
+{ const h = sk(organic(new THREE.SphereGeometry(1, 64, 48), .02, 4)); h.position.set(0, 1.64, .02); h.scale.set(.29, .37, .33); }
+const ARM = [[V(.44,1.06,0),V(.55,.82,-.01),V(.6,.5,0),V(.64,.2,.05),V(.69,-.18,.08)], tab([.1,.092,.08,.062,.07,.062,.045])];
+const LEG = [[V(.2,-.16,.01),V(.22,-.7,.03),V(.21,-1.2,.04),V(.2,-1.7,0),V(.2,-2.08,-.02)], tab([.17,.15,.12,.085,.095,.08,.052])];
+for (const sx of [1, -1]) {
+  const fl = pts => pts.map(p => V(p.x * sx, p.y, p.z));
+  sk(limb(fl(ARM[0]), ARM[1]));
+  sk(limb(fl(LEG[0]), LEG[1]));
+  const hand = sk(organic(new THREE.SphereGeometry(1, 32, 24), .05, sx)); hand.position.set(.71*sx, -.31, .08); hand.scale.set(.05, .11, .03);
+  const foot = sk(organic(new THREE.SphereGeometry(1, 32, 24), .05, sx+2)); foot.position.set(.2*sx, -2.14, .07); foot.scale.set(.065, .045, .16);
+}
+
+// Esqueleto
+const bones = new THREE.Group(); body.add(bones);
+const boneMat = mat(0xeadfc8, {roughness:.6, clearcoat:.2, transparent:true, opacity:.6, bumpMap:TEX.bump, bumpScale:.01}); boneMats.push(boneMat);
+const bone = (pts, r) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, r, 8, false), boneMat); bones.add(m); return m; };
+for (let i = 0; i < 26; i++) { const v = new THREE.Mesh(new THREE.CylinderGeometry(.03, .032, .042, 12), boneMat); v.position.set(0, -.26 + i * .057, -.2 + Math.sin(i / 25 * Math.PI * 1.5) * .03); bones.add(v); }
+for (let k = 0; k < 10; k++) { const y = 1.0 - k * .056, w = .25 + Math.sin(k / 9 * Math.PI) * .09;
+  for (const sx of [1, -1]) bone([V(.03*sx,y,-.2),V(w*.75*sx,y+.01,-.17),V(w*sx,y-.06,0),V(w*.7*sx,y-.12-k*.012,.19),V(.04*sx,y-.16-k*.02,.24)], .012); }
+{ const st = new THREE.Mesh(new THREE.BoxGeometry(.05, .36, .025), boneMat); st.position.set(0, .78, .25); bones.add(st); }
+for (const sx of [1, -1]) {
+  bone([V(.04*sx,1.08,.2),V(.25*sx,1.1,.14),V(.44*sx,1.08,0)], .018);
+  bone([V(.04*sx,-.3,.08),V(.25*sx,-.22,.05),V(.36*sx,-.08,-.06),V(.2*sx,-.02,-.2),V(.04*sx,-.2,-.2)], .035);
+  bone([V(.55*sx,.84,-.01),V(.6*sx,.5,0),V(.63*sx,.26,.04)], .022);
+  bone([V(.63*sx,.22,.04),V(.67*sx,0,.06),V(.69*sx,-.2,.08)], .018);
+  bone([V(.21*sx,-.2,.01),V(.22*sx,-.7,.03),V(.21*sx,-1.16,.04)], .032);
+  bone([V(.21*sx,-1.24,.04),V(.2*sx,-1.7,.0),V(.2*sx,-2.05,-.02)], .026);
+}
+
+// Vasos sanguíneos principales del cuerpo
+const vesA = mat(0x9c1420, {transparent:true}), vesV = mat(0x24358f, {transparent:true}); organMats.push(vesA, vesV);
+const ves = (pts, r, m) => body.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, r, 8, false), m));
+ves([V(.03,.7,-.12),V(.02,.3,-.15),V(0,-.2,-.12)], .022, vesA);
+ves([V(-.05,.7,-.1),V(-.05,.3,-.12),V(-.04,-.2,-.1)], .025, vesV);
+for (const sx of [1, -1]) {
+  const fl = (pts, dz) => pts.map(p => V(p.x * sx, p.y, p.z + dz));
+  ves([V(0,-.2,-.12),V(.15*sx,-.32,-.02),...fl(LEG[0].slice(1), .02)], .012, vesA);
+  ves([V(0,-.2,-.1),V(.17*sx,-.34,0),...fl(LEG[0].slice(1), -.02)], .013, vesV);
+  ves([V(.05*sx,.98,.02),V(.06*sx,1.2,.04),V(.08*sx,1.48,.05)], .011, vesA);
+  ves([V(.09*sx,.98,.03),V(.1*sx,1.2,.05),V(.11*sx,1.48,.05)], .012, vesV);
+  ves([V(.15*sx,.98,0),...fl(ARM[0], .02)], .009, vesA);
+  ves([V(.17*sx,.98,.01),...fl(ARM[0], -.02)], .01, vesV);
+}
+
+
+// Formas anatómicas más fieles para la vista del cuerpo
+function shapeGeo(fn, seg = 80) { const g = new THREE.SphereGeometry(1, seg, Math.round(seg * .7)), p = g.attributes.position, n = V(0,0,0);
+  for (let i = 0; i < p.count; i++) { n.fromBufferAttribute(p, i); const v = fn(n.clone()); p.setXYZ(i, v.x, v.y, v.z); } g.computeVertexNormals(); return g; }
+const liverGeo = () => organic(shapeGeo(n => { const t = .35 + .65 * Math.min(1, Math.max(0, (.75 - n.x) / 1.4)); let y = n.y * t; if (y < -.05) y = -.05 + (y + .05) * .35; return V(n.x, y + .12 * (1 - n.x * n.x) * (y > 0 ? 1 : 0), n.z * (.6 + .4 * t)); }), .025, 3);
+const kidneyGeo = sx => organic(shapeGeo(n => { const v = n.clone(); if (v.x * sx < 0) v.x += sx * .45 * Math.exp(-v.y * v.y * 5) * Math.max(0, -v.x * sx); return v; }, 60), .02, 7 + sx);
+const colonGeo = pts => { const c = new THREE.CatmullRomCurve3(pts); return limb(pts, t => .058 * (1 + .16 * Math.pow(Math.abs(Math.sin(t * c.getLength() * 55)), .6)) * (t > .9 ? 1 - (t - .9) * 4 : 1), 320); };
+const bodyLungGeo = s => organic(shapeGeo(n => { const v = lungShape(n, s); return v.sub(V(.72 * s, -.12, 0)); }, 90), .012, 40 + s);
+// Órganos
+organ('cerebro', brainGeo(1), TEX.brain, V(-.07,1.69,.0), [.13,.17,.21], null, V(-.3,1.85,.1));
+organ('cerebro', brainGeo(2), TEX.brain, V(.07,1.69,.0), [.13,.17,.21]);
+organ('cerebro', brainGeo(3), TEX.brain, V(0,1.56,-.13), [.12,.06,.08]);
+const bodyLungs = [];
+const lungL = organ('pulmones', bodyLungGeo(1), TEX.lung, V(.19,.84,-.02), [.2,.2,.21], null, V(.42,.98,0));
+bodyLungs.push(lungL, organ('pulmones', bodyLungGeo(-1), TEX.lung, V(-.19,.84,-.02), [.2,.2,.21]));
+organ('pulmones', limb([V(0,1.32,.04),V(0,1.12,.04),V(0,1.0,.03)], () => .028, 16), TEX.bladder, V(0,0,0));
+organ('higado', liverGeo(), TEX.liver, V(-.06,.48,.05), [.3,.17,.18], [0,0,-.12], V(-.36,.5,.15));
+organ('higado', blob(.05, 12), TEX.panc, V(-.1,.38,.14), [.035,.05,.03]); // vesícula biliar
+organ('estomago', organic(limb([V(.02,.7,-.02),V(.1,.62,.02),V(.2,.57,.06),V(.25,.45,.08),V(.19,.34,.1),V(.07,.31,.1),V(-.04,.35,.08)], tab([.025,.07,.1,.105,.085,.06,.04]), 90), .008, 4), TEX.stomach, ORIGIN, null, null, V(.32,.58,.12));
+organ('estomago', limb([V(.0,1.2,-.06),V(.01,.95,-.1),V(.02,.7,-.02)], () => .018, 20), TEX.stomach, ORIGIN); // esófago
+organ('bazo', blob(.08, 5), TEX.spleen, V(.31,.48,-.1), [.06,.1,.05], null, V(.46,.42,-.05));
+organ('pancreas', gut([V(-.06,.36,-.06),V(.08,.39,-.08),V(.24,.42,-.1)], .03, .015, 6, 40), TEX.panc, ORIGIN, null, null, V(.12,.42,-.1));
+for (const sx of [1, -1]) {
+  organ('rinones', kidneyGeo(sx), TEX.kidney, V(.17*sx,.29,-.15), [.06,.1,.045], [0,0,-.2*sx], sx > 0 ? V(.36,.25,-.16) : null);
+  ves([V(.12*sx,.29,-.15),V(.07*sx,.3,-.15),V(.02,.31,-.15)], .009, vesA);
+  ves([V(.12*sx,.27,-.14),V(.06*sx,.27,-.13),V(-.04,.27,-.12)], .01, vesV);
+  organ('rinones', limb([V(.13*sx,.24,-.14),V(.11*sx,.05,-.12),V(.08*sx,-.15,-.02),V(.03*sx,-.21,.06)], () => .007, 30), TEX.bladder, ORIGIN); // uréter
+}
+organ('intestino_g', colonGeo([V(-.12,-.14,.08),V(-.28,-.1,.08),V(-.3,.1,.08),V(-.27,.24,.1),V(0,.27,.13),V(.27,.24,.1),V(.3,.08,.08),V(.29,-.1,.07),V(.16,-.18,.06),V(.04,-.24,.04)]), TEX.gut, ORIGIN, null, null, V(-.36,.06,.12));
+{ const pts = []; for (let i = 0; i <= 70; i++) pts.push(V(.19 * Math.sin(i * .9) * Math.cos(i * .13), .17 - i * .0045 + .04 * Math.sin(i * 1.7), .09 + .045 * Math.cos(i * 1.1)));
+  organ('intestino_d', gut(pts, .036, .012, 9, 700), TEX.gut, ORIGIN, null, null, V(.08,.02,.16)); }
+organ('vejiga', blob(.06, 10), TEX.bladder, V(0,-.22,.09), [.07,.06,.065], null, V(.1,-.27,.12));
+{ const proxy = new THREE.Mesh(new THREE.SphereGeometry(.17, 16, 12), new THREE.MeshBasicMaterial({visible:false})); proxy.position.copy(HP); proxy.userData.id = 'heart'; body.add(proxy); bodyPick.push(proxy); BLBL.push({id:'heart', p:V(.16,.82,.2)}); }
+
+BLBL.length = 0;
+[['cerebro',V(-.06,1.74,.12),-1,1.8],['pulmones',V(.26,.92,.12),1,1.04],['heart',V(.07,.78,.16),1,.84],['estomago',V(.19,.5,.13),1,.64],['bazo',V(.31,.48,-.04),1,.48],['rinones',V(.18,.3,-.1),1,.32],
+ ['higado',V(-.16,.5,.16),-1,.6],['pancreas',V(.0,.38,-.04),-1,.42],['intestino_g',V(-.28,.14,.12),-1,.22],['intestino_d',V(-.06,.04,.15),-1,.04],['vejiga',V(0,-.22,.15),-1,-.18]]
+ .forEach(([id, o, side, y]) => BLBL.push({id, o, side, p:V(side * .98, y, 0)}));
+function setBodyFade(f) {
+  body.visible = f > 0.01;
+  skin.visible = state.skin; bones.visible = state.bone;
+  skinMat.uniforms.o.value = f;
+  boneMats.forEach(m => m.opacity = .6 * f);
+  organMats.forEach(m => { m.opacity = f; m.depthWrite = f > .9; });
+}
+function setMode(mode) {
+  if (state.mode === mode && tr >= 1) return;
+  state.mode = mode;
+  camFrom = {p:camera.position.clone(), t:controls.target.clone()}; camTo = CAM[mode]; tr = 0; focus = null;
+  controls.minDistance = mode === 'body' ? 1.2 : 1.6;
+  applyState();
+  if (mode === 'heart') show('corazon'); else if (mode === 'lungs') showLung('pulmon'); else if (DET[mode]) { detShow(DET[mode], 'intro'); if (DET[mode].onEnter) DET[mode].onEnter(); } else showBody('cuerpo');
+}
+function showBody(id) {
+  const d = BINFO[id];
+  $('infoName').textContent = d.n; $('infoTxt').textContent = d.x;
+  const tag = $('infoTag'); tag.textContent = d.t; tag.className = 'tag ' + d.c;
+  $('facts').innerHTML = d.f.map(f => `<li>${esc(f)}</li>`).join('');
+  bodyPick.forEach(o => o.material.emissive && o.material.emissive.setHex(o.userData.id === id ? 0x4a1c16 : 0));
+  document.querySelectorAll('#olist button').forEach(b => b.classList.toggle('on', b.dataset.id === id));
+  $('infoGo').style.display = 'none';
+}
+$('olist').innerHTML = `<button class="big" data-id="heart">Corazón: ver en 3D detallado</button><button class="big" data-id="pulmones">Pulmones: ver en 3D detallado</button><button class="big" data-id="cerebro">Cerebro: ver en 3D detallado</button><button class="big" data-id="rinones">Riñones: ver en 3D detallado</button><button class="big" data-id="utero">Ginecología: útero, ovarios y embarazo</button>` + Object.keys(BINFO).filter(k => !['cuerpo','heart','pulmones','cerebro','rinones','utero'].includes(k)).map(k => `<button data-id="${k}">${esc(BINFO[k].n)}</button>`).join('');
+$('olist').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const go = {heart:'heart', pulmones:'lungs', cerebro:'brain', rinones:'kidneys', utero:'gyn'}[b.dataset.id]; if (go) setMode(go); else showBody(b.dataset.id); });
+$('chipBrain').addEventListener('click', () => setMode('brain'));
+$('chipKid').addEventListener('click', () => setMode('kidneys'));
+$('chipGyn').addEventListener('click', () => setMode('gyn'));
+$('chipLungs').addEventListener('click', () => setMode('lungs'));
+$('chipBody').addEventListener('click', () => setMode('body'));
+$('chipHeart').addEventListener('click', () => setMode('heart'));
+$('back').addEventListener('click', () => setMode('body'));
+
+/* ---------- pulmones en detalle ---------- */
+const LG = new THREE.Group(); world.add(LG); LG.visible = false;
+const LGs = new THREE.Group(); LG.add(LGs);           // parte que se expande al respirar
+const LP = V(0, 0.84, -0.02), LS = 0.2;
+const lparts = {}, lpick = [], lwalls = [];
+function lreg(id, m, anchor) { const p = lparts[id] || (lparts[id] = {meshes:[], anchor:anchor || m.position.clone()}); p.meshes.push(m); m.userData.id = id; lpick.push(m); return m; }
+let rs = 7; const rnd = () => { rs = (rs * 16807) % 2147483647; return rs / 2147483647; };
+TEX.lung2 = tissueTex('#b86a70', ['#9a5060', '#d89092', '#7a5a70', '#5e5866', '#a8606c'], false);
+{ const c = TEX.lung2.image, g = c.getContext('2d'); g.strokeStyle = '#4e3a46';
+  for (let i = 0; i < 1600; i++) { const x = Math.random()*1024, y = Math.random()*512, r = 6 + Math.random()*10; g.globalAlpha = .05 + Math.random()*.07; g.beginPath();
+    for (let k = 0; k <= 6; k++) { const a = k / 6 * Math.PI * 2 + Math.random()*.3; g.lineTo(x + Math.cos(a)*r, y + Math.sin(a)*r*.8); } g.stroke(); }
+  for (let i = 0; i < 500; i++) { g.fillStyle = '#3a3038'; g.globalAlpha = Math.random()*.35; g.beginPath(); g.arc(Math.random()*1024, Math.random()*512, .8 + Math.random()*1.8, 0, 7); g.fill(); }
+  g.globalAlpha = 1; TEX.lung2.needsUpdate = true; }
+addVeins(TEX.lung2, [{...VP, n:14, len:60, w:4.5, d:6}, {...VR, n:10, len:45, w:2.5, d:5}, {...VB, n:6, len:45, w:2.5, d:4}]);
+TEX.cart = tissueTex('#e8d6c4', ['#d6c0aa', '#f4e6d6'], false);
+const LINFO = {
+  pulmon:{n:'Los pulmones',t:'Órgano',c:'',x:'Llevan el oxígeno del aire a la sangre y sacan el dióxido de carbono. No tienen músculos propios: se llenan cuando el diafragma baja y las costillas se abren.',f:['Respiramos unas 12–20 veces por minuto en reposo','En cada respiración tranquila entran unos 500 ml de aire','Extendida, su superficie de intercambio mediría unos 50–100 m²','Toca cualquier parte para ver qué hace']},
+  laringe:{n:'Laringe',t:'Vía aérea',c:'',x:'Contiene las cuerdas vocales, con las que hablamos. Encima está la epiglotis, una tapa que se cierra al tragar para que la comida no entre a la tráquea.',f:[]},
+  traquea:{n:'Tráquea',t:'Vía aérea',c:'',x:'Tubo reforzado con anillos de cartílago en forma de C que lo mantienen siempre abierto. Su parte de atrás no tiene cartílago y deja espacio al esófago cuando pasa la comida.',f:['Mide unos 10–12 cm','Tiene de 16 a 20 anillos']},
+  bronquios:{n:'Bronquios',t:'Vía aérea',c:'',x:'La tráquea se divide en dos bronquios principales, uno para cada pulmón. El derecho es más corto, ancho y vertical; por eso un objeto que se aspira suele irse a ese lado.',f:['Se siguen dividiendo dentro de cada lóbulo']},
+  bronquiolos:{n:'Bronquiolos',t:'Vía aérea',c:'',x:'Ramas cada vez más finas, de menos de 1 mm y sin cartílago. Desde la tráquea hasta los alvéolos, el árbol se divide unas 23 veces.',f:['Activa “Ver por dentro” para verlos']},
+  alveolos:{n:'Alvéolos',t:'Intercambio de gases',c:'',x:'Pequeños sacos de aire al final de cada bronquiolo, rodeados de capilares. Su pared es tan delgada que el oxígeno pasa a la sangre y el CO₂ sale de ella en una fracción de segundo.',f:['Unos 300–500 millones en total','La barrera entre aire y sangre mide menos de 1 micra','En la vista ampliada: puntos celestes = oxígeno, grises = CO₂']},
+  capilares:{n:'Capilares',t:'Intercambio de gases',c:'o2',x:'Red de vasos finísimos alrededor de cada alvéolo. Llega sangre sin oxígeno (azul), recoge el oxígeno y sale oxigenada (roja) hacia el corazón.',f:[]},
+  lsd:{n:'Lóbulo superior derecho',t:'Pulmón derecho',c:'',x:'El pulmón derecho tiene 3 lóbulos: superior, medio e inferior, separados por dos cisuras.',f:['El pulmón derecho es un poco más grande que el izquierdo']},
+  lmd:{n:'Lóbulo medio derecho',t:'Pulmón derecho',c:'',x:'Lóbulo que solo existe en el pulmón derecho, entre la cisura horizontal y la oblicua.',f:[]},
+  lid:{n:'Lóbulo inferior derecho',t:'Pulmón derecho',c:'',x:'Ocupa la parte de atrás y de abajo del pulmón derecho y descansa sobre el diafragma.',f:[]},
+  lsi:{n:'Lóbulo superior izquierdo',t:'Pulmón izquierdo',c:'',x:'El pulmón izquierdo tiene solo 2 lóbulos y una muesca, la escotadura cardíaca, donde se acomoda el corazón. Su punta inferior se llama língula.',f:[]},
+  lii:{n:'Lóbulo inferior izquierdo',t:'Pulmón izquierdo',c:'',x:'Parte de atrás y de abajo del pulmón izquierdo, sobre el diafragma.',f:[]},
+  diafragma:{n:'Diafragma',t:'Músculo',c:'',x:'El músculo principal de la respiración. Al contraerse baja y se aplana, el pecho se agranda y entra el aire. Al relajarse sube y el aire sale.',f:['Observa cómo baja en cada inspiración']},
+  arterias_p:{n:'Arterias pulmonares',t:'Vasos',c:'co2',x:'Traen desde el corazón la sangre pobre en oxígeno y se ramifican junto a los bronquios hasta los capilares de los alvéolos.',f:[]},
+  venas_p:{n:'Venas pulmonares',t:'Vasos',c:'o2',x:'Llevan la sangre ya oxigenada de vuelta a la aurícula izquierda del corazón.',f:[]}
+};
+const LSTEPS = [
+  {ids:['laringe'],c:'#5fc7e0',n:'Entra el aire',x:'Por la nariz o la boca, pasa por la laringe.'},
+  {ids:['traquea'],c:'#5fc7e0',n:'Baja por la tráquea',x:'Los anillos de cartílago la mantienen abierta.'},
+  {ids:['bronquios'],c:'#5fc7e0',n:'Se reparte en los bronquios',x:'Uno va a cada pulmón.'},
+  {ids:['bronquiolos'],c:'#5fc7e0',n:'Recorre los bronquiolos',x:'Ramas cada vez más finas por todo el pulmón.'},
+  {ids:['alveolos','capilares'],c:'#e0414b',n:'Intercambio en los alvéolos',x:'El oxígeno pasa a la sangre y el CO₂ sale.'},
+  {ids:['diafragma'],c:'#9a8fa0',n:'Sale el CO₂',x:'El diafragma se relaja, sube y empuja el aire hacia afuera.'}
+];
+
+// Forma del pulmón (s = 1 izquierdo, -1 derecho)
+function lungShape(n, s) {
+  let x = n.x, y = n.y, z = n.z;
+  const up = Math.max(0, y), tp = 1 - 0.5 * up * up; x *= tp; z *= tp;
+  if (x * s < 0) x *= 0.62;
+  if (y < -0.5) y = -0.5 + (y + 0.5) * 0.4;
+  if (y < -0.42) y += 0.16 * (1 - Math.min(1, (x*x + z*z) * 2.2));
+  if (s > 0 && x < 0.2 && z > 0 && y < 0.15 && y > -0.75) x += 0.32 * Math.sin(Math.PI * (y + 0.75) / 0.9) * z;
+  return V(x * 0.8 + 0.72 * s, y * 1.42 - 0.12, z * 0.76);
+}
+const lobeMats = [];
+function buildLung(s) {
+  const base = new THREE.SphereGeometry(1, 110, 80), pos = base.attributes.position, unit = [];
+  for (let i = 0; i < pos.count; i++) { const n = V(pos.getX(i), pos.getY(i), pos.getZ(i)); unit.push(n.clone()); const p = lungShape(n, s); pos.setXYZ(i, p.x, p.y, p.z); }
+  organic(base, 0.018, s * 3 + 11);
+  const idx = base.index.array, lobes = s < 0 ? ['lsd','lmd','lid'] : ['lsi','lii'], bins = {};
+  lobes.forEach(l => bins[l] = []);
+  const cls = n => { if (n.y + 0.8 * n.z < 0.1) return s < 0 ? 'lid' : 'lii'; if (s < 0 && n.y < 0.12 && n.z > -0.3) return 'lmd'; return s < 0 ? 'lsd' : 'lsi'; };
+  for (let i = 0; i < idx.length; i += 3) {
+    const c = unit[idx[i]].clone().add(unit[idx[i+1]]).add(unit[idx[i+2]]).multiplyScalar(1/3);
+    bins[cls(c)].push(idx[i], idx[i+1], idx[i+2]);
+  }
+  for (const l of lobes) {
+    const g = base.clone(); g.setIndex(bins[l]);
+    const m = new THREE.Mesh(g, mat(0xffffff, {map:TEX.lung2, bumpMap:TEX.lung2.vbump, bumpScale:.045, roughness:.45, sheen:new THREE.Color(0x3a3a58), transparent:true, clearcoat:.8, clearcoatRoughness:.2, side:THREE.DoubleSide}));
+    const c = V(0,0,0); bins[l].forEach(k => c.add(V(pos.getX(k), pos.getY(k), pos.getZ(k)))); c.multiplyScalar(1 / bins[l].length);
+    m.position.copy(c.clone().sub(V(0.72*s, -0.12, 0)).normalize().multiplyScalar(0.035));
+    LGs.add(m); lwalls.push(m); lobeMats.push(m.material); lreg(l, m, c.clone().add(V(0.35*s, 0, 0.5)));
+  }
+}
+buildLung(-1); buildLung(1);
+
+// Une muchas geometrías en una sola (más rápido)
+function merge(geos) {
+  const parts = geos.map(g => g.index ? g.toNonIndexed() : g);
+  let n = 0; parts.forEach(g => n += g.attributes.position.count);
+  const P = new Float32Array(n * 3), N = new Float32Array(n * 3); let o = 0;
+  parts.forEach(g => { P.set(g.attributes.position.array, o * 3); N.set(g.attributes.normal.array, o * 3); o += g.attributes.position.count; });
+  const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.BufferAttribute(P, 3)); out.setAttribute('normal', new THREE.BufferAttribute(N, 3)); return out;
+}
+const segG = (a, b, r) => [new THREE.TubeGeometry(new THREE.LineCurve3(a, b), 1, r, 10, false), new THREE.SphereGeometry(r, 10, 8).translate(b.x, b.y, b.z)];
+const acc = {bronquios:[], bronquiolos:[], arterias_p:[], venas_p:[]}, tips = [], airPaths = [];
+const CARINA = V(0, 0.95, 0);
+function grow(s, p, d, len, r, depth, path) {
+  const lc = V(0.72 * s, -0.12, 0), R = V(.74, 1.2, .62);
+  let e = p.clone().addScaledVector(d, len);
+  for (let k = 0; k < 8; k++) { const q = e.clone().sub(lc); if (Math.hypot(q.x/R.x, q.y/R.y, q.z/R.z) < 0.88) break; len *= 0.72; e = p.clone().addScaledVector(d, len); }
+  acc[depth >= 4 ? 'bronquios' : 'bronquiolos'].push(...segG(p, e, r));
+  if (depth >= 2) {
+    const side = V(0, 0, 1).cross(d).normalize().multiplyScalar(r * 1.7 + .02);
+    acc.arterias_p.push(...segG(p.clone().add(side), e.clone().add(side), r * .7));
+    acc.venas_p.push(...segG(p.clone().sub(side).add(V(0,0,-r)), e.clone().sub(side).add(V(0,0,-r)), r * .65));
+  }
+  const np = path.concat([e]);
+  if (depth === 0) { tips.push(e); airPaths.push(np); return; }
+  let perp = V(0, 0, 1).cross(d); if (perp.lengthSq() < .01) perp = V(1, 0, 0); perp.normalize();
+  const rot = rnd() * Math.PI;
+  for (const sg of [1, -1]) {
+    const axis = perp.clone().applyAxisAngle(d, rot);
+    const nd = d.clone().applyAxisAngle(axis, sg * (0.5 + rnd() * 0.3)).normalize();
+    grow(s, e, nd, len * 0.8, Math.max(.012, r * 0.72), depth - 1, np);
+  }
+}
+// Bronquios principales y lobares, luego el árbol se ramifica solo
+const HR = V(-0.36, 0.62, 0.0), HL = V(0.44, 0.66, -0.03);
+acc.bronquios.push(...segG(CARINA, HR, 0.11), ...segG(CARINA, HL, 0.1));
+grow(-1, HR, V(-0.35, 0.9, 0.05).normalize(), 0.42, 0.075, 5, [CARINA, HR]);
+grow(-1, HR, V(-0.25, -0.45, 0.75).normalize(), 0.38, 0.065, 5, [CARINA, HR]);
+grow(-1, HR, V(-0.3, -1, -0.25).normalize(), 0.5, 0.08, 5, [CARINA, HR]);
+grow(1, HL, V(0.3, 0.9, 0.1).normalize(), 0.42, 0.072, 5, [CARINA, HL]);
+grow(1, HL, V(0.15, -0.5, 0.6).normalize(), 0.36, 0.06, 4, [CARINA, HL]);
+grow(1, HL, V(0.28, -1, -0.25).normalize(), 0.5, 0.078, 5, [CARINA, HL]);
+const bronMat = mat(0xffffff, {map:TEX.cart, roughness:.5, clearcoat:.5});
+const lvMat = {bronquios:bronMat, bronquiolos:bronMat, arterias_p:mat(0x24358f, {clearcoat:.7}), venas_p:mat(0x9c1420, {clearcoat:.7})};
+for (const k in acc) { const m = new THREE.Mesh(merge(acc[k]), lvMat[k]); LGs.add(m); lreg(k, m, ({bronquios:V(-0.42,0.75,0.25), bronquiolos:V(1.0,0.35,0.3), arterias_p:V(0.6,0.95,0.35), venas_p:V(-0.9,-0.3,-0.1)})[k]); }
+// Troncos de las arterias y venas que vienen del corazón
+const vt = (pts, r, id) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, r, 12, false), lvMat[id]); LGs.add(m); lreg(id, m); };
+vt([V(0.12,0.2,0.6),V(0.12,0.62,0.42),V(0.1,0.78,0.2)], 0.1, 'arterias_p');
+vt([V(0.1,0.78,0.2),V(-0.3,0.78,0.12),V(-0.55,0.6,0.08)], 0.07, 'arterias_p');
+vt([V(0.1,0.78,0.2),V(0.45,0.8,0.05),V(0.65,0.62,0.0)], 0.07, 'arterias_p');
+vt([V(-0.55,0.35,-0.12),V(-0.25,0.3,-0.35),V(0.05,0.25,-0.45)], 0.06, 'venas_p');
+vt([V(0.6,0.35,-0.14),V(0.3,0.3,-0.38),V(0.05,0.25,-0.45)], 0.06, 'venas_p');
+// Sacos alveolares en las puntas
+{ const im = new THREE.InstancedMesh(new THREE.SphereGeometry(0.045, 10, 8), mat(0xf2a7a8, {transparent:true, opacity:.85, clearcoat:1}), tips.length * 4);
+  const m4 = new THREE.Matrix4(); let i = 0;
+  tips.forEach(t => { for (let k = 0; k < 4; k++) { m4.makeTranslation(t.x + (rnd()-.5)*.09, t.y + (rnd()-.5)*.09, t.z + (rnd()-.5)*.09); im.setMatrixAt(i++, m4); } });
+  LGs.add(im); lreg('alveolos', im, V(1.25,-0.75,0.1)); }
+
+// Laringe y tráquea con anillos de cartílago
+const cartMat = mat(0xffffff, {map:TEX.cart, roughness:.45, clearcoat:.6});
+{ const lx = new THREE.Mesh(organic(new THREE.SphereGeometry(1, 48, 36), .06, 21), cartMat); lx.position.set(0, 2.5, 0.04); lx.scale.set(.22, .26, .2); LG.add(lx); lreg('laringe', lx, V(0.3, 2.55, 0.1)); }
+{ const t = new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(V(0,2.32,0), CARINA), 1, 0.14, 24, true), mat(0xd9b0a8, {clearcoat:.5, side:THREE.DoubleSide})); LG.add(t); lreg('traquea', t, V(0.28, 1.65, 0.1)); }
+{ const rings = []; for (let y = 2.26; y > 1.0; y -= 0.105) rings.push(new THREE.TorusGeometry(0.152, 0.026, 8, 30, Math.PI * 1.65).rotateX(Math.PI/2).rotateY(0.325 * Math.PI).translate(0, y, 0));
+  const m = new THREE.Mesh(merge(rings), cartMat); LG.add(m); lreg('traquea', m); }
+
+// Diafragma
+const diaph = new THREE.Mesh(organic(new THREE.SphereGeometry(1, 72, 40, 0, Math.PI*2, 0, Math.PI/2.25), .03, 31), mat(0xffffff, {map:TEX.muscle, bumpMap:TEX.bump, bumpScale:.03, side:THREE.DoubleSide, clearcoat:.6}));
+diaph.position.set(0, -1.32, -0.02); diaph.scale.set(1.7, .5, 1.2); LG.add(diaph); lreg('diafragma', diaph, V(1.2, -1.5, 0.9));
+
+// Vista ampliada de un alvéolo con capilares
+const INS = new THREE.Group(); INS.position.set(2.75, -0.15, 0.4); LG.add(INS);
+{ const alvM = mat(0xf4b3b0, {transparent:true, opacity:.8, clearcoat:1, clearcoatRoughness:.15, side:THREE.DoubleSide});
+  const cl = [V(0,0,0),V(.3,.12,.05),V(-.28,.14,-.04),V(.05,.32,.02),V(.18,-.25,.1),V(-.2,-.22,.06),V(.02,-.05,.3),V(.0,.05,-.3),V(.32,-.1,-.2)];
+  cl.forEach((c, i) => { const a = new THREE.Mesh(organic(new THREE.SphereGeometry(1, 32, 24), .06, i), alvM); a.position.copy(c); a.scale.setScalar(.2); INS.add(a); lreg('alveolos', a); });
+  const br = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(-1.05,.75,0),V(-.6,.45,0),V(-.25,.2,0)]), 20, .07, 12, false), bronMat); INS.add(br); lreg('bronquiolos', br);
+  for (let k = 0; k < 8; k++) { const y = -.42 + k * .12, sg = k % 2 ? 1 : -1;
+    const mid = V(0, y + .05, .5 * sg);
+    vtI([V(-.7, y, 0), V(-.35, y + .1, .42 * sg), mid], 'arterias_p');
+    vtI([mid, V(.35, y - .05, .42 * sg), V(.7, y, 0)], 'venas_p'); }
+  vtI([V(-1.1,-.6,0),V(-.85,-.2,0),V(-.7,0,0)], 'arterias_p', .04); vtI([V(.7,0,0),V(.9,-.25,0),V(1.1,-.6,0)], 'venas_p', .04);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.05, .012, 8, 90), mat(0xf1d9a8, {emissive:0x5a4a2a})); INS.add(ring);
+  function vtI(pts, id, r = .022) { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, r, 8, false), lvMat[id]); INS.add(m); m.userData.cap = 1; lreg('capilares', m); }
+}
+lparts.alveolos.anchor = V(2.75, 0.5, 0.75); lparts.capilares.anchor = V(3.65, -0.15, 0.4);
+// Gases en el alvéolo ampliado
+const gasO = new THREE.InstancedMesh(new THREE.SphereGeometry(.03, 8, 6), new THREE.MeshBasicMaterial({color:0x6fe0ff}), 18);
+const gasC = new THREE.InstancedMesh(new THREE.SphereGeometry(.03, 8, 6), new THREE.MeshBasicMaterial({color:0x9a90a4}), 18);
+INS.add(gasO, gasC);
+const gasA = Array.from({length:18}, () => V((rnd()-.5)*.5, (rnd()-.5)*.6, (rnd()-.5)*.4)), gasB = gasA.map(a => a.clone().normalize().multiplyScalar(.52).add(V(0, 0, 0)));
+// Partículas de aire en las vías respiratorias
+const airCurves = [];
+for (let i = 0; i < airPaths.length; i += 3) airCurves.push(new THREE.CatmullRomCurve3([V(0,2.75,0.05), V(0,2.3,0), V(0,1.6,0), ...airPaths[i]], false, 'centripetal'));
+const AIRN = airCurves.length * 3;
+const airIM = new THREE.InstancedMesh(new THREE.SphereGeometry(.032, 8, 6), new THREE.MeshBasicMaterial({color:0x6fe0ff}), AIRN); LGs.add(airIM);
+
+const LLABELS = ['laringe','traquea','bronquios','lsd','lmd','lid','lsi','lii','diafragma','alveolos','capilares','bronquiolos','arterias_p','venas_p'];
+const linside = new Set(['bronquiolos','arterias_p','venas_p']);
+function lhighlight(ids) {
+  Object.values(lparts).forEach(p => p.meshes.forEach(m => m.material.emissive && m.material.emissive.setHex(0)));
+  ids.forEach(id => lparts[id].meshes.forEach(m => m.material.emissive && m.material.emissive.setHex(0x4a2018)));
+}
+function showLung(id, keep) {
+  const d = LINFO[id];
+  $('infoName').textContent = d.n; $('infoTxt').textContent = d.x;
+  const tag = $('infoTag'); tag.textContent = d.t; tag.className = 'tag ' + d.c;
+  $('facts').innerHTML = d.f.map(f => `<li>${esc(f)}</li>`).join('');
+  if (!keep) { lhighlight(id === 'pulmon' ? [] : [id]); document.querySelectorAll('#lsteps button').forEach(b => b.classList.remove('on')); }
+  if (linside.has(id) && !state.cut) { state.cut = true; applyState(); }
+}
+$('lsteps').innerHTML = LSTEPS.map((s, i) => `<button data-i="${i}"><i style="background:${s.c}">${i+1}</i><div><b>${esc(s.n)}</b><span>${esc(s.x)}</span></div></button>`).join('');
+$('lsteps').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const s = LSTEPS[+b.dataset.i];
+  showLung(s.ids[0], true); lhighlight(s.ids);
+  $('infoName').textContent = `Paso ${+b.dataset.i + 1}: ${s.n}`;
+  $('infoTxt').textContent = s.x + ' ' + LINFO[s.ids[0]].x;
+  document.querySelectorAll('#lsteps button').forEach(x => x.classList.toggle('on', x === b));
+  if (s.ids[0] === 'bronquiolos' && !state.cut) { state.cut = true; applyState(); }
+  if (!state.air) { state.air = true; applyState(); }
+});
+let breathT = 0, lastB = 0;
+function animateLungs(dt, time) {
+  if (state.breath) breathT += dt;
+  const ph = (breathT * state.rpm / 60) % 1;
+  const b = ph < 0.4 ? (1 - Math.cos(ph / 0.4 * Math.PI)) / 2 : (1 + Math.cos((ph - 0.4) / 0.6 * Math.PI)) / 2;
+  const inh = b >= lastB; lastB = b;
+  LGs.scale.set(1 + .05 * b, 1 + .07 * b, 1 + .05 * b);
+  diaph.position.y = -1.32 - 0.15 * b; diaph.scale.y = .5 * (1 - .25 * b);
+  airIM.visible = state.air;
+  if (state.air) {
+    airIM.material.color.setHex(inh ? 0x6fe0ff : 0x9a90a4);
+    const m4 = new THREE.Matrix4(); let i = 0;
+    airCurves.forEach(c => { for (let k = 0; k < 3; k++) { const o = k * .14; const s = Math.max(0, Math.min(1, b * (1 + o * 1.5) - o * .5));
+      if (s < .01) m4.makeScale(0, 0, 0); else { c.getPointAt(s, tmp); m4.makeTranslation(tmp.x, tmp.y, tmp.z); } airIM.setMatrixAt(i++, m4); } });
+    airIM.instanceMatrix.needsUpdate = true;
+  }
+  const m4 = new THREE.Matrix4();
+  for (let i = 0; i < 18; i++) { const t = (time * 0.45 + i / 18) % 1;
+    tmp.lerpVectors(gasA[i], gasB[i], t); m4.makeTranslation(tmp.x, tmp.y, tmp.z); gasO.setMatrixAt(i, m4);
+    tmp.lerpVectors(gasB[i], gasA[i], t); m4.makeTranslation(tmp.x, tmp.y + .03, tmp.z); gasC.setMatrixAt(i, m4); }
+  gasO.instanceMatrix.needsUpdate = gasC.instanceMatrix.needsUpdate = true;
+}
+
+/* ---------- marco común para órganos en detalle ---------- */
+const DET = {};
+function makeDet(key, o) {
+  const d = Object.assign({key, mv:0, k:0, parts:{}, pick:[], walls:[], inside:new Set(), labels:[], steps:[]}, o);
+  d.g = new THREE.Group(); d.g.visible = false; world.add(d.g);
+  d.reg = (id, m, anchor) => { const p = d.parts[id] || (d.parts[id] = {meshes:[], anchor:anchor || m.position.clone()}); p.meshes.push(m); m.userData.id = id; d.pick.push(m); return m; };
+  d.bodyHide = bodyPick.filter(b => d.bodyIds.includes(b.userData.id));
+  DET[key] = d; return d;
+}
+function detHighlight(d, ids) {
+  Object.values(d.parts).forEach(p => p.meshes.forEach(m => m.material.emissive && m.material.emissive.setHex(0)));
+  ids.forEach(id => d.parts[id] && d.parts[id].meshes.forEach(m => m.material.emissive && m.material.emissive.setHex(0x4a2018)));
+}
+function detShow(d, id, keep) {
+  const x = d.info[id];
+  $('infoName').textContent = x.n; $('infoTxt').textContent = x.x;
+  const tag = $('infoTag'); tag.textContent = x.t; tag.className = 'tag ' + (x.c || '');
+  $('facts').innerHTML = (x.f || []).map(f => `<li>${esc(f)}</li>`).join('');
+  if (!keep) { detHighlight(d, id === 'intro' ? [] : [id]); document.querySelectorAll('#' + d.stepsEl + ' button').forEach(b => b.classList.remove('on')); }
+  if (d.inside.has(id) && !state.cut) { state.cut = true; applyState(); }
+}
+function detSteps(d) {
+  const el = $(d.stepsEl);
+  el.innerHTML = d.steps.map((s, i) => `<button data-i="${i}"><i style="background:${s.c}">${i+1}</i><div><b>${esc(s.n)}</b><span>${esc(s.x)}</span></div></button>`).join('');
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const s = d.steps[+b.dataset.i];
+    detShow(d, s.ids[0], true); detHighlight(d, s.ids);
+    $('infoName').textContent = `Paso ${+b.dataset.i + 1}: ${s.n}`;
+    $('infoTxt').textContent = s.x + ' ' + d.info[s.ids[0]].x;
+    el.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    if (s.ids.some(i => d.inside.has(i)) && !state.cut) { state.cut = true; applyState(); }
+  });
+}
+const tubeG = (pts, r, seg = 60, closed = false) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, closed), seg, r, 12, closed);
+
+/* ---------- cerebro en detalle ---------- */
+{
+const d = makeDet('brain', {pos:V(0, 1.66, -0.01), scale:.2, bodyIds:['cerebro'], stepsEl:'brSteps'});
+CAM.brain = {p:V(4.1, 1.0, 2.7), t:V(0.1, -0.25, 0)};
+d.info = {
+  intro:{n:'El cerebro',t:'Órgano',x:'Controla todo lo que haces, piensas y sientes. Tiene dos hemisferios cubiertos de pliegues; debajo y atrás está el cerebelo, y el tronco encefálico lo une con la médula espinal.',f:['Pesa alrededor de 1,3–1,4 kg','Tiene unos 86.000 millones de neuronas','Usa cerca del 20% de la energía del cuerpo','Los puntos dorados son señales nerviosas viajando','Toca cualquier parte para ver qué hace']},
+  frontal:{n:'Lóbulo frontal',t:'Corteza cerebral',x:'Planifica, toma decisiones, controla los impulsos y forma parte de la personalidad. En su parte trasera está la corteza motora, que ordena los movimientos voluntarios, y en el lado izquierdo suele estar el área de Broca, para hablar.',f:['Es el lóbulo más grande','Es de las últimas zonas en madurar, hacia los 25 años']},
+  parietal:{n:'Lóbulo parietal',t:'Corteza cerebral',x:'Recibe el tacto, la temperatura y el dolor, y nos ubica en el espacio: saber dónde está cada parte del cuerpo sin mirarla.',f:[]},
+  temporal:{n:'Lóbulo temporal',t:'Corteza cerebral',x:'Procesa lo que oímos, ayuda a entender el lenguaje (área de Wernicke) y participa en la memoria y el reconocimiento de caras.',f:[]},
+  occipital:{n:'Lóbulo occipital',t:'Corteza cerebral',x:'Está atrás y se dedica a la visión: convierte las señales de los ojos en imágenes, colores y movimiento.',f:['Lo que ve el ojo izquierdo y el derecho se cruza en el camino']},
+  cerebelo:{n:'Cerebelo',t:'Encéfalo',x:'Coordina los movimientos, el equilibrio y la postura, y ayuda a aprender habilidades como caminar o tocar un instrumento.',f:['Tiene más neuronas que todo el resto del encéfalo junto']},
+  tronco:{n:'Tronco encefálico',t:'Encéfalo',x:'Une el cerebro con la médula espinal y controla funciones automáticas vitales: respiración, latido del corazón, presión arterial, tragar y despertar.',f:['Tiene tres partes: mesencéfalo, puente y bulbo raquídeo']},
+  cuerpo_calloso:{n:'Cuerpo calloso',t:'Conexión',x:'Puente de fibras nerviosas que comunica los dos hemisferios para que trabajen juntos.',f:['Unos 200 millones de fibras']},
+  talamo:{n:'Tálamo',t:'Centro de relevo',x:'Recibe casi toda la información de los sentidos (menos el olfato) y la envía a la zona de la corteza que corresponde.',f:[]},
+  hipotalamo:{n:'Hipotálamo',t:'Control interno',x:'Pequeño pero clave: regula la temperatura, el hambre, la sed y el sueño, y controla a la hipófisis.',f:['Pesa unos 4 gramos']},
+  hipofisis:{n:'Hipófisis',t:'Glándula',x:'Glándula del tamaño de un garbanzo que libera hormonas del crecimiento y otras que dirigen a muchas glándulas del cuerpo. Por eso la llaman la glándula maestra.',f:[]},
+  hipocampo:{n:'Hipocampo',t:'Memoria',x:'Convierte las experiencias nuevas en recuerdos duraderos y nos ayuda a orientarnos.',f:['Su nombre viene de su forma de caballito de mar']},
+  amigdala:{n:'Amígdala',t:'Emociones',x:'Procesa las emociones, sobre todo el miedo, y les da peso a los recuerdos.',f:[]},
+  ventriculos:{n:'Ventrículos',t:'Líquido cefalorraquídeo',x:'Cavidades llenas de líquido cefalorraquídeo, que amortigua los golpes y nutre al cerebro.',f:['Se producen cerca de 500 ml de este líquido al día']},
+  arterias_c:{n:'Arterias cerebrales',t:'Vasos',c:'o2',x:'En la base forman un anillo, el polígono de Willis, que reparte la sangre a todo el cerebro.',f:['El cerebro es el 2% del peso del cuerpo, pero recibe cerca del 15% de la sangre que bombea el corazón']}
+};
+d.labels = ['frontal','parietal','temporal','occipital','cerebelo','tronco','arterias_c','hipofisis','cuerpo_calloso','talamo','hipotalamo','hipocampo','amigdala','ventriculos'];
+['cuerpo_calloso','talamo','hipotalamo','hipocampo','amigdala','ventriculos'].forEach(i => d.inside.add(i));
+d.steps = [
+  {ids:['talamo'],c:'#f0a830',n:'Llega un estímulo',x:'Casi toda la información de los sentidos pasa primero por el tálamo.'},
+  {ids:['occipital','parietal','temporal'],c:'#f0a830',n:'La corteza la interpreta',x:'Cada lóbulo procesa un sentido: vista, tacto y oído.'},
+  {ids:['hipocampo','amigdala'],c:'#f0a830',n:'Se suma memoria y emoción',x:'El hipocampo y la amígdala la comparan con recuerdos y emociones.'},
+  {ids:['frontal'],c:'#f0a830',n:'El lóbulo frontal decide',x:'Planifica y elige qué hacer.'},
+  {ids:['cerebelo'],c:'#f0a830',n:'El cerebelo ajusta',x:'Coordina el movimiento para que sea preciso.'},
+  {ids:['tronco'],c:'#f0a830',n:'La orden baja al cuerpo',x:'Viaja por el tronco encefálico y la médula hasta los músculos.'}
+];
+const tB = tissueTex('#d9a6a2', ['#c48886', '#efc4bf', '#b0706e', '#e8b8b2'], false);
+addVeins(tB, [{...VR, n:18, len:45, w:3, d:5}, {...VB, n:12, len:55, w:3.5, d:5}]);
+const LOBE = {frontal:0x86a8ff, parietal:0xffd36e, temporal:0x86dc92, occipital:0xff96a6};
+d.lobeMeshes = [];
+const gyri = (n, s) => { const w = Math.sin(n.y * 5 + n.z * 4 + s) * 1.6 + Math.sin(n.x * 4 - n.z * 3 + s) * .8;
+  const a = Math.abs(Math.sin(n.x * 8 + n.z * 7 + w)), b = Math.abs(Math.sin(n.y * 8 - n.z * 8.5 + w * 1.3));
+  const v = Math.min(a, b); return -0.06 * Math.exp(-(v * v) / .07); };
+for (const s of [1, -1]) {
+  const g = new THREE.SphereGeometry(1, 240, 170), p = g.attributes.position, unit = [];
+  for (let i = 0; i < p.count; i++) {
+    const n = V(p.getX(i), p.getY(i), p.getZ(i)); unit.push(n);
+    let x = n.x, y = n.y, z = n.z;
+    if (x * s < 0) x *= .22;
+    if (y < -.2) y = -.2 + (y + .2) * .75;
+    y -= .35 * Math.exp(-((z - .1) ** 2) / .22) * Math.max(0, x * s) * Math.max(0, -y - .05);
+    if (z > .45 && y < 0) y *= .65;
+    p.setXYZ(i, x * .6 + .035 * s, y * .8 + .1, z * 1.1);
+  }
+  g.computeVertexNormals();
+  const nr = g.attributes.normal;
+  for (let i = 0; i < p.count; i++) { const dd = gyri(unit[i], s) * (unit[i].x * s < -.05 ? .35 : 1);
+    p.setXYZ(i, p.getX(i) + nr.getX(i) * dd, p.getY(i) + nr.getY(i) * dd, p.getZ(i) + nr.getZ(i) * dd); }
+  g.computeVertexNormals();
+  const cls = n => { if (n.z < -.62) return 'occipital'; if (n.y < -.22 - .35 * n.z && n.z > -.7 && n.x * s > -.2) return 'temporal'; if (n.z > .02) return 'frontal'; return 'parietal'; };
+  const idx = g.index.array, bins = {frontal:[], parietal:[], temporal:[], occipital:[]};
+  for (let i = 0; i < idx.length; i += 3) { const c = unit[idx[i]].clone().add(unit[idx[i+1]]).add(unit[idx[i+2]]).multiplyScalar(1/3); bins[cls(c)].push(idx[i], idx[i+1], idx[i+2]); }
+  for (const l in bins) {
+    const lg = g.clone(); lg.setIndex(bins[l]);
+    const m = new THREE.Mesh(lg, mat(0xffffff, {map:tB, bumpMap:tB.vbump, bumpScale:.006, transparent:true, clearcoat:.75, clearcoatRoughness:.25, roughness:.45, side:THREE.DoubleSide}));
+    const c = V(0, 0, 0); bins[l].forEach(k => c.add(V(p.getX(k), p.getY(k), p.getZ(k)))); c.multiplyScalar(1 / bins[l].length);
+    m.position.copy(V(c.x, c.y - .1, c.z).normalize().multiplyScalar(.015));
+    m.userData.lobe = LOBE[l]; d.lobeMeshes.push(m);
+    d.g.add(m); d.walls.push(m); d.reg(l, m, s > 0 ? V(c.x * 1.6 + .1, c.y * 1.25, c.z * 1.2) : undefined);
+  }
+}
+// Cerebelo con sus finas láminas
+{ const tC = tissueTex('#c99490', ['#b07a78', '#e0aaa6', '#9c6664'], false); addVeins(tC, [{...VR, n:10, len:35, w:2.5, d:4}]);
+  const g = shapeGeo(n => { const v = V(n.x * .6, n.y * .34, n.z * .42); const f = -.022 * Math.abs(Math.sin(n.y * 38 + n.z * 4)); const vm = Math.abs(n.x) < .12 ? -.05 * (1 - Math.abs(n.x) / .12) : 0; return v.add(n.clone().multiplyScalar(f + vm)); }, 130);
+  const m = new THREE.Mesh(g, mat(0xffffff, {map:tC, bumpMap:tC.vbump, bumpScale:.03, transparent:true, clearcoat:.7}));
+  m.position.set(0, -.6, -.72); m.rotation.x = .25; d.g.add(m); d.walls.push(m); d.reg('cerebelo', m, V(.62, -.72, -.85)); }
+// Tronco encefálico
+{ const stemM = mat(0xffffff, {map:tissueTex('#e2c0b4', ['#cfa89a', '#f0d6cc'], true), clearcoat:.6});
+  const pons = new THREE.Mesh(organic(new THREE.SphereGeometry(1, 40, 30), .04, 5), stemM); pons.position.set(0, -.62, -.15); pons.scale.set(.21, .2, .17); d.g.add(pons); d.reg('tronco', pons, V(.3, -1.15, -.25));
+  const m = new THREE.Mesh(limb([V(0,-.05,-.12),V(0,-.45,-.2),V(0,-.9,-.32),V(0,-1.3,-.42),V(0,-1.85,-.5)], tab([.2,.17,.15,.12,.09,.08])), stemM); d.g.add(m); d.reg('tronco', m); }
+// Estructuras internas (se ven con "Ver por dentro")
+const inner = (id, geo, col, pos, sc, anchor, o = {}) => { const m = new THREE.Mesh(geo, mat(col, Object.assign({clearcoat:.6}, o))); if (pos) m.position.copy(pos); if (sc) m.scale.set(...sc); d.g.add(m); d.reg(id, m, anchor); return m; };
+inner('cuerpo_calloso', tubeG([V(0,.02,.5),V(0,.24,.32),V(0,.3,0),V(0,.24,-.32),V(0,.04,-.5)], .065), 0xeee4d8, null, null, V(0,.42,.05));
+for (const s of [1, -1]) {
+  inner('talamo', organic(new THREE.SphereGeometry(1, 32, 24), .04, s), 0xc99a96, V(.11*s,-.08,-.1), [.11,.09,.15], s > 0 ? V(.24,-.04,-.12) : undefined);
+  inner('hipocampo', tubeG([V(.36*s,-.36,.22),V(.36*s,-.32,-.02),V(.3*s,-.2,-.28),V(.2*s,-.04,-.38)], .045), 0xe0c080, null, null, s > 0 ? V(.42,-.28,-.05) : undefined);
+  inner('amigdala', organic(new THREE.SphereGeometry(1, 24, 18), .05, s + 3), 0xe8a070, V(.36*s,-.38,.3), [.06,.06,.06], s > 0 ? V(.42,-.42,.34) : undefined);
+  inner('ventriculos', tubeG([V(.1*s,.05,.36),V(.13*s,.16,.1),V(.14*s,.13,-.22),V(.2*s,-.02,-.4),V(.3*s,-.2,-.24),V(.33*s,-.3,.04)], .05), 0x6fa8e8, null, null, s > 0 ? V(.2,.22,.0) : undefined, {transparent:true, opacity:.75});
+}
+inner('hipotalamo', new THREE.SphereGeometry(.07, 20, 16), 0xd28a7a, V(0,-.22,.06), null, V(.05,-.2,.14));
+inner('hipofisis', new THREE.SphereGeometry(.065, 20, 16), 0xd8a070, V(0,-.44,.15), null, V(.08,-.47,.22));
+inner('hipofisis', tubeG([V(0,-.26,.08),V(0,-.4,.13)], .018), 0xd8a070);
+// Arterias: polígono de Willis y ramas principales
+{ const artM = mat(0x8a0e1a, {clearcoat:.85});
+  const art = (pts, r, closed) => { const m = new THREE.Mesh(tubeG(pts, r, 60, closed), artM); d.g.add(m); d.reg('arterias_c', m, V(.1,-.46,.42)); };
+  const ring = []; for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; ring.push(V(Math.cos(a) * .16, -.4, .05 + Math.sin(a) * .2)); }
+  art(ring, .022, true);
+  art([V(0,-.45,0),V(0,-.65,.05),V(0,-.95,-.12),V(0,-1.3,-.27)], .03);
+  for (const s of [1, -1]) {
+    art([V(.13*s,-.4,.12),V(.44*s,-.37,.18),V(.62*s,-.12,.08),V(.62*s,.18,-.1),V(.48*s,.48,-.25)], .025);
+    art([V(.03*s,-.38,.25),V(.03*s,-.05,.62),V(.03*s,.4,.5),V(.03*s,.62,0),V(.03*s,.5,-.42)], .02);
+    art([V(.08*s,-.4,-.12),V(.3*s,-.38,-.45),V(.32*s,-.15,-.92)], .02);
+    art([V(.16*s,-.4,.1),V(.18*s,-.75,.14)], .03);
+  }
+}
+// Señales nerviosas (puntos dorados que viajan por la corteza)
+const ell = (v, k) => { const q = V(v.x / .6, (v.y - .1) / .8, v.z / 1.1).normalize(); return V(q.x * .6 * k, q.y * .8 * k + .1, q.z * 1.1 * k); };
+const sigCurves = [];
+for (let i = 0; i < 80; i++) { const a = ell(V(rnd()*2-1, rnd()*1.1-.1, rnd()*2-1), 1.0), b = ell(a.clone().add(V((rnd()-.5)*.9, (rnd()-.5)*.6, (rnd()-.5)*1.1)), 1.0);
+  sigCurves.push(new THREE.CatmullRomCurve3([a, ell(a.clone().add(b).multiplyScalar(.5), 1.03), b])); }
+const SN = 50;
+const sigCore = new THREE.InstancedMesh(new THREE.SphereGeometry(.022, 10, 8), new THREE.MeshBasicMaterial({color:0xffd27a}), SN);
+const sigHalo = new THREE.InstancedMesh(new THREE.SphereGeometry(.055, 12, 10), new THREE.MeshBasicMaterial({color:0xffa630, transparent:true, opacity:.28, blending:THREE.AdditiveBlending, depthWrite:false}), SN);
+d.g.add(sigCore, sigHalo);
+const sig = Array.from({length:SN}, () => ({c:Math.floor(rnd() * sigCurves.length), t:rnd(), sp:.6 + rnd() * .9}));
+const qI = new THREE.Quaternion(), m4 = new THREE.Matrix4(), sc = V(1, 1, 1);
+d.animate = dt => {
+  sigCore.visible = sigHalo.visible = state.signal;
+  d.lobeMeshes.forEach(m => m.material.color.setHex(state.lobes ? m.userData.lobe : 0xffffff));
+  if (!state.signal) return;
+  sig.forEach((p, i) => { p.t += dt * p.sp; if (p.t > 1) { p.t = 0; p.c = Math.floor(Math.random() * sigCurves.length); }
+    sigCurves[p.c].getPoint(p.t, tmp); const f = Math.sin(p.t * Math.PI); sc.set(f, f, f);
+    m4.compose(tmp, qI, sc); sigCore.setMatrixAt(i, m4); sigHalo.setMatrixAt(i, m4); });
+  sigCore.instanceMatrix.needsUpdate = sigHalo.instanceMatrix.needsUpdate = true;
+};
+detSteps(d);
+}
+
+/* ---------- riñones en detalle ---------- */
+{
+const d = makeDet('kidneys', {pos:V(.17, .29, -.15), scale:.1, bodyIds:['rinones'], stepsEl:'kSteps'});
+CAM.kidneys = {p:V(.95, .3, 7.6), t:V(.78, -.12, 0)};
+d.info = {
+  intro:{n:'Los riñones',t:'Órgano',x:'Son dos, del tamaño de un puño, a los lados de la columna. Filtran la sangre, eliminan los desechos en la orina y mantienen el equilibrio de agua, sales y presión arterial.',f:['Filtran unos 180 litros de sangre al día','Solo 1–2 litros de eso se convierten en orina','Cada riñón tiene alrededor de 1 millón de nefronas','Usa “Ver por dentro” para cortar el riñón por la mitad']},
+  corteza:{n:'Corteza renal',t:'Riñón',x:'La capa externa, cubierta por una cápsula fina. Aquí están los glomérulos, los filtros de cada nefrona.',f:[]},
+  medula:{n:'Pirámides renales',t:'Médula',x:'Zonas en forma de cono llenas de túbulos y conductos que concentran la orina y la llevan hacia los cálices.',f:['Cada riñón tiene de 8 a 18 pirámides']},
+  caliz:{n:'Cálices y pelvis renal',t:'Vía urinaria',x:'Embudos que recogen la orina que gotea de las pirámides y la juntan en la pelvis renal, de donde sale el uréter.',f:[]},
+  ureter:{n:'Uréter',t:'Vía urinaria',x:'Tubo que lleva la orina hasta la vejiga con ondas de contracción, no solo por gravedad.',f:['Mide unos 25–30 cm']},
+  arteria_r:{n:'Arteria renal',t:'Vasos',c:'o2',x:'Sale directo de la aorta y se ramifica entre las pirámides. Los riñones reciben cerca de una quinta parte de toda la sangre que bombea el corazón.',f:[]},
+  vena_r:{n:'Vena renal',t:'Vasos',c:'co2',x:'Devuelve la sangre ya filtrada a la vena cava inferior.',f:[]},
+  suprarrenal:{n:'Glándula suprarrenal',t:'Glándula',x:'Está encima de cada riñón y produce hormonas como la adrenalina y el cortisol, que preparan al cuerpo para el estrés.',f:[]},
+  nefrona:{n:'Nefrona (ampliada)',t:'Unidad de filtrado',x:'La pieza que filtra la sangre y forma la orina. Los puntos rojos son sangre y los amarillos el líquido que se convierte en orina.',f:['Cerca de 1 millón en cada riñón']},
+  glomerulo:{n:'Glomérulo',t:'Nefrona',x:'Ovillo de capilares dentro de la cápsula de Bowman. La presión de la sangre empuja agua y sustancias pequeñas hacia la cápsula; las células y las proteínas grandes se quedan en la sangre.',f:[]},
+  tubulo:{n:'Túbulos',t:'Nefrona',x:'Recuperan casi toda el agua, la glucosa y las sales útiles y las devuelven a la sangre.',f:['Alrededor del 99% del agua filtrada vuelve a la sangre']},
+  asa_henle:{n:'Asa de Henle',t:'Nefrona',x:'Baja hacia la médula y vuelve a subir; crea el ambiente salado que permite concentrar la orina.',f:[]},
+  colector:{n:'Conducto colector',t:'Nefrona',x:'Recibe la orina de varias nefronas y ajusta cuánta agua se recupera, según la hormona antidiurética.',f:[]}
+};
+d.labels = ['corteza','suprarrenal','arteria_r','vena_r','ureter','medula','caliz','nefrona','glomerulo','tubulo','asa_henle','colector'];
+['medula','caliz'].forEach(i => d.inside.add(i));
+d.steps = [
+  {ids:['arteria_r'],c:'#e0414b',n:'Llega la sangre',x:'Entra por la arteria renal.'},
+  {ids:['glomerulo'],c:'#e0414b',n:'Se filtra en el glomérulo',x:'Pasan agua, sales, azúcar y desechos.'},
+  {ids:['tubulo'],c:'#e8b830',n:'Se recupera lo útil',x:'Lo que el cuerpo necesita vuelve a la sangre.'},
+  {ids:['asa_henle'],c:'#e8b830',n:'Se concentra la orina',x:'El asa de Henle ayuda a ahorrar agua.'},
+  {ids:['colector','medula','caliz'],c:'#e8b830',n:'Se junta la orina',x:'Pasa por las pirámides a los cálices y la pelvis.'},
+  {ids:['ureter'],c:'#e8b830',n:'Baja a la vejiga',x:'El uréter la lleva con ondas de contracción.'}
+];
+const clip = new THREE.Plane(V(0, 0, -1), 0), clipMats = [];
+const cm = (o) => { const m = mat(0xffffff, o); clipMats.push(m); return m; };
+const tK = tissueTex('#7a2a26', ['#5a1814', '#93403a', '#6a201c'], false); addVeins(tK, [{...VR, n:14, len:45, w:3.5, d:5}, {...VB, n:10, len:45, w:3, d:4}]);
+const tCx = tissueTex('#b4564c', ['#9a4038', '#c86a5e', '#a84c44'], true);
+const tMed = tissueTex('#7e2228', ['#5e141a', '#9a3a3e'], true);
+const tCal = tissueTex('#e8d4b4', ['#d6bea0', '#f4e6d0'], false);
+const bean = k => organic(shapeGeo(n => { const v = V(n.x * .62, n.y, n.z * .44); if (n.x < 0) v.x += .55 * Math.exp(-n.y * n.y * 4) * (-n.x) * .62; return v.multiplyScalar(k); }, 120), .012 * k, 3);
+const cap = new THREE.Mesh(bean(1), cm({map:tK, bumpMap:tK.vbump, bumpScale:.035, side:THREE.DoubleSide, clearcoat:.85, clearcoatRoughness:.2}));
+d.g.add(cap); d.walls.push(cap); d.reg('corteza', cap, V(.62, .55, .3));
+const cx = new THREE.Mesh(bean(.9), cm({map:tCx, side:THREE.BackSide, roughness:.6})); d.g.add(cx); d.walls.push(cx); d.reg('corteza', cx);
+const S = V(-.14, 0, 0), dirs = [];
+for (let i = 0; i < 8; i++) { const a = -2.1 + i * (4.2 / 7); dirs.push(V(Math.cos(a) * .62, Math.sin(a), 0).normalize()); }
+const medM = cm({map:tMed, roughness:.55, side:THREE.DoubleSide}), calM = cm({map:tCal, clearcoat:.5, side:THREE.DoubleSide});
+const up = V(0, 1, 0);
+dirs.forEach((dr, i) => {
+  const g = new THREE.ConeGeometry(.15, .36, 22).scale(1, 1, .6);
+  const m = new THREE.Mesh(g, medM); m.quaternion.setFromUnitVectors(up, dr.clone().negate());
+  m.position.copy(S.clone().addScaledVector(dr, .46)); d.g.add(m); d.reg('medula', m, i === 2 ? V(.3, .35, .15) : undefined);
+  const c = new THREE.Mesh(tubeG([S.clone().addScaledVector(dr, .27), S.clone().addScaledVector(dr, .16), V(-.33, -.02, 0)], .05, 16), calM); d.g.add(c); d.reg('caliz', c, i === 4 ? V(-.2, -.3, .15) : undefined);
+});
+{ const pel = new THREE.Mesh(organic(new THREE.SphereGeometry(1, 40, 30), .05, 9), calM); pel.position.set(-.38, -.05, 0); pel.scale.set(.18, .26, .14); d.g.add(pel); d.reg('caliz', pel); }
+const urM = mat(0xffffff, {map:tCal, clearcoat:.5});
+const ureterPts = [V(-.45,-.22,0),V(-.6,-.55,.02),V(-.6,-1.2,.05),V(-.52,-2.1,.08)];
+{ const u = new THREE.Mesh(limb(ureterPts, () => .055, 40), urM); d.g.add(u); d.reg('ureter', u, V(-.78, -1.35, .1)); }
+const artM = cm({color:0x8a0e1a, clearcoat:.85}), venM = cm({color:0x22307e, clearcoat:.85});
+const artPts = [V(-1.7,.26,-.05),V(-1.05,.2,0),V(-.58,.13,.02),V(-.28,.1,0)], venPts = [V(-1.7,-.06,.13),V(-1.05,-.01,.13),V(-.58,.02,.1),V(-.28,0,.05)];
+{ const a = new THREE.Mesh(tubeG(artPts, .07), artM); d.g.add(a); d.reg('arteria_r', a, V(-1.25, .38, .1));
+  const v = new THREE.Mesh(tubeG(venPts, .085), venM); d.g.add(v); d.reg('vena_r', v, V(-1.25, -.2, .25));
+  for (let i = 0; i < 7; i++) { const g = dirs[i].clone().add(dirs[i+1]).normalize();
+    const side = V(-g.y, g.x, 0).multiplyScalar(.1);
+    const ai = new THREE.Mesh(tubeG([V(-.28,.1,0), S.clone().addScaledVector(g, .3), S.clone().addScaledVector(g, .62), S.clone().addScaledVector(g, .66).add(side)], .022, 24), artM); d.g.add(ai); d.reg('arteria_r', ai);
+    const vi = new THREE.Mesh(tubeG([V(-.28,0,.05), S.clone().addScaledVector(g, .3).add(V(0,0,-.05)), S.clone().addScaledVector(g, .62).add(V(0,0,-.05)), S.clone().addScaledVector(g, .66).sub(side).add(V(0,0,-.05))], .02, 24), venM); d.g.add(vi); d.reg('vena_r', vi); } }
+{ const ad = new THREE.Mesh(organic(shapeGeo(n => V(n.x * .34, n.y * .2 * (1 - .3 * n.x), n.z * .2), 60), .03, 13), cm({map:TEX.panc, clearcoat:.6}));
+  ad.position.set(.02, 1.07, 0); ad.rotation.z = .35; d.g.add(ad); d.reg('suprarrenal', ad, V(.35, 1.25, .1)); }
+
+// Nefrona ampliada
+const N = new THREE.Group(); N.position.set(2.15, -.1, .3); N.scale.setScalar(.85); d.g.add(N);
+{ const ring = new THREE.Mesh(new THREE.TorusGeometry(1.3, .012, 8, 100), mat(0xf1d9a8, {emissive:0x5a4a2a})); N.add(ring); ring.userData.id = 'nefrona'; d.pick.push(ring); d.parts.nefrona = {meshes:[], anchor:V(2.15, 1.18, .3)}; }
+const BC = V(-.45, .55, 0);
+{ const bow = new THREE.Mesh(new THREE.SphereGeometry(.22, 32, 24), mat(0xf2e2c6, {transparent:true, opacity:.35, clearcoat:1, side:THREE.DoubleSide})); bow.position.copy(BC); N.add(bow); d.reg('glomerulo', bow, V(2.15 - .62, .62, .3));
+  const gp = []; for (let i = 0; i < 28; i++) gp.push(BC.clone().add(V(rnd()-.5, rnd()-.5, rnd()-.5).normalize().multiplyScalar(.08 + rnd() * .07)));
+  const gl = new THREE.Mesh(tubeG(gp, .02, 200), mat(0xb3141f, {clearcoat:.8})); N.add(gl); d.reg('glomerulo', gl);
+  N.add(new THREE.Mesh(tubeG([V(-1.1,.95,0),V(-.75,.78,0),V(-.55,.63,0)], .035), mat(0xb3141f, {clearcoat:.8})));
+  N.add(new THREE.Mesh(tubeG([V(-.5,.68,.05),V(-.78,.88,.12),V(-1.1,1.0,.16)], .03), mat(0x7a0f1c, {clearcoat:.8}))); }
+const pct = [V(-.28,.44,0)]; for (let i = 1; i <= 18; i++) pct.push(V(-.08 + .16 * Math.cos(i * .9), .45 + .12 * Math.sin(i * 1.3), .14 * Math.sin(i * .9)));
+pct.push(V(.15,.2,0));
+const loop = [V(.15,.2,0),V(.15,-.85,0),V(.28,-1.02,0),V(.41,-.85,0),V(.41,.22,0)];
+const dct = [V(.41,.22,0)]; for (let i = 1; i <= 12; i++) dct.push(V(.62 + .13 * Math.cos(i * 1.1), .5 + .1 * Math.sin(i * 1.4), .12 * Math.sin(i * 1.1)));
+dct.push(V(.95,.62,0));
+const duct = [V(.95,.62,0),V(.95,-.2,0),V(.95,-1.1,0)];
+const tubM = mat(0xe8cc8a, {transparent:true, opacity:.88, clearcoat:.9});
+[[pct,'tubulo',V(2.1,.85,.5)],[loop,'asa_henle',V(2.4,-1.1,.5)],[dct,'tubulo'],[duct,'colector',V(3.15,-.6,.4)]].forEach(([pts, id, an]) => { const m = new THREE.Mesh(tubeG(pts, .04, 160), tubM); N.add(m); d.reg(id, m, an); });
+N.add(new THREE.Mesh(tubeG([V(-.78,.88,.12),V(.06,.2,.12),V(.06,-.95,.12),V(.28,-1.12,.12)], .015, 60), mat(0xb3141f)));
+N.add(new THREE.Mesh(tubeG([V(.28,-1.12,.12),V(.5,-.95,.12),V(.5,.3,.12),V(1.2,.45,.12)], .015, 60), mat(0x2c3a9a)));
+// Partículas: sangre y orina
+const mkPts = (n, col, r = .03) => { const im = new THREE.InstancedMesh(new THREE.SphereGeometry(r, 8, 6), new THREE.MeshBasicMaterial({color:col}), n); return im; };
+const flowsK = [
+  {curve:new THREE.CatmullRomCurve3([...artPts, S.clone().addScaledVector(dirs[3], .5)]), im:mkPts(26, 0xff3040), parent:d.g, sp:.18},
+  {curve:new THREE.CatmullRomCurve3([S.clone().addScaledVector(dirs[5], .5), ...venPts.slice().reverse()]), im:mkPts(22, 0x4a6aff), parent:d.g, sp:.16},
+  {curve:new THREE.CatmullRomCurve3([V(-.33,-.02,0), ...ureterPts]), im:mkPts(22, 0xffd23a), parent:d.g, sp:.1},
+  {curve:new THREE.CatmullRomCurve3([...pct, ...loop.slice(1), ...dct.slice(1), ...duct.slice(1)], false, 'centripetal'), im:mkPts(40, 0xffd23a, .028), parent:N, sp:.05},
+  {curve:new THREE.CatmullRomCurve3([V(-1.1,.95,0),V(-.75,.78,0),BC,V(-.5,.68,.05),V(-.78,.88,.12),V(-1.1,1.0,.16)]), im:mkPts(16, 0xff3040, .028), parent:N, sp:.14}
+];
+flowsK.forEach(f => { f.parent.add(f.im); f.off = Array.from({length:f.im.count}, (_, i) => i / f.im.count); });
+const m4 = new THREE.Matrix4(), wp = V(0, 0, 0);
+d.cutFn = c => clipMats.forEach(m => { m.clippingPlanes = c ? [clip] : []; m.needsUpdate = true; });
+let prK = 0;
+d.animate = dt => {
+  d.g.getWorldPosition(wp); clip.setFromNormalAndCoplanarPoint(V(0, 0, -1), wp);
+  flowsK.forEach(f => f.im.visible = state.filter);
+  if (!state.filter) return;
+  prK += dt;
+  flowsK.forEach(f => { for (let i = 0; i < f.im.count; i++) { f.curve.getPointAt((f.off[i] + prK * f.sp) % 1, tmp); m4.makeTranslation(tmp.x, tmp.y, tmp.z); f.im.setMatrixAt(i, m4); } f.im.instanceMatrix.needsUpdate = true; });
+};
+detSteps(d);
+}
+
+/* ---------- ginecología ---------- */
+{
+// Útero y ovarios en la vista del cuerpo
+const bUt = organ('utero', organic(new THREE.SphereGeometry(1, 40, 30), .04, 31), TEX.bladder, V(0, -.12, -.03), [.055, .065, .04]);
+for (const s of [1, -1]) organ('utero', blob(.05, 32 + s), TEX.panc, V(.11 * s, -.1, -.04), [.025, .016, .018]);
+BINFO.utero = {n:'Útero y ovarios', t:'Sistema reproductor femenino', c:'', x:'Tócalos para abrir el módulo de ginecología: ciclo menstrual, fecundación, embarazo, enfermedades y estudios.', f:[]};
+BLBL.push({id:'utero', o:V(0, -.12, .02), side:1, p:V(.98, -.1, 0)});
+
+const d = makeDet('gyn', {pos:V(0, -.13, -.03), scale:.07, bodyIds:['utero'], stepsEl:'gFec'});
+CAM.gyn = {p:V(.2, .3, 7.4), t:V(0, -.2, 0)};
+const clip = new THREE.Plane(V(0, 0, -1), 0), clipMats = [];
+const cm = o => { const m = mat(0xffffff, o); clipMats.push(m); return m; };
+d.cutFn = c => clipMats.forEach(m => { m.clippingPlanes = c ? [clip] : []; m.needsUpdate = true; });
+
+const tU = tissueTex('#d98a8c', ['#c06a70', '#eaa6a4', '#b05a62'], true); addVeins(tU, [{...VR, n:16, len:45, w:3.5, d:5}, {...VB, n:10, len:45, w:3, d:4}]);
+const tEn = tissueTex('#a8202e', ['#7a1020', '#c8404a', '#8e1828'], false);
+const tOv = tissueTex('#ead0c4', ['#d8b4a6', '#f6e2d8', '#caa296'], false); addVeins(tOv, [{...VR, n:10, len:35, w:2.5, d:4}]);
+const tVg = tissueTex('#d99a96', ['#c47e7c', '#e8b4b0'], true);
+const tMy = tissueTex('#efd8cc', ['#dcc0b2', '#f8e8de', '#e0c4b8'], true);
+
+// --- Útero (grupo U: crece en el embarazo desde el cuello) ---
+const U = new THREE.Group(); U.position.set(0, -.95, 0); d.g.add(U);
+const uy = (x, y, z) => V(x, y + .95, z);
+const lathe = (pts, seg = 96) => new THREE.LatheGeometry(new THREE.SplineCurve(pts.map(([r, y]) => new THREE.Vector2(r, y))).getPoints(60), seg).translate(0, .95, 0);
+const uterus = new THREE.Mesh(organic(lathe([[.001,1.12],[.35,1.1],[.7,.98],[.88,.75],[.9,.45],[.78,.1],[.58,-.2],[.4,-.38],[.34,-.55],[.33,-.8],[.28,-.95],[.001,-.98]]), .02, 5),
+  cm({map:tU, bumpMap:tU.vbump, bumpScale:.03, side:THREE.DoubleSide, clearcoat:.8, clearcoatRoughness:.2}));
+uterus.scale.z = .62; U.add(uterus); d.walls.push(uterus); d.reg('utero', uterus, V(1.0, .75, .3));
+const cervix = new THREE.Mesh(lathe([[.355,-.5],[.355,-.78],[.3,-.94],[.12,-1.0],[.001,-1.0]]), cm({map:tU, color:0xffe4e0, side:THREE.DoubleSide, clearcoat:.8}));
+cervix.scale.z = .64; U.add(cervix); d.walls.push(cervix); d.reg('cuello', cervix, V(.55, -.78, .3));
+const lining = new THREE.Mesh(lathe([[.001,.82],[.18,.8],[.42,.7],[.5,.55],[.38,.2],[.18,-.1],[.07,-.32],[.05,-.6],[.04,-.92],[.001,-.95]]), cm({map:tEn, side:THREE.DoubleSide, clearcoat:.7, roughness:.35}));
+U.add(lining); d.reg('endometrio', lining, V(.25, .5, .2));
+const setL = L => lining.scale.set(L, 1, .38 * L);
+// Vagina (fija)
+const vag = new THREE.Mesh(limb([V(0,-.96,0),V(0,-1.4,.08),V(0,-1.9,.18),V(0,-2.25,.26)], tab([.29,.3,.3,.32]), 40), cm({map:tVg, side:THREE.DoubleSide, clearcoat:.6}));
+d.g.add(vag); d.reg('vagina', vag, V(.5, -1.65, .3));
+// Trompas, fimbrias, ovarios y ligamentos
+const adnexa = new THREE.Group(); d.g.add(adnexa);
+const tubeCurve = {}, ovaryC = {}, ovaries = {};
+for (const s of [1, -1]) {
+  const pts = [V(.72*s,.88,0),V(1.15*s,1.03,0),V(1.6*s,1.03,.02),V(2.0*s,.82,.05),V(2.16*s,.42,.08),V(2.06*s,.12,.12)];
+  tubeCurve[s] = new THREE.CatmullRomCurve3(pts.slice().reverse());
+  const t = new THREE.Mesh(limb(pts, tab([.07,.07,.09,.12,.14,.15]), 60), mat(0xffffff, {map:tU, color:0xffe8e4, clearcoat:.7})); adnexa.add(t); d.reg('trompas', t, s > 0 ? V(1.5, 1.32, .2) : undefined);
+  const E = pts[5];
+  for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2, dir = V(Math.cos(a) * .6 + .25 * s, -.9, Math.sin(a) * .6).normalize();
+    const f = new THREE.Mesh(tubeG([E, E.clone().addScaledVector(dir, .14), E.clone().addScaledVector(dir, .26).add(V(0, 0, .03))], .024, 12), mat(0xffffff, {map:tU, color:0xffe8e4})); adnexa.add(f); d.reg('trompas', f); }
+  ovaryC[s] = V(1.72 * s, -.14, -.12);
+  const o = new THREE.Mesh(organic(new THREE.SphereGeometry(1, 64, 48), .04, 40 + s), mat(0xffffff, {map:tOv, bumpMap:tOv.vbump, bumpScale:.03, clearcoat:.7}));
+  o.position.copy(ovaryC[s]); o.scale.set(.34, .21, .22); adnexa.add(o); ovaries[s] = o; d.reg('ovarios', o, s > 0 ? V(2.2, -.42, .1) : undefined);
+  for (let k = 0; k < 6; k++) { const n = V(rnd()-.5, rnd()-.5, rnd()-.3).normalize(); const f = new THREE.Mesh(new THREE.SphereGeometry(.04 + rnd() * .02, 16, 12), mat(0xf6e7b0, {transparent:true, opacity:.8, clearcoat:1}));
+    f.position.set(ovaryC[s].x + n.x * .31, ovaryC[s].y + n.y * .19, ovaryC[s].z + n.z * .2); adnexa.add(f); d.reg('ovarios', f); }
+  const lg = mat(0xc98a86, {clearcoat:.5});
+  const l1 = new THREE.Mesh(tubeG([V(.7*s,.55,-.08),V(1.1*s,.2,-.1),V(1.42*s,-.08,-.12)], .04), lg); adnexa.add(l1); d.reg('ligamentos', l1, V(1.15, .05, -.1));
+  const l2 = new THREE.Mesh(tubeG([V(.78*s,.78,.12),V(1.3*s,.4,.5),V(1.75*s,-.3,.72)], .035), lg); adnexa.add(l2); d.reg('ligamentos', l2);
+  const ua = new THREE.Mesh(tubeG([V(.95*s,-.48,0),V(.62*s,-.36,.02),V(.86*s,.2,.02),V(.84*s,.86,0)], .03), mat(0x8a0e1a, {clearcoat:.85})); adnexa.add(ua); d.reg('arterias_u', ua, s > 0 ? V(1.1, -.35, .25) : undefined);
+}
+// Folículo dominante, cuerpo lúteo y óvulo
+const domPos = ovaryC[1].clone().add(V(.14, .1, .15));
+const dom = new THREE.Mesh(new THREE.SphereGeometry(.16, 32, 24), mat(0xfbe9b0, {transparent:true, opacity:.75, clearcoat:1})); dom.position.copy(domPos); adnexa.add(dom); d.reg('foliculo', dom, V(2.25, .2, .3));
+const cl = new THREE.Mesh(organic(new THREE.SphereGeometry(.14, 32, 24), .04, 7), mat(0xf2c14e, {clearcoat:.6})); cl.position.copy(domPos); adnexa.add(cl); d.reg('foliculo', cl);
+const egg = new THREE.Group(); d.g.add(egg);
+egg.add(new THREE.Mesh(new THREE.SphereGeometry(.05, 24, 18), mat(0xfff0e0, {clearcoat:1, emissive:0x3a2a10})));
+const eggHalo = new THREE.Mesh(new THREE.SphereGeometry(.085, 24, 18), new THREE.MeshBasicMaterial({color:0xffe2a0, transparent:true, opacity:.3, blending:THREE.AdditiveBlending, depthWrite:false})); egg.add(eggHalo);
+// Sangrado menstrual
+const menCurve = new THREE.CatmullRomCurve3([V(0,.35,0),V(0,-.3,0),V(0,-.95,0),V(0,-1.6,.12),V(0,-2.3,.28)]);
+const menIM = new THREE.InstancedMesh(new THREE.SphereGeometry(.03, 8, 6), new THREE.MeshBasicMaterial({color:0xb3141f}), 26); d.g.add(menIM);
+// Espermatozoides
+const spGeo = merge([new THREE.SphereGeometry(.026, 10, 8).scale(1, .62, .62), new THREE.CylinderGeometry(.005, .002, .13, 6).rotateZ(Math.PI / 2).translate(-.085, 0, 0)]);
+const SPN = 40, spIM = new THREE.InstancedMesh(spGeo, mat(0xf2f4ff, {clearcoat:1}), SPN); d.g.add(spIM);
+const sperm = Array.from({length:SPN}, (_, i) => { const s = i % 3 ? 1 : -1, j = () => (rnd() - .5) * .12;
+  return {curve:new THREE.CatmullRomCurve3([V(j(),-2.2,.24),V(j(),-1.5,.12),V(j(),-.95,0),V(j()*2,-.4,0),V(.25*s+j(),.4,j()),V(.72*s,.86,0),V(1.15*s,1.03,j()*.3),V(1.6*s,1.03,.02),V(1.92*s,.86,.04)]),
+    sp:.7 + rnd() * .5, reach:i < 6 ? 1 : .25 + rnd() * .6}; });
+// Cigoto, mórula y blastocisto
+const cellIM = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 16, 12), mat(0xf6d6c8, {clearcoat:1, transparent:true, opacity:.95}), 16); d.g.add(cellIM);
+const blast = new THREE.Mesh(new THREE.SphereGeometry(.085, 24, 18), mat(0xf6d6c8, {transparent:true, opacity:.4, clearcoat:1, side:THREE.DoubleSide})); d.g.add(blast);
+const cellOff = Array.from({length:16}, () => V(rnd()-.5, rnd()-.5, rnd()-.5).normalize());
+const implant = V(.12, .62, -.16);
+
+// --- Embarazo (dentro de U) ---
+const preg = new THREE.Group(); U.add(preg);
+const sac = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 36), mat(0xbfd8ff, {transparent:true, opacity:.22, clearcoat:1, side:THREE.DoubleSide, depthWrite:false}));
+sac.position.copy(uy(0, .4, 0)); sac.scale.set(.7, .62, .42); preg.add(sac); d.reg('saco', sac);
+const tPl = tissueTex('#7a1a26', ['#5a0e18', '#9a2a36', '#6a1420'], false); addVeins(tPl, [{...VB, n:14, len:40, w:3, d:5}, {...VR, n:10, len:40, w:3, d:5}]);
+const plac = new THREE.Mesh(organic(new THREE.SphereGeometry(1, 48, 36), .08, 17), mat(0xffffff, {map:tPl, bumpMap:tPl.vbump, bumpScale:.03, clearcoat:.6}));
+plac.position.copy(uy(0, .86, -.2)); plac.scale.set(.42, .1, .28); plac.rotation.x = -.55; preg.add(plac); d.reg('placenta', plac);
+const fetus = new THREE.Group(); preg.add(fetus); fetus.position.copy(uy(0, .4, .02));
+const skinF = mat(0xd98472, {clearcoat:.5, roughness:.5, sheen:new THREE.Color(0x3a1a1a)});
+const embryo = new THREE.Group(); fetus.add(embryo);
+{ const h = new THREE.Mesh(organic(new THREE.SphereGeometry(1, 32, 24), .03, 2), skinF); h.position.set(0, .2, .04); h.scale.setScalar(.17); embryo.add(h);
+  embryo.add(new THREE.Mesh(limb([V(0,.08,-.04),V(-.06,-.1,-.08),V(0,-.27,0),V(.08,-.3,.12)], tab([.14,.11,.07,.025]), 30), skinF)); }
+const fet = new THREE.Group(); fetus.add(fet);
+{ const h = new THREE.Mesh(organic(new THREE.SphereGeometry(1, 48, 36), .015, 3), skinF); h.position.set(0, .32, .03); h.scale.set(.25, .28, .26); fet.add(h);
+  const b = new THREE.Mesh(organic(new THREE.SphereGeometry(1, 40, 30), .015, 4), skinF); b.position.set(0, -.08, -.02); b.scale.set(.19, .3, .18); b.rotation.x = .3; fet.add(b);
+  for (const s of [1, -1]) {
+    fet.add(new THREE.Mesh(limb([V(.15*s,.12,.06),V(.2*s,-.02,.2),V(.05*s,.1,.27)], tab([.055,.045,.035]), 20), skinF));
+    fet.add(new THREE.Mesh(limb([V(.1*s,-.3,.02),V(.15*s,-.18,.28),V(.09*s,-.42,.26),V(.06*s,-.33,.36)], tab([.075,.06,.045,.035]), 24), skinF));
+  } }
+const fHeart = new THREE.Mesh(new THREE.SphereGeometry(.035, 16, 12), new THREE.MeshBasicMaterial({color:0xff3b4a})); fetus.add(fHeart);
+fetus.children.slice(0, 2).forEach(g => g.traverse(m => { if (m.isMesh) { m.userData.id = 'feto'; d.pick.push(m); } }));
+d.parts.feto = {meshes:[], anchor:V(.6, 0, .3)};
+{ const pts = []; const A = uy(0, .78, -.14), B = uy(0, .3, .1);
+  for (let i = 0; i <= 14; i++) { const t = i / 14, p = A.clone().lerp(B, t); p.x += Math.sin(t * 9) * .07; p.z += Math.cos(t * 9) * .07 + Math.sin(t * Math.PI) * .12; pts.push(p); }
+  const cord = new THREE.Mesh(tubeG(pts, .022, 120), mat(0xd9c8e8, {clearcoat:1})); preg.add(cord); d.reg('cordon', cord); }
+
+// --- Marcadores de enfermedades y estudios ---
+const PAT = {}, mk = (key) => { const g = new THREE.Group(); g.visible = false; d.g.add(g); PAT[key] = g; return g; };
+const mkU = (key) => { const g = new THREE.Group(); g.visible = false; U.add(g); PAT[key] = g; return g; };
+const ball = (g, p, r, m, amp = .02, sd = 1) => { const b = new THREE.Mesh(organic(new THREE.SphereGeometry(1, 40, 30), amp, sd), m); b.position.copy(p); b.scale.setScalar(r); g.add(b); return b; };
+const myoM = mat(0xffffff, {map:tMy, clearcoat:.6});
+{ const g = mk('quiste'); ball(g, ovaryC[-1].clone().add(V(-.18, .06, .14)), .3, mat(0xd6eaff, {transparent:true, opacity:.55, clearcoat:1}), .01); }
+{ const g = mk('sop'); for (const s of [1, -1]) for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2; ball(g, ovaryC[s].clone().add(V(Math.cos(a) * .36, Math.sin(a) * .22, .12)), .055, mat(0x3a2a40, {transparent:true, opacity:.8, clearcoat:1}), 0); } }
+{ const g = mkU('miomas'); ball(g, uy(.18, .5, .04), .2, myoM, .03, 2); ball(g, uy(-.55, .35, 0), .24, myoM, .03, 3); ball(g, uy(.82, .98, .26), .22, myoM, .03, 4);
+  g.add(new THREE.Mesh(tubeG([uy(.62,.82,.18), uy(.75,.92,.24)], .06), myoM)); }
+{ const g = mkU('polipo'); ball(g, uy(.1, .4, 0), .085, mat(0xc8404a, {clearcoat:.8}), .02); g.add(new THREE.Mesh(tubeG([uy(.02,.6,0), uy(.08,.47,0)], .025), mat(0xc8404a))); }
+{ const g = mk('endometriosis'); const dm = mat(0x4a0c14, {clearcoat:.8});
+  for (let k = 0; k < 22; k++) { const opts = [V((rnd()-.5)*1.4, rnd()*.9 - .3, -.55), ovaryC[rnd() < .5 ? 1 : -1].clone().add(V((rnd()-.5)*.5, (rnd()-.5)*.3, .18)), V((rnd() < .5 ? 1 : -1) * (1.1 + rnd() * .8), 1.0 + rnd() * .1, .1)];
+    ball(g, opts[k % 3], .03 + rnd() * .03, dm, .2, k); }
+  ball(g, ovaryC[1].clone().add(V(.1, -.05, .15)), .2, mat(0x4a1a14, {clearcoat:.9}), .02); }
+{ const g = mkU('adenomiosis'); const dm = mat(0x5a0c18); for (let k = 0; k < 40; k++) { const a = rnd() * Math.PI * 2, y = rnd() * 1.0 - .1, r = .62 + rnd() * .12; ball(g, uy(Math.cos(a) * r * (1 - Math.max(0, y - .6)), y, Math.sin(a) * r * .55), .025, dm, 0); } }
+{ const g = mkU('cancer_cervix'); ball(g, uy(.08, -.9, .2), .16, mat(0xc85a5a, {clearcoat:.4, roughness:.7}), .25, 9); ball(g, uy(-.1, -.86, .18), .1, mat(0xe8d8d0, {roughness:.8}), .3, 10); }
+{ const g = mkU('cancer_endometrio'); ball(g, uy(0, .55, 0), .26, mat(0x9a2a3a, {roughness:.7, clearcoat:.3}), .22, 11); }
+{ const g = mk('cancer_ovario'); ball(g, ovaryC[1].clone().add(V(.05, .05, .05)), .46, mat(0xffffff, {map:tOv, color:0xe8c0b0, roughness:.6}), .2, 12); }
+{ const g = mk('ectopico'); const p = tubeCurve[1].getPointAt(.25); ball(g, p, .17, mat(0xffffff, {map:tU, color:0xffd0cc}), .02); ball(g, p.clone().add(V(0, 0, .12)), .09, mat(0xbfd8ff, {transparent:true, opacity:.5})); }
+const toolM = mat(0xc9ced6, {metalness:.6, roughness:.3, clearcoat:1});
+const tool = (g, a, b, r = .025) => g.add(new THREE.Mesh(tubeG([a, b], r, 8), toolM));
+{ const g = mk('papanicolaou'); tool(g, V(0,-2.6,.4), V(0,-1.02,.05)); ball(g, V(0,-1.0,.05), .05, toolM, .3); }
+PAT.vph = PAT.papanicolaou;
+{ const g = mk('ultrasonido'); tool(g, V(0,-2.6,.42), V(0,-1.25,.14), .07);
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(1.05, 2.0, 40, 1, true), new THREE.MeshBasicMaterial({color:0x6fb8ff, transparent:true, opacity:.14, side:THREE.DoubleSide, depthWrite:false, blending:THREE.AdditiveBlending}));
+  cone.rotation.x = Math.PI; cone.position.set(0, -.25, 0); g.add(cone); }
+{ const g = mk('colposcopia'); const r = new THREE.Mesh(new THREE.TorusGeometry(.32, .04, 12, 48), toolM); r.position.set(0, -1.05, 1.1); r.rotation.x = .35; g.add(r);
+  const lens = new THREE.Mesh(new THREE.CircleGeometry(.3, 40), new THREE.MeshBasicMaterial({color:0x9fd4ff, transparent:true, opacity:.18, side:THREE.DoubleSide})); lens.position.copy(r.position); lens.rotation.x = .35; g.add(lens); }
+{ const g = mk('histeroscopia'); tool(g, V(0,-2.6,.38), V(0,-.95,0), .04); tool(g, V(0,-.95,0), V(0,.4,0), .035);
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(.06, 16, 12), new THREE.MeshBasicMaterial({color:0xfff2c0}))).position.set(0, .42, 0); }
+{ const g = mk('biopsia'); tool(g, V(0,-2.6,.38), V(0,-.95,0), .02); tool(g, V(0,-.95,0), V(.05,.72,0), .018); }
+{ const g = mk('laparoscopia'); [[V(-.1,2.6,1.6),V(0,.95,.45)],[V(1.4,2.2,1.4),V(.6,.7,.4)],[V(-1.4,2.2,1.4),V(-.6,.7,.4)]].forEach(([a, b]) => tool(g, a, b, .04));
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(.05, 12, 10), new THREE.MeshBasicMaterial({color:0xfff2c0}))).position.set(0, .93, .44); }
+
+// --- Contenido ---
+const TABI = {
+  anat:{n:'Órganos reproductores femeninos',t:'Anatomía',x:'Están en la pelvis: el útero en el centro, una trompa de Falopio y un ovario a cada lado, y abajo el cuello uterino y la vagina. Toca cualquier parte o elige una de la lista.',f:['Usa “Ver por dentro” para cortar el útero por la mitad','Las demás pestañas muestran el ciclo, la fecundación, el embarazo, enfermedades y estudios']},
+  fec:{n:'De la fecundación a la implantación',t:'Fecundación',x:'En la primera semana después de la ovulación, un espermatozoide fecunda al óvulo en la trompa y el embrión viaja al útero para implantarse. Mira la animación o toca un paso.',f:[]},
+  pat:{n:'Quistes, tumores y enfermedades',t:'Enfermedades',x:'Elige una condición para verla en el modelo y conocer sus síntomas y cómo se detecta.',f:['Este contenido es educativo y no reemplaza la consulta médica']},
+  est:{n:'Estudios ginecológicos',t:'Estudios',x:'Elige un estudio para ver dónde se hace y para qué sirve.',f:['Tu ginecólogo o ginecóloga te dirá cuáles necesitas según tu edad e historia']}
+};
+d.info = {
+  intro:TABI.anat,
+  utero:{n:'Útero',t:'Órgano',x:'Órgano muscular hueco con forma de pera invertida, donde se implanta y crece el embarazo. Su pared tiene tres capas: perimetrio por fuera, miometrio (músculo) en medio y endometrio por dentro.',f:['Mide unos 7–8 cm fuera del embarazo','En el embarazo aumenta cientos de veces su volumen']},
+  endometrio:{n:'Endometrio',t:'Capa interna del útero',x:'Revestimiento interno del útero. Cada ciclo se engrosa para recibir un embarazo y, si no lo hay, se desprende: eso es la menstruación.',f:['Su grosor va de unos pocos milímetros a más de 1 cm']},
+  cuello:{n:'Cuello uterino (cérvix)',t:'Útero',x:'Parte baja y estrecha del útero que se abre hacia la vagina. Produce un moco que cambia con el ciclo y en el parto se dilata hasta unos 10 cm.',f:[]},
+  vagina:{n:'Vagina',t:'Órgano',x:'Conducto muscular y elástico que une el cuello uterino con el exterior. Por aquí sale la menstruación y nace el bebé en el parto vaginal.',f:[]},
+  trompas:{n:'Trompas de Falopio',t:'Órgano',x:'Dos tubos que van del útero hacia los ovarios. Sus fimbrias, en forma de dedos, atrapan el óvulo, y la fecundación suele ocurrir en su parte ancha, la ampolla.',f:['Miden unos 10–12 cm']},
+  ovarios:{n:'Ovarios',t:'Glándula',x:'Guardan los óvulos y producen estrógeno y progesterona. Cada mes madura un folículo que libera un óvulo en la ovulación.',f:['Tamaño de una almendra grande (3–4 cm)','Al nacer contienen alrededor de 1 a 2 millones de óvulos inmaduros']},
+  ligamentos:{n:'Ligamentos',t:'Sostén',x:'Bandas que mantienen el útero y los ovarios en su lugar, como el ligamento redondo y el ligamento ovárico.',f:[]},
+  arterias_u:{n:'Arterias uterinas',t:'Vasos',c:'o2',x:'Llevan la sangre al útero; en el embarazo aumentan mucho su flujo para alimentar a la placenta.',f:[]},
+  foliculo:{n:'Folículo dominante y cuerpo lúteo',t:'Ovario',x:'El folículo es el saco donde madura el óvulo. Después de la ovulación se transforma en el cuerpo lúteo, que produce progesterona.',f:[]},
+  placenta:{n:'Placenta',t:'Embarazo',x:'Órgano temporal que pasa oxígeno y nutrientes de la madre al bebé y retira sus desechos, sin que se mezclen las dos sangres.',f:['Al final del embarazo pesa alrededor de 500 g']},
+  saco:{n:'Saco amniótico',t:'Embarazo',x:'Bolsa llena de líquido amniótico que protege al bebé de golpes, mantiene su temperatura y le deja moverse.',f:[]},
+  cordon:{n:'Cordón umbilical',t:'Embarazo',x:'Une al bebé con la placenta. Tiene dos arterias y una vena.',f:['Mide unos 50–60 cm al nacer']},
+  feto:{n:'Bebé en desarrollo',t:'Embarazo',x:'Se llama embrión hasta la semana 10 de embarazo y feto desde entonces hasta el nacimiento.',f:[]},
+  quiste:{n:'Quiste de ovario funcional',t:'Ovarios',x:'Bolsa de líquido que aparece cuando un folículo no se rompe o el cuerpo lúteo se llena de líquido. Es muy común y la mayoría desaparece sola en 1 a 3 ciclos.',f:['Síntomas: a menudo ninguno; a veces dolor o pesadez de un lado','Se detecta con ultrasonido','Un dolor súbito e intenso puede indicar torsión o ruptura: requiere atención urgente']},
+  sop:{n:'Síndrome de ovario poliquístico',t:'Trastorno hormonal',x:'Los ovarios tienen muchos folículos pequeños que no llegan a ovular. Se asocia a exceso de andrógenos y a resistencia a la insulina.',f:['Síntomas: ciclos irregulares, acné, exceso de vello, dificultad para embarazarse','En el ultrasonido se ven muchos folículos en el borde del ovario','Se diagnostica con la historia clínica, análisis hormonales y ultrasonido']},
+  miomas:{n:'Miomas uterinos',t:'Tumor benigno',x:'Tumores benignos del músculo del útero, muy comunes. Pueden crecer hacia la cavidad (submucosos), dentro de la pared (intramurales) o hacia afuera (subserosos).',f:['Síntomas: reglas abundantes o largas, dolor, presión en la vejiga; muchos no dan síntomas','Se detectan con ultrasonido y a veces con histeroscopía o resonancia','No son cáncer y rara vez se vuelven malignos']},
+  polipo:{n:'Pólipo endometrial',t:'Crecimiento benigno',x:'Crecimiento del endometrio que sobresale hacia la cavidad del útero, unido por un tallo o una base.',f:['Síntomas: sangrado entre reglas o después de la menopausia','Se ve con ultrasonido o histeroscopía, por donde también se puede retirar']},
+  endometriosis:{n:'Endometriosis',t:'Enfermedad crónica',x:'Tejido parecido al endometrio crece fuera del útero: en ovarios, trompas, detrás del útero y otras zonas de la pelvis. Con cada ciclo se inflama y puede formar quistes de sangre antigua (endometriomas o “quistes de chocolate”).',f:['Síntomas: reglas muy dolorosas, dolor pélvico, dolor en las relaciones, dificultad para embarazarse','Afecta a cerca de 1 de cada 10 mujeres en edad reproductiva','El diagnóstico definitivo suele hacerse por laparoscopía']},
+  adenomiosis:{n:'Adenomiosis',t:'Útero',x:'El endometrio crece dentro de la pared muscular del útero, que se vuelve más grueso y redondeado.',f:['Síntomas: reglas abundantes y dolorosas','Se sospecha por ultrasonido o resonancia']},
+  cancer_cervix:{n:'Cáncer de cuello uterino',t:'Cáncer',x:'Casi siempre se debe a una infección persistente por tipos de alto riesgo del virus del papiloma humano (VPH). Antes de ser cáncer pasa por lesiones precancerosas que se pueden detectar y tratar.',f:['Al inicio puede no dar síntomas; después, sangrado tras las relaciones o entre reglas','Se previene con la vacuna contra el VPH y se detecta a tiempo con Papanicolaou y prueba de VPH']},
+  cancer_endometrio:{n:'Cáncer de endometrio',t:'Cáncer',x:'Cáncer del revestimiento interno del útero, más frecuente después de la menopausia. El exceso de estrógeno sin progesterona y la obesidad aumentan el riesgo.',f:['Señal de alerta: cualquier sangrado después de la menopausia','Se estudia con ultrasonido y biopsia endometrial']},
+  cancer_ovario:{n:'Cáncer de ovario',t:'Cáncer',x:'Suele detectarse tarde porque sus síntomas son vagos. Algunas variantes genéticas, como BRCA1 y BRCA2, aumentan el riesgo.',f:['Síntomas persistentes: hinchazón abdominal, llenarse rápido, dolor pélvico, ganas frecuentes de orinar','Se estudia con ultrasonido, marcadores en sangre como el CA-125 y cirugía']},
+  ectopico:{n:'Embarazo ectópico',t:'Urgencia',x:'El embrión se implanta fuera del útero, casi siempre en una trompa. No puede llegar a término y, si la trompa se rompe, causa sangrado interno.',f:['Síntomas: dolor abdominal de un lado y sangrado vaginal en las primeras semanas','Es una urgencia médica: se diagnostica con la hormona hCG y ultrasonido']},
+  papanicolaou:{n:'Papanicolaou (citología)',t:'Tamizaje',x:'Con un pequeño cepillo se toman células del cuello uterino para buscar cambios precancerosos. Dura pocos minutos y suele causar solo una molestia leve.',f:['Detecta lesiones antes de que sean cáncer','En EE. UU. se recomienda desde los 21 años; la frecuencia depende de la edad y de la guía de cada país']},
+  vph:{n:'Prueba de VPH',t:'Tamizaje',x:'Busca los tipos de alto riesgo del virus del papiloma humano en una muestra del cuello uterino, que se toma igual que el Papanicolaou.',f:['Desde los 25–30 años suele hacerse sola o junto con el Papanicolaou, según la guía','Un resultado positivo no significa cáncer: indica hacer seguimiento']},
+  ultrasonido:{n:'Ultrasonido pélvico y transvaginal',t:'Imagen',x:'Usa ondas de sonido para ver el útero, el endometrio y los ovarios. El transvaginal usa una sonda delgada dentro de la vagina para ver con más detalle; el pélvico se hace sobre el abdomen.',f:['Sirve para quistes, miomas, pólipos, grosor del endometrio y embarazo temprano','No usa radiación']},
+  colposcopia:{n:'Colposcopía',t:'Diagnóstico',x:'Se observa el cuello uterino con un lente de aumento y soluciones que resaltan las zonas anormales; si hace falta, se toma una biopsia.',f:['Se hace cuando el Papanicolaou o la prueba de VPH salen alterados']},
+  histeroscopia:{n:'Histeroscopía',t:'Diagnóstico y tratamiento',x:'Se introduce una cámara delgada por el cuello uterino para ver la cavidad del útero. Permite retirar pólipos o miomas submucosos.',f:[]},
+  biopsia:{n:'Biopsia endometrial',t:'Diagnóstico',x:'Con una cánula fina se toma una pequeña muestra del endometrio para analizarla al microscopio.',f:['Se indica, por ejemplo, ante sangrado después de la menopausia']},
+  laparoscopia:{n:'Laparoscopía',t:'Cirugía mínimamente invasiva',x:'Por pequeñas incisiones en el abdomen se introducen una cámara e instrumentos para ver y tratar los órganos de la pelvis.',f:['Confirma la endometriosis y trata muchos quistes y embarazos ectópicos']}
+};
+const PATS = ['quiste','sop','miomas','polipo','endometriosis','adenomiosis','cancer_cervix','cancer_endometrio','cancer_ovario','ectopico'];
+const ESTS = ['papanicolaou','vph','ultrasonido','colposcopia','histeroscopia','biopsia','laparoscopia'];
+const PARTS = ['utero','endometrio','cuello','vagina','trompas','ovarios','ligamentos','arterias_u'];
+const PATCUT = new Set(['miomas','polipo','adenomiosis','cancer_endometrio']), ESTCUT = new Set(['histeroscopia','biopsia']);
+const WEEKS = {4:['~1–2 mm','menos de 1 g','El embrión acaba de implantarse. Se forma el tubo neural, que dará origen al cerebro y la médula.'],6:['~5 mm','menos de 1 g','Empieza a latir el corazón y ya se puede ver en un ultrasonido transvaginal.'],8:['~1,6 cm','~1 g','Se forman los dedos y todos los órganos principales empiezan a desarrollarse.'],12:['~5–6 cm','~15 g','Termina la formación de los órganos; puede abrir y cerrar las manos.'],16:['~11–12 cm','~100 g','Los huesos se endurecen y hace gestos con la cara.'],20:['~25 cm de cabeza a talón','~300 g','Mitad del embarazo: la madre suele sentir los movimientos y se hace el ultrasonido estructural.'],24:['~30 cm','~600 g','Los pulmones empiezan a producir surfactante. Con cuidados intensivos podría sobrevivir fuera del útero.'],28:['~37 cm','~1 kg','Abre los ojos y tiene ciclos de sueño.'],32:['~42 cm','~1,7 kg','Gana grasa y la mayoría se acomoda con la cabeza hacia abajo.'],36:['~47 cm','~2,6 kg','Los pulmones están casi maduros.'],40:['~51 cm','~3,4 kg','Embarazo a término: está listo para nacer.']};
+const FEC = [
+  {t:0,c:'#c9ced6',n:'Llegan los espermatozoides',x:'Millones entran por el cuello del útero; solo unos cientos llegan a la trompa.'},
+  {t:.3,c:'#f1c27a',n:'Fecundación (día 0)',x:'Un espermatozoide entra al óvulo en la ampolla de la trompa.'},
+  {t:.42,c:'#f1c27a',n:'Cigoto (día 1–2)',x:'La célula con el ADN de ambos padres empieza a dividirse.'},
+  {t:.7,c:'#f1c27a',n:'Mórula (día 3–4)',x:'Una bolita de 16 células o más avanza por la trompa.'},
+  {t:.86,c:'#e5484d',n:'Blastocisto (día 5)',x:'Se forma una cavidad y un grupo de células que será el embrión.'},
+  {t:.97,c:'#e5484d',n:'Implantación (día 6–10)',x:'Se adhiere al endometrio y empieza a producir hCG, la hormona que detectan las pruebas de embarazo.'}
+];
+const HOR = {FSH:[[1,.45],[3,.6],[7,.45],[11,.35],[13,.55],[14,.7],[15,.4],[18,.25],[24,.2],[27,.35],[28,.45]], LH:[[1,.15],[10,.18],[12,.3],[13,.75],[14,1],[15,.45],[16,.2],[20,.12],[28,.12]],
+  'Estrógeno':[[1,.15],[5,.2],[9,.45],[12,.85],[13,.95],[14,.7],[15,.4],[18,.5],[21,.62],[25,.4],[28,.15]], Progesterona:[[1,.05],[13,.06],[14,.1],[16,.35],[19,.75],[21,.9],[23,.85],[26,.4],[28,.06]]};
+const HCOL = {FSH:'#6fa8ff', LH:'#ffd36e', 'Estrógeno':'#ff8fb0', Progesterona:'#86dc92'};
+const hval = (k, x) => { const a = HOR[k]; for (let i = 0; i < a.length - 1; i++) if (x <= a[i+1][0]) { const f = (x - a[i][0]) / (a[i+1][0] - a[i][0]); return a[i][1] + (a[i+1][1] - a[i][1]) * f * f * (3 - 2 * f); } return a[a.length-1][1]; };
+
+// --- Interfaz del módulo ---
+const btns = (el, ids) => { $(el).innerHTML = ids.map(k => `<button data-id="${k}">${esc(d.info[k].n)}</button>`).join(''); };
+btns('gParts', PARTS); btns('gPat', PATS); btns('gEst', ESTS);
+$('gFec').innerHTML = FEC.map((s, i) => `<button data-i="${i}"><i style="background:${s.c}">${i+1}</i><div><b>${esc(s.n)}</b><span>${esc(s.x)}</span></div></button>`).join('');
+$('gWeeks').innerHTML = Object.keys(WEEKS).map(w => `<button data-w="${w}">${w}</button>`).join('');
+const setInfo = o => { $('infoName').textContent = o.n; $('infoTxt').textContent = o.x; const tg = $('infoTag'); tg.textContent = o.t; tg.className = 'tag ' + (o.c || ''); $('facts').innerHTML = (o.f || []).map(f => `<li>${esc(f)}</li>`).join(''); };
+const flyTo = (p, t) => { camFrom = {p:camera.position.clone(), t:controls.target.clone()}; camTo = {p, t}; tr = 0; };
+const LBL = {anat:[...PARTS], ciclo:['endometrio','ovarios','trompas','foliculo','cuello'], fec:['trompas','ovarios','endometrio','cuello'], emb:['placenta','saco','cordon','feto','cuello'], pat:['utero','cuello','ovarios','trompas'], est:['utero','cuello','vagina','ovarios']};
+let sel = null, dayF = 1, fecT = 0, lastDay = 0;
+function showPat(id) {
+  sel = id; Object.values(PAT).forEach(g => g.visible = false); if (id && PAT[id]) PAT[id].visible = true;
+  ovaries[1].scale.set(.34, .21, .22); ovaries[-1].scale.set(.34, .21, .22); uterus.scale.set(1, 1, .62);
+  if (id === 'sop') { ovaries[1].scale.multiplyScalar(1.3); ovaries[-1].scale.multiplyScalar(1.3); }
+  if (id === 'adenomiosis') uterus.scale.set(1.12, 1.05, .72);
+  ovaries[1].visible = id !== 'cancer_ovario';
+  ['gPat', 'gEst', 'gParts'].forEach(e => $(e).querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.id === id)));
+  if (id) { detShow(d, id, true); detHighlight(d, PARTS.includes(id) ? [id] : (['papanicolaou','vph','colposcopia','cancer_cervix'].includes(id) ? ['cuello'] : [])); }
+  if ((PATCUT.has(id) || ESTCUT.has(id)) && !state.cut) { state.cut = true; applyState(); }
+}
+function setWeek(w) {
+  state.week = +w; const [sz, wt, tx] = WEEKS[w], tri = w <= 13 ? 'Primer trimestre' : w <= 27 ? 'Segundo trimestre' : 'Tercer trimestre';
+  setInfo({n:`Semana ${w}`, t:tri, x:tx, f:[`Tamaño aproximado: ${sz}`, `Peso aproximado: ${wt}`, 'Las semanas se cuentan desde el primer día de la última menstruación']});
+  $('gWeeks').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.w === +w));
+  const gs = 1 + 1.6 * (w - 4) / 36; U.scale.set(gs * .92, gs, gs * .88);
+  embryo.visible = w < 10; fet.visible = w >= 10;
+  const frac = w < 10 ? .18 + .22 * (w - 4) / 6 : .32 + .58 * (w - 10) / 30;
+  fetus.scale.setScalar(frac * 1.24 / (w < 10 ? .6 : 1.0));
+  fetus.rotation.z = Math.PI * Math.min(1, Math.max(0, (w - 28) / 8));
+  fHeart.visible = w >= 6; fHeart.position.set(0, w < 10 ? .05 : -.02, w < 10 ? .1 : .16);
+  plac.scale.set(.42, .1 + .04 * (w / 40), .28);
+  U.updateMatrixWorld(true);
+  const loc = o => d.g.worldToLocal(o.getWorldPosition(V(0, 0, 0)));
+  d.parts.placenta.anchor = loc(plac).add(V(.5, .2, .2)); d.parts.saco.anchor = loc(sac).add(V(-.75 * gs, .2, .3)); d.parts.cordon.anchor = loc(sac).add(V(.55 * gs, .35 * gs, .4));
+  d.parts.feto.anchor = loc(fetus).add(V(.45 * gs, -.3 * gs, .4)); d.parts.cuello.anchor = V(.55, -.78, .3);
+  if (state.mode === 'gyn') flyTo(V(.3, .3 + .6 * (gs - 1), 6.4 + 3.2 * (gs - 1)), V(0, -.4 + .95 * (gs - 1), 0));
+}
+function setTab(tab) {
+  state.gynTab = tab;
+  document.querySelectorAll('#gTabs [role=tab]').forEach(b => { const on = b.dataset.t === tab; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+  document.querySelectorAll('[data-gt]').forEach(s => s.hidden = s.dataset.gt !== tab);
+  d.labels = LBL[tab]; d.inside = new Set(tab === 'anat' || tab === 'ciclo' ? ['endometrio'] : []);
+  preg.visible = tab === 'emb'; lining.visible = tab !== 'emb'; adnexa.visible = tab !== 'emb';
+  dom.visible = cl.visible = tab === 'ciclo'; egg.visible = false; spIM.visible = cellIM.visible = blast.visible = menIM.visible = false;
+  showPat(null); detHighlight(d, []);
+  if (tab !== 'emb') { U.scale.set(1, 1, 1); setL(.7); }
+  if (tab === 'fec' || tab === 'emb' || tab === 'ciclo') state.cut = true;
+  if (tab === 'emb') setWeek(state.week || 12);
+  else { if (state.mode === 'gyn') flyTo(CAM.gyn.p.clone(), CAM.gyn.t.clone()); if (TABI[tab]) setInfo(TABI[tab]); }
+  if (tab === 'ciclo') { lastDay = 0; drawChart(); }
+  if (tab === 'fec') fecT = 0;
+  applyState();
+}
+d.onEnter = () => setTab(state.gynTab || 'anat');
+$('gTabs').addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) setTab(b.dataset.t); });
+$('gTabs').addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const tabs = [...document.querySelectorAll('#gTabs [role=tab]')], i = tabs.findIndex(b => b.dataset.t === state.gynTab);
+  const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; setTab(n.dataset.t); n.focus(); });
+['gParts', 'gPat', 'gEst'].forEach(el => $(el).addEventListener('click', e => { const b = e.target.closest('button'); if (b) showPat(b.dataset.id); }));
+$('gWeeks').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setWeek(+b.dataset.w); });
+$('gFec').addEventListener('click', e => { const b = e.target.closest('button'); if (b) fecT = FEC[+b.dataset.i].t + .001; });
+$('gDay').addEventListener('input', e => { dayF = +e.target.value; });
+// Gráfica de hormonas
+function drawChart() {
+  const svg = $('gChart'), w = svg.clientWidth || 320, h = 150, px = x => 8 + (x - 1) / 27 * (w - 16), py = v => h - 14 - v * (h - 30);
+  let out = '';
+  [[1,5,'rgba(229,72,77,.12)'],[14,14.9,'rgba(241,194,122,.18)']].forEach(([a, b, c]) => out += `<rect x="${px(a)}" y="0" width="${px(b + 1) - px(a)}" height="${h - 14}" fill="${c}"/>`);
+  for (const k in HOR) { let p = ''; for (let x = 1; x <= 28; x += .25) p += (p ? 'L' : 'M') + px(x).toFixed(1) + ' ' + py(hval(k, x)).toFixed(1); out += `<path d="${p}" fill="none" stroke="${HCOL[k]}" stroke-width="2.2" stroke-linecap="round"/>`; }
+  [1, 7, 14, 21, 28].forEach(x => out += `<text x="${px(x)}" y="${h - 1}" fill="#c9b0ad" font-size="11" text-anchor="middle">${x}</text>`);
+  out += `<line id="gMark" x1="0" x2="0" y1="0" y2="${h - 14}" stroke="#f7eeec" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.setAttribute('height', h); svg.innerHTML = out; svg.dataset.w = w;
+  const m = $('gMark'); if (m) { m.setAttribute('x1', px(Math.floor(dayF))); m.setAttribute('x2', px(Math.floor(dayF))); }
+}
+const roC = new ResizeObserver(() => { if (state.gynTab === 'ciclo') drawChart(); }); roC.observe($('gChart'));
+function cyclePhase(day) {
+  if (day <= 5) return {n:`Día ${day}: menstruación`, t:'Fase menstrual', x:'Como no hubo embarazo, bajan las hormonas y el endometrio se desprende con sangrado, que dura de 3 a 7 días.', f:['La FSH empieza a subir para preparar nuevos folículos', 'Un ciclo normal dura entre 21 y 35 días; aquí se muestra uno de 28']};
+  if (day < 14) return {n:`Día ${day}: fase folicular`, t:'Fase folicular (proliferativa)', x:'La FSH hace crecer varios folículos y uno se vuelve dominante. Su estrógeno vuelve a engrosar el endometrio.', f:day >= 9 ? ['Días fértiles: los espermatozoides pueden vivir hasta 5 días esperando al óvulo'] : []};
+  if (day === 14) return {n:'Día 14: ovulación', t:'Ovulación', c:'v', x:'Un pico de LH hace que el folículo se rompa y libere el óvulo, que las fimbrias atrapan. El óvulo vive unas 12 a 24 horas.', f:['Es el día más fértil del ciclo', 'La ovulación ocurre unos 14 días antes de la siguiente menstruación']};
+  return {n:`Día ${day}: fase lútea`, t:'Fase lútea (secretora)', x:'El folículo vacío se convierte en cuerpo lúteo y produce progesterona, que prepara el endometrio para un posible embarazo. Si no hay embarazo, el cuerpo lúteo se apaga y llega la menstruación.', f:[]};
+}
+// --- Animación ---
+const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = V(1, 1, 1), wp = V(0, 0, 0), X = V(1, 0, 0), tan = V(0, 0, 0);
+let hold = 0, bt = 0;
+d.animate = dt => {
+  d.g.getWorldPosition(wp); clip.setFromNormalAndCoplanarPoint(V(0, 0, -1), wp);
+  const tab = state.gynTab; bt += dt;
+  if (tab === 'ciclo') {
+    if (state.play) { dayF += dt / .75; if (dayF >= 29) dayF = 1; }
+    const day = Math.floor(dayF);
+    if (day !== lastDay) { lastDay = day; $('gDay').value = day; $('gDayV').textContent = day; setInfo(cyclePhase(day));
+      const m = $('gMark'), w = +$('gChart').dataset.w || 320, x = 8 + (day - 1) / 27 * (w - 16); if (m) { m.setAttribute('x1', x); m.setAttribute('x2', x); }
+      document.querySelectorAll('.phase span').forEach(s => s.classList.toggle('on', day >= +s.dataset.a && day <= +s.dataset.b)); }
+    const f = dayF;
+    setL(f < 6 ? .75 - .45 * (f - 1) / 5 : f < 15 ? .3 + .5 * (f - 6) / 9 : f < 22 ? .8 + .2 * (f - 15) / 7 : 1);
+    dom.visible = f < 14; dom.scale.setScalar(f < 6 ? .35 : .35 + .65 * Math.min(1, (f - 6) / 8));
+    cl.visible = f >= 14.6; cl.scale.setScalar(f < 24 ? Math.min(1, (f - 14.6) * 1.5) : 1 - .55 * (f - 24) / 5);
+    egg.visible = f >= 14 && f < 19; if (egg.visible) { const u = (f - 14) / 5; egg.position.copy(u < .08 ? domPos.clone().lerp(tubeCurve[1].getPointAt(0), u / .08) : tubeCurve[1].getPointAt(Math.min(1, (u - .08) / .92 * .9))); egg.scale.setScalar(u > .8 ? 1 - (u - .8) * 4 : 1); }
+    menIM.visible = f < 6;
+    if (menIM.visible) { for (let i = 0; i < 26; i++) { menCurve.getPointAt((i / 26 + bt * .12) % 1, tmp); m4.makeTranslation(tmp.x, tmp.y, tmp.z); menIM.setMatrixAt(i, m4); } menIM.instanceMatrix.needsUpdate = true; }
+  } else if (tab === 'fec') {
+    if (state.play) { if (fecT < 1) fecT = Math.min(1, fecT + dt / 16); else if ((hold += dt) > 2.5) { hold = 0; fecT = 0; } }
+    const t = fecT;
+    spIM.visible = t < .36;
+    if (spIM.visible) { sperm.forEach((s, i) => { const u = Math.min(s.reach, t / .3 * s.sp), uu = Math.max(.001, Math.min(.999, u));
+      s.curve.getPointAt(uu, tmp); s.curve.getTangentAt(uu, tan); q.setFromUnitVectors(X, tan.normalize()); const k = i === 0 && t > .3 ? 0 : 1; sc.set(k, k, k); m4.compose(tmp, q, sc); spIM.setMatrixAt(i, m4); }); spIM.instanceMatrix.needsUpdate = true; }
+    const ampulla = tubeCurve[1].getPointAt(.22);
+    egg.visible = t < .4; egg.position.copy(ampulla); eggHalo.scale.setScalar(t > .3 && t < .4 ? 1 + Math.sin((t - .3) / .1 * Math.PI) * 1.4 : 1);
+    const n = t < .38 ? 0 : t < .5 ? 1 : t < .6 ? 2 : t < .7 ? 4 : t < .78 ? 8 : t < .86 ? 16 : 0;
+    cellIM.visible = n > 0; blast.visible = t >= .86;
+    const pos = t < .9 ? tubeCurve[1].getPointAt(.22 + .78 * Math.max(0, (t - .38) / .52)) : V(.72, .86, 0).lerp(implant, (t - .9) / .1);
+    if (cellIM.visible) { const r = .052 / Math.cbrt(n), spread = n === 1 ? 0 : n === 16 ? .045 : .036;
+      for (let i = 0; i < 16; i++) { if (i >= n) { m4.makeScale(0, 0, 0); } else { sc.set(r, r, r); m4.compose(pos.clone().addScaledVector(cellOff[i], spread), q.identity(), sc); } cellIM.setMatrixAt(i, m4); } cellIM.instanceMatrix.needsUpdate = true; }
+    if (blast.visible) blast.position.copy(pos);
+    setL(.95);
+    $('gFec').querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', t >= FEC[i].t && (i === FEC.length - 1 || t < FEC[i + 1].t)));
+  } else if (tab === 'emb') {
+    const p = (bt * 2.4) % 1; fHeart.scale.setScalar(1 + .5 * Math.max(0, Math.sin(p * Math.PI * 2)));
+  }
+};
+d.fec = FEC; d.weeks = WEEKS;
+setL(.7);
+}
+
+/* ---------- estado y UI ---------- */
+const state = Object.assign({beat:true, flow:true, cut:false, labels:true, bpm:70, skin:true, bone:true, mode:'body', breath:true, air:true, rpm:14, signal:true, lobes:false, filter:true, gynTab:'anat', play:true, week:12}, window.claude?.hot?.data || {});
+window.claude?.hot?.snapshot?.(() => state);
+const setPressed = (id, v) => $(id).setAttribute('aria-pressed', v);
+function applyState() {
+  setPressed('tBeat', state.beat); setPressed('tFlow', state.flow); setPressed('tCut', state.cut); setPressed('tLbl', state.labels);
+  $('bpm').value = state.bpm; $('bpmV').textContent = state.bpm;
+  const cut = state.cut && state.mode === 'heart';
+  walls.forEach(w => { w.material.opacity = cut ? 0.16 : 1; w.material.depthWrite = !cut; });
+  setPressed('tSkin', state.skin); setPressed('tBone', state.bone); setPressed('tBreath', state.breath); setPressed('tAir', state.air);
+  $('rpm').value = state.rpm; $('rpmV').textContent = state.rpm;
+  const lcut = state.cut && state.mode === 'lungs';
+  lwalls.forEach(w => { w.material.opacity = lcut ? 0.2 : 1; w.material.depthWrite = !lcut; });
+  $('chipLungs').classList.toggle('on', state.mode === 'lungs');
+  $('chipBrain').classList.toggle('on', state.mode === 'brain'); $('chipGyn').classList.toggle('on', state.mode === 'gyn'); setPressed('tPlay', state.play); $('chipKid').classList.toggle('on', state.mode === 'kidneys');
+  setPressed('tSignal', state.signal); setPressed('tLobes', state.lobes); setPressed('tFilter', state.filter);
+  for (const k in DET) { const d = DET[k], c = state.cut && state.mode === k; if (d.cutFn) d.cutFn(c); else d.walls.forEach(w => { w.material.opacity = c ? .15 : 1; w.material.depthWrite = !c; }); }
+  $('modeTitle').textContent = {body:'Cuerpo humano', heart:'Corazón', lungs:'Pulmones', brain:'Cerebro', kidneys:'Riñones', gyn:'Ginecología'}[state.mode];
+  document.querySelectorAll('.nav').forEach(b => b.setAttribute('aria-current', b.classList.contains('on') ? 'page' : 'false'));
+
+  document.body.className = 'm-' + state.mode;
+  $('chipBody').classList.toggle('on', state.mode === 'body'); $('chipHeart').classList.toggle('on', state.mode === 'heart');
+  document.querySelectorAll('.nav').forEach(b => b.setAttribute('aria-current', b.classList.contains('on') ? 'page' : 'false'));
+  moveInd();
+  drawLabels();
+}
+[['tBeat','beat'],['tFlow','flow'],['tCut','cut'],['tLbl','labels'],['tSkin','skin'],['tBone','bone'],['tBreath','breath'],['tAir','air'],['tSignal','signal'],['tLobes','lobes'],['tFilter','filter'],['tPlay','play']].forEach(([b, k]) => $(b).addEventListener('click', () => { state[k] = !state[k]; applyState(); }));
+$('rpm').addEventListener('input', e => { state.rpm = +e.target.value; $('rpmV').textContent = state.rpm; });
+$('bpm').addEventListener('input', e => { state.bpm = +e.target.value; $('bpmV').textContent = state.bpm; });
+
+const LABELS = ['ad','vd','ai','vi','aorta','pulmonar','vcs','vci','vpulm','coronarias','tabique','tricuspide','pvalv','mitral','aortica','electrico'];
+const inside = new Set(['tabique','tricuspide','pvalv','mitral','aortica','electrico']);
+function drawLabels() {
+  if (state.mode === 'body') { $('labels').innerHTML = state.labels ? '<svg id="lines" width="100%" height="100%" style="position:absolute;inset:0">' + BLBL.map((l, i) => `<line data-l="${i}" stroke="#f1d9a8" stroke-opacity=".7" stroke-width="1"/><circle data-c="${i}" r="3" fill="#f1d9a8"/>`).join('') + '</svg>' + BLBL.map((l, i) => `<div class="lbl ${l.side > 0 ? 'r' : 'l'}" data-b="${i}">${esc(BINFO[l.id].n)}</div>`).join('') : ''; return; }
+  if (DET[state.mode]) { const d = DET[state.mode]; $('labels').innerHTML = d.labels.filter(id => state.labels && (state.cut || !d.inside.has(id))).map(id => `<div class="lbl${d.inside.has(id) ? ' v' : ''}" data-g="${id}">${esc(d.info[id].n)}</div>`).join(''); return; }
+  if (state.mode === 'lungs') { $('labels').innerHTML = LLABELS.filter(id => state.labels && (state.cut || !linside.has(id))).map(id => `<div class="lbl${linside.has(id) ? ' v' : ''}" data-k="${id}">${esc(LINFO[id].n)}</div>`).join(''); return; }
+  $('labels').innerHTML = LABELS.filter(id => state.labels && (state.cut || !inside.has(id)))
+    .map(id => `<div class="lbl${inside.has(id) ? ' v' : ''}" data-id="${id}">${esc(INFO[id].n)}</div>`).join('');
+}
+const tmp = new THREE.Vector3();
+function placeLabels() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  const scr = v => { tmp.copy(v); world.localToWorld(tmp); tmp.project(camera); return [(tmp.x*.5+.5)*w, (-tmp.y*.5+.5)*h]; };
+  if (state.mode === 'body') {
+    BLBL.forEach((l, i) => {
+      const [ax, ay] = scr(w < 700 ? V(l.p.x * .58, l.p.y, l.p.z) : l.p), [ox, oy] = scr(l.o), el = $('labels').querySelector(`[data-b="${i}"]`), ln = $('labels').querySelector(`[data-l="${i}"]`), c = $('labels').querySelector(`[data-c="${i}"]`);
+      if (!el) return;
+      el.style.left = ax + 'px'; el.style.top = ay + 'px';
+      ln.setAttribute('x1', ax); ln.setAttribute('y1', ay); ln.setAttribute('x2', ox); ln.setAttribute('y2', oy);
+      c.setAttribute('cx', ox); c.setAttribute('cy', oy);
+    });
+    return;
+  }
+  for (const el of $('labels').children) {
+    if (el.dataset.g) { const d = DET[state.mode]; if (!d) continue; tmp.copy(d.parts[el.dataset.g].anchor); d.g.localToWorld(tmp); }
+    else if (el.dataset.k) { tmp.copy(lparts[el.dataset.k].anchor); LG.localToWorld(tmp); } else { tmp.copy(parts[el.dataset.id].anchor); heart.localToWorld(tmp); }
+    tmp.project(camera);
+    if (tmp.z > 1) { el.style.display = 'none'; continue; }
+    el.style.display = ''; el.style.left = (tmp.x*.5+.5)*w + 'px'; el.style.top = (-tmp.y*.5+.5)*h + 'px';
+  }
+}
+
+let selected = [];
+function highlight(ids) {
+  Object.values(parts).forEach(p => p.meshes.forEach(m => { if (m !== SA && m !== AV) m.material.emissive.setHex(0); }));
+  selected = ids;
+  ids.forEach(id => parts[id].meshes.forEach(m => { if (m !== SA && m !== AV) m.material.emissive.setHex(0x5a2a20); }));
+}
+let focus = null;
+function show(id, opts = {}) {
+  const d = INFO[id];
+  $('infoName').textContent = d.n; $('infoTxt').textContent = d.x;
+  const tag = $('infoTag'); tag.textContent = d.t; tag.className = 'tag ' + d.c;
+  $('facts').innerHTML = d.f.map(f => `<li>${esc(f)}</li>`).join('');
+  if (!opts.keep) { highlight(id === 'corazon' ? [] : [id]); document.querySelectorAll('.steps button').forEach(b => b.classList.remove('on')); }
+  if (id !== 'corazon' && !opts.noFocus) focus = parts[id].anchor.clone().multiplyScalar(0.5);
+  if (inside.has(id) && !state.cut) { state.cut = true; applyState(); }
+}
+$('steps').innerHTML = STEPS.map((s, i) => `<button data-i="${i}"><i style="background:${s.c}">${i+1}</i><div><b>${esc(s.n)}</b><span>${esc(s.x)}</span></div></button>`).join('');
+$('steps').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const s = STEPS[+b.dataset.i];
+  show(s.ids[0], {keep:true}); highlight(s.ids);
+  $('infoName').textContent = `Paso ${+b.dataset.i + 1}: ${s.n}`;
+  $('infoTxt').textContent = s.x + ' ' + INFO[s.ids[s.ids.length - 1]].x;
+  document.querySelectorAll('.steps button').forEach(x => x.classList.toggle('on', x === b));
+  if (!state.cut) { state.cut = true; applyState(); }
+  if (!state.flow) { state.flow = true; applyState(); }
+});
+
+// Tocar partes del modelo
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+let down = null;
+renderer.domElement.addEventListener('pointerdown', e => down = [e.clientX, e.clientY]);
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  ptr.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(ptr, camera);
+  if (state.mode === 'body') {
+    const bh = ray.intersectObjects(bodyPick, false);
+    if (!bh.length) { showBody('cuerpo'); return; }
+    const id = bh[0].object.userData.id;
+    const go = {heart:'heart', pulmones:'lungs', cerebro:'brain', rinones:'kidneys', utero:'gyn'}[id];
+    if (go) setMode(go); else showBody(id);
+    return;
+  }
+  if (DET[state.mode]) {
+    const d = DET[state.mode], hh = ray.intersectObjects(d.pick, false).filter(h => h.object.visible);
+    if (!hh.length) { detShow(d, 'intro'); return; }
+    const hit = (state.cut && hh.find(h => !d.walls.includes(h.object))) || hh[0];
+    detShow(d, hit.object.userData.id); return;
+  }
+  if (state.mode === 'lungs') {
+    const lh = ray.intersectObjects(lpick, false).filter(h => h.object.visible);
+    if (!lh.length) { showLung('pulmon'); return; }
+    const hit = (state.cut && lh.find(h => !lwalls.includes(h.object))) || lh[0];
+    showLung(hit.object.userData.id); return;
+  }
+  const hits = ray.intersectObjects(pick, false).filter(h => h.object.visible);
+  if (!hits.length) { show('corazon'); return; }
+  const hit = (state.cut && hits.find(h => !walls.includes(h.object))) || hits[0];
+  show(hit.object.userData.id);
+});
+
+// Tamaño
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h); stereo.setSize(w, h);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+const ro = new ResizeObserver(resize); ro.observe(stage);
+
+// Modo visor (cardboard)
+let stereoOn = false;
+$('btnStereo').addEventListener('click', () => {
+  stereoOn = true; stage.classList.add('stereo');
+  stage.requestFullscreen?.().then(() => screen.orientation?.lock?.('landscape').catch(() => {})).catch(() => {});
+  stage.scrollIntoView({block:'center'});
+  setTimeout(resize, 300);
+});
+const exitStereo = () => { stereoOn = false; stage.classList.remove('stereo'); setTimeout(resize, 300); };
+$('exitStereo').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); exitStereo(); });
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && stereoOn) exitStereo(); });
+
+// WebXR
+$('btnXR').addEventListener('click', async () => {
+  const msg = $('xrMsg');
+  try {
+    if (!navigator.xr || !(await navigator.xr.isSessionSupported('immersive-vr'))) throw 0;
+    const s = await navigator.xr.requestSession('immersive-vr', {optionalFeatures:['local-floor']});
+    renderer.xr.setReferenceSpaceType('local-floor');
+    await renderer.xr.setSession(s);
+    world.position.set(0, 1.25, -1.6); world.scale.setScalar(state.mode === 'body' ? 0.4 : 0.3);
+    s.addEventListener('end', () => { world.position.set(0, 0, 0); world.scale.setScalar(1); });
+  } catch (err) {
+    msg.textContent = 'Este navegador no permite abrir VR aquí. En el visor (Meta Quest, etc.), abre el enlace de esta página en su navegador; en el celular usa el Modo visor VR.';
+  }
+});
+
+/* ---------- animación ---------- */
+const clock = new THREE.Clock();
+for (const k in DET) DET[k].mv = state.mode === k ? 1 : 0;
+let t = 0, prog = 0, intro = 0, mv = state.mode === 'heart' ? 1 : 0, mvL = state.mode === 'lungs' ? 1 : 0, tr = 1, camFrom, camTo, elapsed = 0;
+const spin = new THREE.Quaternion().setFromEuler(new THREE.Euler(.03, .02, 0)), one = V(1, 1, 1);
+const noMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const camEnd = CAM[state.mode].p.clone(), camStart = V(-3.5, 1.8, 10.5);
+controls.target.copy(CAM[state.mode].t);
+if (noMotion) intro = 1; else camera.position.copy(camStart);
+const ease = x => x * x * (3 - 2 * x);
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  // Transición cuerpo <-> corazón
+  const dir = state.mode === 'heart' ? 1 : -1;
+  mv = Math.min(1, Math.max(0, mv + dir * dt / 1.7));
+  const mk = ease(mv);
+  heart.position.lerpVectors(HP, ORIGIN, mk);
+  heart.scale.setScalar(HS + (1 - HS) * mk);
+  mvL = Math.min(1, Math.max(0, mvL + (state.mode === 'lungs' ? 1 : -1) * dt / 1.7));
+  const mkL = ease(mvL);
+  let detK = 0;
+  for (const k in DET) { const d = DET[k];
+    d.mv = Math.min(1, Math.max(0, d.mv + (state.mode === k ? 1 : -1) * dt / 1.7)); d.k = ease(d.mv); detK = Math.max(detK, d.k);
+    d.g.position.lerpVectors(d.pos, ORIGIN, d.k); d.g.scale.setScalar(d.scale + (1 - d.scale) * d.k); d.g.visible = d.mv > .001;
+    d.bodyHide.forEach(o => o.visible = d.mv < .02);
+    if (d.g.visible && d.animate) d.animate(dt); }
+  LG.position.lerpVectors(LP, ORIGIN, mkL); LG.scale.setScalar(LS + (1 - LS) * mkL); LG.visible = mvL > 0.001;
+  heart.visible = mkL < 0.1 && detK < 0.1;
+  bodyLungs.forEach(o => o.visible = mvL < 0.02);
+  setBodyFade(1 - Math.min(1, Math.max(mk, mkL, detK) * 1.5));
+  elapsed += dt;
+  if (LG.visible) animateLungs(dt, elapsed);
+  if (tr < 1) { tr = Math.min(1, tr + dt / 1.7); const k = ease(tr); camera.position.lerpVectors(camFrom.p, camTo.p, k); controls.target.lerpVectors(camFrom.t, camTo.t, k); }
+  $('labels').style.opacity = tr < 1 || (mv > 0 && mv < 1) || (mvL > 0 && mvL < 1) || Object.values(DET).some(d => d.mv > 0 && d.mv < 1) ? 0 : 1;
+  if (state.beat) t += dt;
+  const ph = (t * state.bpm / 60) % 1;
+  const atr = state.beat && ph < 0.13 ? Math.sin(ph / 0.13 * Math.PI) : 0;
+  const sys = state.beat && ph >= 0.15 && ph < 0.5 ? Math.sin((ph - 0.15) / 0.35 * Math.PI) : 0;
+  [RV, LV].forEach(m => { const b = m.userData.base, k = 1 - 0.075 * sys; m.scale.set(b[0]*k, b[1]*(1 - 0.05*sys), b[2]*k); });
+  [RA, LA].forEach(m => { const b = m.userData.base, k = 1 - 0.09 * atr; m.scale.set(b[0]*k, b[1]*k, b[2]*k); });
+  const av = state.beat ? ease(ph < 0.15 || ph > 0.55 ? 1 : 0.0) : 1;
+  const sl = ease(Math.min(1, sys * 1.6));
+  ['tricuspide','mitral'].forEach(id => valves[id].forEach(l => l.scale.setScalar(1 - 0.78 * av)));
+  ['pvalv','aortica'].forEach(id => valves[id].forEach(l => l.scale.setScalar(1 - 0.85 * sl)));
+  SA.material.emissiveIntensity = state.beat ? Math.max(0, 1 - ph / 0.08) * 2 : 0;
+  AV.material.emissiveIntensity = state.beat ? Math.max(0, 1 - Math.abs(ph - 0.14) / 0.05) * 2 : 0;
+  flows.forEach(f => f.im.visible = state.flow && state.mode === 'heart' && mk > 0.95);
+  if (state.flow && state.mode === 'heart') {
+    prog += dt * (state.bpm / 70) * (0.035 + 0.22 * sys + 0.06 * atr);
+    const m4 = new THREE.Matrix4();
+    for (const f of flows) {
+      for (let i = 0; i < f.n; i++) { f.curve.getPointAt((f.off[i] + prog) % 1, tmp); tmp.add(f.jit[i]); f.q[i].multiply(spin); m4.compose(tmp, f.q[i], one); f.im.setMatrixAt(i, m4); }
+      f.im.instanceMatrix.needsUpdate = true;
+    }
+  }
+  if (renderer.xr.isPresenting) { heart.rotation.y += dt * 0.15; renderer.render(scene, camera); return; }
+  if (intro < 1) { intro = Math.min(1, intro + dt / 2.4); camera.position.lerpVectors(camStart, camEnd, ease(intro)); }
+  if (focus) { controls.target.lerp(focus, 0.08); if (controls.target.distanceTo(focus) < 0.01) focus = null; }
+  controls.update();
+  if (stereoOn) stereo.render(scene, camera);
+  else { renderer.render(scene, camera); placeLabels(); }
+});
+controls.minDistance = state.mode === 'heart' ? 2.2 : 1.2;
+applyState();
+if (state.mode === 'heart') show('corazon'); else if (state.mode === 'lungs') showLung('pulmon'); else if (DET[state.mode]) { detShow(DET[state.mode], 'intro'); if (DET[state.mode].onEnter) DET[state.mode].onEnter(); } else showBody('cuerpo');
+resize();
+
+/* ---------- interfaz: indicador de navegación, panel deslizable y transiciones ---------- */
+function moveInd() {
+  const b = document.querySelector('.nav.on'), ind = $('navInd'); if (!b || !ind) return;
+  ind.style.width = b.offsetWidth + 'px'; ind.style.height = b.offsetHeight + 'px';
+  ind.style.transform = `translate(${b.offsetLeft}px, ${b.offsetTop}px)`;
+}
+moveInd(); addEventListener('resize', moveInd);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// El contenido del panel cambia con un fundido corto (con un leve desenfoque para unir los dos estados)
+let swapQ = false;
+new MutationObserver(() => {
+  if (swapQ) return; swapQ = true;
+  requestAnimationFrame(() => { swapQ = false;
+    $('info').animate(reduce ? [{opacity:.4}, {opacity:1}] : [{opacity:0, filter:'blur(3px)', transform:'translateY(6px)'}, {opacity:1, filter:'blur(0)', transform:'none'}], {duration:240, easing:'cubic-bezier(.23,1,.32,1)'});
+  });
+}).observe($('infoName'), {childList:true, characterData:true, subtree:true});
+// Panel inferior en celular: se arrastra, se suelta con impulso y se abre o cierra con un toque
+{
+  const sheet = $('panel'), grab = $('grab'), mobile = () => matchMedia('(max-width:1023px)').matches;
+  let y0 = null, t0 = 0, wasOpen = false, moved = false;
+  const closedY = () => sheet.offsetHeight - 124;
+  grab.addEventListener('pointerdown', e => {
+    if (!mobile() || y0 !== null) return;
+    y0 = e.clientY; t0 = performance.now(); wasOpen = sheet.classList.contains('open'); moved = false;
+    sheet.style.transition = 'none'; grab.setPointerCapture(e.pointerId);
+  });
+  grab.addEventListener('pointermove', e => {
+    if (y0 === null) return;
+    const dy = e.clientY - y0; if (Math.abs(dy) > 4) moved = true;
+    let y = (wasOpen ? 0 : closedY()) + dy;
+    if (y < 0) y *= .25;                                   // fricción al pasar el tope
+    if (y > closedY()) y = closedY() + (y - closedY()) * .25;
+    sheet.style.transform = `translateY(${y}px)`;
+  });
+  const end = e => {
+    if (y0 === null) return;
+    const dy = e.clientY - y0, v = Math.abs(dy) / Math.max(1, performance.now() - t0);
+    sheet.style.transition = ''; sheet.style.transform = '';
+    if (moved && (v > .11 || Math.abs(dy) > 70)) sheet.classList.toggle('open', dy < 0);
+    else if (!moved) sheet.classList.toggle('open');
+    y0 = null;
+  };
+  grab.addEventListener('pointerup', end); grab.addEventListener('pointercancel', end);
+  grab.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sheet.classList.toggle('open'); } });
+  $('olist').addEventListener('click', () => { if (mobile()) sheet.classList.remove('open'); });
+}
+requestAnimationFrame(() => requestAnimationFrame(() => $('loading').classList.add('done')));
+/* ---------- evaluaciones: exámenes generados al azar ---------- */
+{
+const AL = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const TOP = {C:{n:'Cuerpo humano', mode:'body'}, H:{n:'Corazón', mode:'heart'}, L:{n:'Pulmones', mode:'lungs'}, B:{n:'Cerebro', mode:'brain'}, R:{n:'Riñones', mode:'kidneys'}, G:{n:'Ginecología', mode:'gyn'}};
+const rngFrom = str => { let h = 1779033703 ^ str.length; for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; }
+  return () => { h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; }; };
+const shuf = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const UIW = /(Toca|Tóca|Usa “|Activa|botón|puntos dorados|Los puntos|pestaña|Observa|aquí se muestra)/i;
+const first = x => (x.match(/[^.]+\./g) || [x]).filter(s => !UIW.test(s)).slice(0, 2).join(' ').trim();
+const groups = () => ({
+  C:[BINFO, ['cuerpo', 'heart', 'pulmones', 'cerebro', 'rinones', 'utero']],
+  H:[INFO, ['corazon']], L:[LINFO, ['pulmon']], B:[DET.brain.info, ['intro']], R:[DET.kidneys.info, ['intro', 'nefrona']],
+  G:[DET.gyn.info, ['intro', 'foliculo']]
+});
+const SEQ = {H:['La circulación de la sangre en el corazón', () => STEPS], L:['El recorrido del aire', () => LSTEPS], B:['Cómo viaja una señal nerviosa', () => DET.brain.steps], R:['Cómo se forma la orina', () => DET.kidneys.steps], G:['De la fecundación a la implantación', () => DET.gyn.fec]};
+const CUR = [
+  ['H','¿Cuántas cámaras tiene el corazón humano?','4',['2','3','6'],'Dos aurículas arriba y dos ventrículos abajo.'],
+  ['H','¿Qué válvula separa la aurícula izquierda del ventrículo izquierdo?','Mitral',['Tricúspide','Aórtica','Pulmonar'],'La mitral es la única válvula con dos valvas.'],
+  ['H','¿Qué vaso lleva sangre pobre en oxígeno hacia los pulmones?','Arteria pulmonar',['Aorta','Venas pulmonares','Vena cava superior'],'Es la única arteria con sangre pobre en oxígeno.'],
+  ['H','¿Dónde se genera normalmente cada latido?','Nodo sinusal',['Nodo auriculoventricular','Ventrículo izquierdo','Válvula aórtica'],'El nodo sinusal, en la aurícula derecha, es el marcapasos natural.'],
+  ['H','¿Cuál es la frecuencia cardiaca normal en reposo de un adulto?','60 a 100 latidos por minuto',['20 a 40 latidos por minuto','120 a 160 latidos por minuto','160 a 200 latidos por minuto'],''],
+  ['L','¿Cuántos lóbulos tiene el pulmón derecho?','3',['2','4','5'],'El izquierdo tiene 2 para dejarle espacio al corazón.'],
+  ['L','¿Dónde ocurre el intercambio de oxígeno y dióxido de carbono?','En los alvéolos',['En la tráquea','En los bronquios principales','En la laringe'],''],
+  ['L','¿Cuál es el músculo principal de la respiración?','Diafragma',['Músculo cardíaco','Recto abdominal','Cuádriceps'],'Al contraerse baja y el aire entra.'],
+  ['L','¿Por qué un objeto aspirado suele irse al bronquio derecho?','Porque es más corto, ancho y vertical',['Porque es más largo y estrecho','Porque tiene más cartílago','Porque está más cerca del corazón'],''],
+  ['B','¿Qué lóbulo procesa principalmente la visión?','Occipital',['Frontal','Temporal','Parietal'],''],
+  ['B','¿Qué estructura coordina el equilibrio y los movimientos?','Cerebelo',['Hipocampo','Tálamo','Cuerpo calloso'],''],
+  ['B','¿Qué estructura comunica los dos hemisferios?','Cuerpo calloso',['Tronco encefálico','Hipófisis','Amígdala'],''],
+  ['B','¿Qué parte controla de forma automática la respiración y el latido?','Tronco encefálico',['Lóbulo occipital','Cuerpo calloso','Hipocampo'],''],
+  ['B','¿Qué estructura convierte experiencias nuevas en recuerdos?','Hipocampo',['Cerebelo','Hipotálamo','Lóbulo occipital'],''],
+  ['R','¿Cuál es la unidad que filtra la sangre en el riñón?','Nefrona',['Alvéolo','Neurona','Pirámide renal'],'Cada riñón tiene cerca de un millón.'],
+  ['R','¿Qué tubo lleva la orina del riñón a la vejiga?','Uréter',['Uretra','Arteria renal','Vena renal'],''],
+  ['R','¿Cuánta sangre filtran aproximadamente los riñones al día?','Unos 180 litros',['Unos 5 litros','Unos 50 litros','Unos 1.000 litros'],''],
+  ['R','¿Qué hormona produce la glándula suprarrenal?','Adrenalina',['Insulina','Estrógeno','hCG'],''],
+  ['G','¿Dónde suele ocurrir la fecundación?','En la ampolla de la trompa de Falopio',['En el útero','En el ovario','En el cuello uterino'],''],
+  ['G','¿Qué hormona tiene el pico que provoca la ovulación?','LH',['Progesterona','Insulina','hCG'],''],
+  ['G','¿Qué hormona detectan las pruebas de embarazo?','hCG',['LH','Estrógeno','FSH'],''],
+  ['G','¿Qué produce principalmente el cuerpo lúteo?','Progesterona',['FSH','LH','Insulina'],''],
+  ['G','¿Qué infección causa casi todos los cánceres de cuello uterino?','Virus del papiloma humano (VPH)',['Hongos (cándida)','Virus de la gripe','Bacteria E. coli'],''],
+  ['G','¿Qué estudio busca cambios precancerosos en el cuello uterino?','Papanicolaou',['Mamografía','Electrocardiograma','Laparoscopía'],''],
+  ['G','¿Qué son los miomas uterinos?','Tumores benignos del músculo del útero',['Quistes de líquido en el ovario','Cáncer del endometrio','Infecciones de la trompa'],''],
+  ['G','En un ciclo de 28 días, ¿qué día suele ocurrir la ovulación?','Día 14',['Día 1','Día 7','Día 28'],'Ocurre unos 14 días antes de la siguiente menstruación.'],
+  ['G','¿Qué capa del útero se desprende en la menstruación?','Endometrio',['Miometrio','Perimetrio','Cérvix'],''],
+  ['G','¿En qué trimestre está la semana 20 de embarazo?','Segundo trimestre',['Primer trimestre','Tercer trimestre','Ya es a término'],''],
+  ['C','¿Cuántos huesos tiene el esqueleto de un adulto?','206',['106','306','150'],''],
+  ['C','¿Qué órgano produce la bilis?','Hígado',['Páncreas','Bazo','Estómago'],''],
+  ['C','¿Qué órgano produce la insulina?','Páncreas',['Hígado','Bazo','Riñón'],''],
+  ['C','¿Dónde se absorbe la mayor parte de los nutrientes?','Intestino delgado',['Estómago','Intestino grueso','Vejiga'],'']
+];
+function build(code) {
+  const [seed, nS, tS] = code.split('-'), n = +nS, tops = tS.split('').filter(t => TOP[t]), r = rngFrom(seed), G = groups(), byTop = {};
+  tops.forEach(t => byTop[t] = []);
+  const add = (t, q) => byTop[t] && byTop[t].push(q);
+  for (const t of tops) {
+    const [src, skip] = G[t], keys = Object.keys(src).filter(k => !skip.includes(k) && src[k] && src[k].x);
+    keys.forEach(k => {
+      const it = src[k], others = shuf(keys.filter(o => o !== k && src[o].n !== it.n), r).slice(0, 3);
+      if (others.length < 3) return;
+      const desc = first(it.x).replace(new RegExp(it.n.replace(/[()]/g, '.'), 'gi'), '____');
+      if (desc.length > 30) add(t, {t, mode:TOP[t].mode, q:`¿A qué parte o concepto corresponde esta descripción? “${desc}”`, a:it.n, o:others.map(o => src[o].n), e:it.x});
+      add(t, {t, mode:TOP[t].mode, q:`¿Qué describe mejor a: ${it.n}?`, a:first(it.x), o:others.map(o => first(src[o].x)), e:''});
+      const facts = (it.f || []).filter(f => !UIW.test(f)), ofacts = shuf(keys.filter(o => o !== k).flatMap(o => (src[o].f || []).filter(f => !UIW.test(f))), r);
+      if (facts.length && ofacts.length >= 3) add(t, {t, mode:TOP[t].mode, q:`¿Cuál de estos datos corresponde a: ${it.n}?`, a:facts[Math.floor(r() * facts.length)], o:ofacts.slice(0, 3), e:it.x});
+    });
+    if (SEQ[t]) { const [title, get] = SEQ[t], st = get();
+      for (let i = 0; i < st.length - 1; i++) { const others = shuf(st.filter((_, j) => j !== i + 1 && j !== i), r).slice(0, 3).map(s => s.n);
+        add(t, {t, mode:TOP[t].mode, q:`En «${title}», ¿qué paso viene justo después de “${st[i].n}”?`, a:st[i+1].n, o:others, e:st[i+1].x}); } }
+    if (t === 'G') { const W = DET.gyn.weeks, wk = Object.keys(W);
+      wk.forEach(w => add(t, {t, mode:'gyn', q:`¿Qué ocurre aproximadamente en la semana ${w} del embarazo?`, a:W[w][2], o:shuf(wk.filter(x => x !== w), r).slice(0, 3).map(x => W[x][2]), e:`Tamaño aproximado: ${W[w][0]}. Peso aproximado: ${W[w][1]}.`})); }
+  }
+  CUR.forEach(([t, q, a, o, e]) => add(t, {t, mode:TOP[t].mode, q, a, o, e}));
+  for (const t of tops) byTop[t] = shuf(byTop[t], r);
+  const out = [], seen = new Set();
+  for (let i = 0; out.length < n && i < 400; i++) { const t = tops[i % tops.length], q = byTop[t].shift(); if (!q) continue;
+    const key = q.q + q.a; if (seen.has(key)) continue; seen.add(key);
+    q.opts = shuf([q.a, ...q.o.slice(0, 3)], r); out.push(q); }
+  return shuf(out, r);
+}
+const EX = {screen:'setup', code:'', qs:[], ans:[], i:0, name:'', tops:new Set(Object.keys(TOP)), n:10, t0:0};
+const box = $('exBody'), dlg = $('exam');
+const hist = () => { try { return JSON.parse(localStorage.getItem('anat3d-exams') || '[]'); } catch (e) { return []; } };
+const saveHist = h => { try { localStorage.setItem('anat3d-exams', JSON.stringify(h.slice(0, 8))); } catch (e) {} };
+const newCode = () => { let s = ''; for (let i = 0; i < 5; i++) s += AL[Math.floor(Math.random() * AL.length)]; return `${s}-${EX.n}-${[...EX.tops].join('')}`; };
+const ICON = {ok:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>', no:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>'};
+function render() {
+  if (EX.screen === 'setup') {
+    const h = hist();
+    box.innerHTML = `<p class="exLead">Cada examen se arma al azar con preguntas de los temas que elijas, así que nunca sale igual. Comparte el código para que todo el grupo responda el mismo examen.</p>
+      <label class="exLbl" for="exName">Nombre del estudiante (opcional)</label>
+      <input id="exName" class="exIn" type="text" autocomplete="name" value="${esc(EX.name)}">
+      <p class="exLbl" id="exTopL">Temas</p>
+      <div class="exChips" role="group" aria-labelledby="exTopL">${Object.entries(TOP).map(([k, v]) => `<button type="button" data-top="${k}" aria-pressed="${EX.tops.has(k)}"><span class="dot"></span>${v.n}</button>`).join('')}</div>
+      <p class="exLbl" id="exNL">Número de preguntas</p>
+      <div class="exSeg" role="radiogroup" aria-labelledby="exNL">${[10, 15, 20].map(n => `<button type="button" role="radio" data-n="${n}" aria-checked="${EX.n === n}">${n}</button>`).join('')}</div>
+      <p class="exErr" id="exErr" role="alert"></p>
+      <button type="button" class="exPrimary" id="exGen">Generar examen nuevo</button>
+      <div class="exCodeRow"><label class="exLbl" for="exCodeIn">¿Te dieron un código?</label><div><input id="exCodeIn" class="exIn" type="text" placeholder="Ej.: K7Q2M-10-HLB" autocapitalize="characters" spellcheck="false"><button type="button" class="exSecondary" id="exLoad">Abrir examen</button></div></div>
+      ${h.length ? `<p class="exLbl">Últimos resultados en este dispositivo</p><ul class="exHist">${h.map(x => `<li><b>${x.p}%</b> ${esc(x.name || 'Sin nombre')} · código ${esc(x.code)} · ${esc(x.date)}</li>`).join('')}</ul>` : ''}`;
+  } else if (EX.screen === 'q') {
+    const q = EX.qs[EX.i], n = EX.qs.length, sel = EX.ans[EX.i];
+    box.innerHTML = `<div class="exTop"><span>Pregunta ${EX.i + 1} de ${n}</span><span class="exCode">Código ${esc(EX.code)}</span></div>
+      <div class="exBar"><span style="transform:scaleX(${(EX.i + (sel != null ? 1 : 0)) / n})"></span></div>
+      <div class="exQ"><span class="tag">${esc(TOP[q.t].n)}</span><h3 id="exQt">${esc(q.q)}</h3>
+      <div class="exOpts" role="radiogroup" aria-labelledby="exQt">${q.opts.map((o, j) => `<button type="button" role="radio" aria-checked="${sel === j}" data-o="${j}"><i>${'ABCD'[j]}</i><span>${esc(o)}</span></button>`).join('')}</div></div>
+      <div class="exNav"><button type="button" class="exSecondary" id="exPrev" ${EX.i ? '' : 'disabled'}>Anterior</button>
+      <button type="button" class="exPrimary" id="exNext" ${sel == null ? 'disabled' : ''}>${EX.i === n - 1 ? 'Terminar examen' : 'Siguiente'}</button></div>`;
+  } else {
+    const n = EX.qs.length, ok = EX.qs.filter((q, i) => q.opts[EX.ans[i]] === q.a).length, p = Math.round(ok / n * 100), C = 2 * Math.PI * 52;
+    const msg = p >= 90 ? 'Excelente dominio del tema.' : p >= 70 ? 'Buen resultado. Repasa las que fallaste.' : p >= 50 ? 'Vas por buen camino; repasa los temas en el modelo 3D.' : 'Conviene repasar los temas en el modelo 3D e intentarlo de nuevo.';
+    const mins = Math.max(1, Math.round((Date.now() - EX.t0) / 60000));
+    box.innerHTML = `<div class="exScore"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="trk"/><circle cx="60" cy="60" r="52" class="val" style="stroke-dasharray:${C};stroke-dashoffset:${C}" data-off="${C * (1 - ok / n)}"/></svg>
+      <div><p class="exBig">${p}%</p><p><b>${ok} de ${n}</b> correctas${EX.name ? ' · ' + esc(EX.name) : ''} · ${mins} min</p><p class="exMute">${msg}</p></div></div>
+      <div class="exActs"><button type="button" class="exPrimary" id="exAgain">Generar otro examen</button><button type="button" class="exSecondary" id="exRetry">Repetir este examen</button><button type="button" class="exSecondary" id="exCopy">Copiar resultados</button></div>
+      <p class="exMute" id="exCopied" role="status"></p>
+      <h3 class="exRevT">Revisión</h3>
+      <ol class="exRev">${EX.qs.map((q, i) => { const got = q.opts[EX.ans[i]], good = got === q.a;
+        return `<li class="${good ? 'ok' : 'no'}"><span class="rmk">${good ? ICON.ok : ICON.no}<span class="sr">${good ? 'Correcta' : 'Incorrecta'}</span></span><div><p class="rq">${esc(q.q)}</p>
+        ${good ? `<p>Tu respuesta: <b>${esc(got)}</b></p>` : `<p>Tu respuesta: <s>${esc(got)}</s></p><p>Respuesta correcta: <b>${esc(q.a)}</b></p>`}
+        ${q.e ? `<p class="exMute">${esc(q.e)}</p>` : ''}<button type="button" class="exLink" data-mode="${q.mode}">Repasar en 3D</button></div></li>`; }).join('')}</ol>`;
+    requestAnimationFrame(() => requestAnimationFrame(() => { const v = box.querySelector('.val'); if (v) v.style.strokeDashoffset = v.dataset.off; }));
+  }
+}
+function start(code) {
+  const parts = code.toUpperCase().trim().split('-');
+  if (parts.length !== 3 || parts[0].length !== 5 || !/^(10|15|20)$/.test(parts[1]) || !parts[2] || [...parts[2]].some(c => !TOP[c])) { const e = $('exErr'); if (e) e.textContent = 'Ese código no es válido. Revisa que tenga la forma K7Q2M-10-HLB.'; return; }
+  EX.code = parts.join('-'); EX.qs = build(EX.code); EX.ans = []; EX.i = 0; EX.screen = 'q'; EX.t0 = Date.now(); render(); box.querySelector('h3')?.focus?.();
+}
+box.addEventListener('input', e => { if (e.target.id === 'exName') EX.name = e.target.value; });
+box.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.top) { EX.tops.has(b.dataset.top) ? EX.tops.delete(b.dataset.top) : EX.tops.add(b.dataset.top); b.setAttribute('aria-pressed', EX.tops.has(b.dataset.top)); return; }
+  if (b.dataset.n) { EX.n = +b.dataset.n; box.querySelectorAll('[data-n]').forEach(x => x.setAttribute('aria-checked', x === b)); return; }
+  if (b.id === 'exGen') { if (!EX.tops.size) { $('exErr').textContent = 'Elige al menos un tema.'; return; } start(newCode()); return; }
+  if (b.id === 'exLoad') { start($('exCodeIn').value); return; }
+  if (b.dataset.o != null) { EX.ans[EX.i] = +b.dataset.o; box.querySelectorAll('.exOpts button').forEach(x => x.setAttribute('aria-checked', x === b)); $('exNext').disabled = false;
+    box.querySelector('.exBar span').style.transform = `scaleX(${(EX.i + 1) / EX.qs.length})`; return; }
+  if (b.id === 'exPrev') { EX.i--; render(); return; }
+  if (b.id === 'exNext') { if (EX.i < EX.qs.length - 1) { EX.i++; render(); } else { EX.screen = 'res'; const n = EX.qs.length, ok = EX.qs.filter((q, i) => q.opts[EX.ans[i]] === q.a).length;
+      saveHist([{p:Math.round(ok / n * 100), name:EX.name, code:EX.code, date:new Date().toLocaleDateString('es')}, ...hist()]); render(); box.scrollTop = 0; } return; }
+  if (b.id === 'exAgain') { EX.screen = 'setup'; render(); return; }
+  if (b.id === 'exRetry') { start(EX.code); return; }
+  if (b.id === 'exCopy') { const n = EX.qs.length, ok = EX.qs.filter((q, i) => q.opts[EX.ans[i]] === q.a).length;
+    const txt = `Evaluación Anatomía 3D\nEstudiante: ${EX.name || 'Sin nombre'}\nCódigo: ${EX.code}\nFecha: ${new Date().toLocaleString('es')}\nResultado: ${ok}/${n} (${Math.round(ok / n * 100)}%)\n\n` + EX.qs.map((q, i) => `${i + 1}. ${q.q}\n   Respuesta: ${q.opts[EX.ans[i]]} ${q.opts[EX.ans[i]] === q.a ? '(correcta)' : `(incorrecta; correcta: ${q.a})`}`).join('\n');
+    navigator.clipboard.writeText(txt).then(() => $('exCopied').textContent = 'Resultados copiados. Pégalos donde quieras compartirlos.', () => $('exCopied').textContent = 'No se pudo copiar en este navegador.'); return; }
+  if (b.dataset.mode) { closeEx(); setMode(b.dataset.mode); return; }
+});
+box.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'exCodeIn') start(e.target.value); });
+let lastFocus = null;
+function openEx() { lastFocus = document.activeElement; dlg.hidden = false; requestAnimationFrame(() => dlg.classList.add('in')); if (EX.screen === 'q' || EX.screen === 'res') render(); else { EX.screen = 'setup'; render(); } $('exClose').focus(); }
+function closeEx() { dlg.classList.remove('in'); setTimeout(() => { dlg.hidden = true; }, 180); lastFocus?.focus?.(); }
+$('chipExam').addEventListener('click', openEx);
+$('exClose').addEventListener('click', closeEx);
+dlg.addEventListener('click', e => { if (e.target === dlg) closeEx(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !dlg.hidden) closeEx(); });
+// Abre el examen si la dirección trae #examen
+if (location.hash === '#examen') openEx();
+addEventListener('hashchange', () => { if (location.hash === '#examen') openEx(); });
+}
+
+}
+</script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
+</body>
+</html>
