@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Corpus">
-<meta name="description" content="Corpus: atlas de anatomía humana en 3D con modelos reales del Atlas de Referencia Humano, órganos animados, ginecología, casos clínicos y exámenes.">
+<meta name="description" content="Corpus: atlas de anatomía humana en 3D con modelos reales, órganos animados, ginecología, casos clínicos y exámenes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -24,7 +24,7 @@ button:active{transform:scale(.97)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .skip{position:fixed;left:12px;top:-60px;z-index:99;padding:10px 14px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700;transition:transform 200ms var(--ease-out)}
 .skip:focus{transform:translateY(72px)}
-body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-brain) .mbr,body:not(.m-kidneys) .mk,body:not(.m-gyn) .mg,body:not(.m-caso) .mc,body:not(.m-caso2) .mc2,body:not(.m-caso3) .mc3,body.m-body .md{display:none!important}
+body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-brain) .mbr,body:not(.m-kidneys) .mk,body:not(.m-gyn) .mg,body:not(.m-caso) .mc,body:not(.m-caso2) .mc2,body:not(.m-caso3) .mc3,body:not(.m-organ) .mo,body.m-body .md{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:1ms!important}}
 @media (prefers-reduced-motion:reduce){.lc{stroke-dashoffset:0}.lh,.lname,#loading span{opacity:1;transform:none}}
 </style>
@@ -54,6 +54,84 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
 .nav.on svg{color:var(--acc);transform:translateY(-1px)}
 @media (hover:hover) and (pointer:fine){.nav:hover{color:var(--ink)}}
 </style>
+<style>
+#side{display:none}
+@media (min-width:1280px){
+  #app{grid-template-columns:var(--side) minmax(0,1fr) var(--panel)}
+  #rail{display:none}
+  #side{display:flex;flex-direction:column;gap:4px;padding:18px 14px 16px;background:linear-gradient(180deg,#0e1820,#0b1218);border-right:1px solid var(--line);overflow-y:auto;scrollbar-width:none;z-index:30}
+}
+#side::-webkit-scrollbar{display:none}
+:root{--side:256px}
+.sbrand{display:flex;align-items:center;gap:11px;padding:0 4px 16px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.sbrand .mark{flex:none}
+.sbrand b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.sbrand small{display:block;font-size:12px;color:var(--mute);line-height:1.3}
+.sfull{display:flex;align-items:center;gap:10px;min-height:48px;margin:8px 0 4px;padding:0 14px;border:1px solid var(--acc-line);border-radius:14px;background:linear-gradient(90deg,rgba(79,195,184,.22),rgba(79,195,184,.06));font-size:15px;font-weight:700;text-align:left}
+.sfull svg{width:22px;height:22px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sfull:not(.on){border-color:var(--line2);background:rgba(255,255,255,.03)}
+.shead{margin:12px 6px 4px;font-size:13px;font-weight:700;color:var(--mute)}
+.slist{display:grid;gap:2px}
+.srow{display:flex;align-items:center;gap:11px;min-height:42px;padding:4px 8px;border:1px solid transparent;border-radius:12px;background:transparent;font-size:14px;font-weight:600;color:#d5e1e7;text-align:left}
+.srow i{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);transition:transform 200ms var(--ease-out)}
+.srow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.srow.on{border-color:var(--acc-line);background:var(--acc-soft);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.srow:hover{background:rgba(255,255,255,.04);color:var(--ink)}.srow:hover i{transform:scale(1.06)}.sfull:hover{border-color:var(--acc-line)}}
+.sfoot{display:grid;gap:8px;margin-top:auto;padding-top:16px}
+.sfoot button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;border-radius:14px;font-weight:700}
+.sfoot svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sVr{border:1px solid rgba(102,128,245,.55);background:linear-gradient(90deg,rgba(102,128,245,.28),rgba(102,128,245,.08))}
+.sEx{border:1px solid var(--line2);background:rgba(255,255,255,.03)}
+/* herramientas de la vista, en columna a la derecha */
+.vtools{position:absolute;right:16px;top:50%;z-index:3;display:flex;flex-direction:column;gap:8px;transform:translateY(-50%)}
+.vtools button{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:var(--surf);backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(0,0,0,.35);color:#cfe0e7}
+.vtools svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vtools button[aria-pressed=true]{border-color:var(--acc-line);background:var(--acc-soft);color:var(--acc)}
+.vtools button[aria-pressed=true] svg{animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (hover:hover) and (pointer:fine){.vtools button:hover{color:var(--ink);border-color:var(--acc-line)}}
+.vtools .tip{position:absolute;right:56px;padding:4px 9px;border-radius:8px;background:rgba(10,15,20,.9);border:1px solid var(--line2);font-size:12px;font-weight:600;white-space:nowrap;opacity:0;transform:translateX(4px);transition:opacity 150ms ease,transform 150ms var(--ease-out);pointer-events:none}
+.vtools button{position:relative}
+@media (hover:hover) and (pointer:fine){.vtools button:hover .tip{opacity:1;transform:none}}
+@media (max-width:1023px){.vtools{right:10px;top:46%;gap:6px}.vtools button{width:40px;height:40px}.vtools .zoom{display:none}}
+#stage.stereo .vtools{display:none}
+/* tarjeta de información */
+#info{padding:18px 18px 16px;border-radius:20px;border:1px solid var(--line2);background:linear-gradient(160deg,rgba(79,195,184,.08),rgba(255,255,255,.015) 45%)}
+#facts{list-style:none;padding:0;margin:12px 0 0;color:#c9d6dd}
+#facts li{position:relative;margin:0;padding:9px 0 9px 26px;border-top:1px solid var(--line)}
+#facts li::before{content:"";position:absolute;left:3px;top:15px;width:9px;height:9px;border-radius:50%;border:2px solid var(--acc);box-shadow:0 0 0 3px rgba(79,195,184,.12)}
+@media (max-width:1023px){#info{padding:0;border:0;background:none}}
+/* nombres flotantes con más presencia */
+.lbl{padding:5px 12px;border-radius:999px;font-size:13px;background:rgba(9,15,21,.84);border:1px solid rgba(130,205,215,.32);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:background-color 200ms ease,color 200ms ease,box-shadow 200ms ease,scale 200ms var(--ease-out)}
+.lbl.sel{background:linear-gradient(180deg,#5fd3c8,#2fa79c);color:var(--acc-ink);border-color:transparent;box-shadow:0 0 0 4px rgba(79,195,184,.25),0 8px 24px rgba(79,195,184,.3);scale:1.08;font-weight:800}
+@media (max-width:1023px){.lbl{font-size:11px;padding:3px 8px}}
+</style>
+<nav id="side" aria-label="Sistemas del cuerpo">
+  <div class="sbrand"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.7A7.6 7.6 0 1 0 17.6 17.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M12.4 15.6s-3.3-2-3.3-4.6a1.85 1.85 0 0 1 3.3-1.2 1.85 1.85 0 0 1 3.3 1.2c0 2.6-3.3 4.6-3.3 4.6z" fill="#fff"/></svg></span><div><b>Corpus</b><small>Anatomía humana interactiva</small></div></div>
+  <button class="sfull on" data-go="body"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.6" r="2.2"/><path d="M12 7.6v7.2M7.5 9.8 12 8.3l4.5 1.5M9.4 21l2.6-6.2 2.6 6.2"/></svg>Cuerpo completo</button>
+  <h2 class="shead">Sistemas del cuerpo</h2>
+  <div class="slist">
+    <button class="srow" data-go="skeleton" style="--c:#e9dcc6"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5a2 2 0 1 0-2.9 2.6 2 2 0 1 0 2.6 2.9L13 15.8a2 2 0 1 0 2.6 2.9 2 2 0 1 0 2.9-2.6 2 2 0 1 0-2.6-2.9L11.1 8.4a2 2 0 1 0-2.6-2.9z"/></svg></i>Sistema esquelético</button>
+    <button class="srow" data-go="heart" style="--c:#ff6b74"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.2-4.4-7.2-10.2A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.2 2.7c0 5.8-7.2 10.2-7.2 10.2z"/></svg></i>Sistema cardiovascular</button>
+    <button class="srow" data-go="lungs" style="--c:#ff9aa8"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8.5"/><path d="M9.6 7.2C6.6 7.2 4 12 4 17c0 2 1.2 3 2.8 2.6l3.2-1V10.4"/><path d="M14.4 7.2c3 0 5.6 4.8 5.6 9.8 0 2-1.2 3-2.8 2.6l-3.2-1V10.4"/></svg></i>Sistema respiratorio</button>
+    <button class="srow" data-go="digest" style="--c:#ffb57a"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3.5c0 1.6 1.2 2.3 2.6 2.3 3 0 6.4 1.4 6.4 5.2 0 3.6-3 5.5-6.4 5.5-2.4 0-3.6 1.2-3.6 2.5"/><path d="M9 9.5c-2.6.6-4 2.8-4 5"/></svg></i>Sistema digestivo</button>
+    <button class="srow" data-go="brain" style="--c:#d9a6ff"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.6A3 3 0 0 0 6.3 6.8a3 3 0 0 0-2 5 3 3 0 0 0 1.9 5A3.2 3.2 0 0 0 12 18.6z"/><path d="M12 5.6a3 3 0 0 1 5.7 1.2 3 3 0 0 1 2 5 3 3 0 0 1-1.9 5 3.2 3.2 0 0 1-5.8 1.8"/><path d="M12 5.6v13"/></svg></i>Sistema nervioso</button>
+    <button class="srow" data-go="kidneys" style="--c:#ff8a6a"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 4C5.6 4 4 7.4 4 11.4S5.6 19.6 8.6 19.6c2 0 2.6-1.7 2-3.3-.5-1.4-1.6-2.4-1.6-3.9s1.1-2.4 1.6-3.8C11.2 6.9 10.6 4 8.6 4z"/><path d="M15.4 4c3 0 4.6 3.4 4.6 7.4s-1.6 8.2-4.6 8.2c-2 0-2.6-1.7-2-3.3.5-1.4 1.6-2.4 1.6-3.9s-1.1-2.4-1.6-3.8C12.8 6.9 13.4 4 15.4 4z"/></svg></i>Sistema urinario</button>
+    <button class="srow" data-go="gyn" style="--c:#ff8fc8"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7.5c0-1.5 1.8-2.3 4-2.3s4 .8 4 2.3c0 3-1.6 5.6-2.4 7.1V19h-3.2v-4.4C9.6 13.1 8 10.5 8 7.5z"/><path d="M8.2 7.2C6.6 6.6 5 7.4 4.4 9M15.8 7.2c1.6-.6 3.2.2 3.8 1.8"/></svg></i>Sistema reproductor</button>
+    <button class="srow" data-go="skin" style="--c:#f2c7a5"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9c2-1.5 4-1.5 7 0s5 1.5 7 0M5 14c2-1.5 4-1.5 7 0s5 1.5 7 0"/><rect x="3.5" y="4.5" width="17" height="15" rx="3"/></svg></i>Piel</button>
+  </div>
+  <h2 class="shead">Casos clínicos reales</h2>
+  <div class="slist">
+    <button class="srow" data-go="caso" style="--c:#f1c27a"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.5" stroke-dasharray="2.5 3"/></svg></i>Tumor con metástasis</button>
+    <button class="srow" data-go="caso2" style="--c:#f1c27a"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.2-4.4-7.2-10.2A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.2 2.7c0 5.8-7.2 10.2-7.2 10.2z"/><circle cx="14.5" cy="11" r="1.2"/></svg></i>Arterias con calcio</button>
+    <button class="srow" data-go="caso3" style="--c:#f1c27a"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19v-5M12 14c-3-1-5-3-5-6M12 14c3-1 5-3 5-6M7 8c-1.5-.5-2.5-1.5-3-3M17 8c1.5-.5 2.5-1.5 3-3M12 9V4"/></svg></i>Vasos del cerebro</button>
+  </div>
+  <div class="sfoot">
+    <button class="sVr" data-go="vr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h11A2.5 2.5 0 0 1 20 8.5v6a2.5 2.5 0 0 1-2.5 2.5h-2.2l-2-2.4h-2.6l-2 2.4H6.5A2.5 2.5 0 0 1 4 14.5z"/><circle cx="8.5" cy="11.5" r="1.6"/><circle cx="15.5" cy="11.5" r="1.6"/></svg>Realidad virtual</button>
+    <button class="sEx" data-go="exam"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 3.5V5h6V3.5M8.5 10.5l1.5 1.5 3-3M8.5 16h7"/></svg>Hacer un examen</button>
+  </div>
+</nav>
+
 <nav id="rail" aria-label="Órganos">
   <div class="brand"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.7A7.6 7.6 0 1 0 17.6 17.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M12.4 15.6s-3.3-2-3.3-4.6a1.85 1.85 0 0 1 3.3-1.2 1.85 1.85 0 0 1 3.3 1.2c0 2.6-3.3 4.6-3.3 4.6z" fill="#fff"/></svg></span><b class="bname">Corpus</b><small>Anatomía 3D</small></div>
   <div class="navlist">
@@ -129,6 +207,13 @@ body.intro .top{opacity:0}
     <button id="examTop" class="examTop" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 3.5V5h6V3.5M8.5 10.5l1.5 1.5 3-3M8.5 16h7"/></svg>Examen</button>
   </div>
   <button id="exitStereo">Salir del visor</button>
+  <div class="vtools" role="toolbar" aria-label="Controles de la cámara" aria-orientation="vertical">
+    <button id="vRot" aria-pressed="false" aria-label="Girar solo 360°"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg><span class="tip">Girar 360°</span></button>
+    <button id="vIn" class="zoom" aria-label="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4M11 8.3v5.4M8.3 11h5.4"/></svg><span class="tip">Acercar</span></button>
+    <button id="vOut" class="zoom" aria-label="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4M8.3 11h5.4"/></svg><span class="tip">Alejar</span></button>
+    <button id="vReset" aria-label="Volver a la vista inicial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/><circle cx="12" cy="12" r="1.6"/></svg><span class="tip">Vista inicial</span></button>
+    <button id="vFull" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/></svg><span class="tip">Pantalla completa</span></button>
+  </div>
   <p id="hraLoad" class="hraLoad" role="status">Cargando el cuerpo real…</p>
   <div class="tools" role="toolbar" aria-label="Opciones de la vista">
     <button id="tSkin" class="mb" aria-pressed="true"><span class="dot"></span>Piel</button>
@@ -161,7 +246,7 @@ body.intro .top{opacity:0}
 #infoGo{display:none;margin-top:14px;min-height:48px;width:100%;border-radius:14px;border:0;background:var(--acc);color:var(--acc-ink);font-weight:800}
 .hraLoad{position:absolute;left:22px;bottom:92px;z-index:3;margin:0;padding:6px 12px;border-radius:10px;background:var(--surf);border:1px solid var(--line);font-size:13px;color:var(--mute)}
 .caseBtn{margin-top:12px;width:100%}
-body.m-caso #tCut,body.m-caso2 #tCut,body.m-caso3 #tCut{display:none}
+body.m-caso #tCut,body.m-caso2 #tCut,body.m-caso3 #tCut,body.m-organ #tCut{display:none}
 #cSteps{margin-bottom:6px}
 #panel h3{margin:26px 0 10px;font-size:14px;font-weight:700;color:var(--mute)}
 .olist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -233,6 +318,7 @@ body.m-caso #tCut,body.m-caso2 #tCut,body.m-caso3 #tCut{display:none}
     <p class="note">Contenido educativo basado en un caso publicado. No sirve para diagnosticar a ninguna persona.</p></div>
   <div class="mc2"><h3>Estructuras (toca para mostrar u ocultar)</h3><div class="exChips" id="c2Steps"></div>
     <p class="note">Contenido educativo basado en un caso publicado. No sirve para diagnosticar a ninguna persona.</p></div>
+  <div class="mo"><h3>Partes de este órgano (toca para resaltar)</h3><div class="olist" id="orgParts"></div><p class="note">Gira el modelo con el dedo o el mouse. Toca una parte para ver su nombre.</p></div>
   <div class="mc3"><div class="legend"><span>Arterias</span><span class="b">Venas</span></div><h3>Cómo llega la sangre al cerebro y qué pasa en un ataque cerebral</h3><div class="steps" id="c3Steps"></div>
     <p class="note">Contenido educativo basado en un caso publicado. No sirve para diagnosticar a ninguna persona. Ante señales de alarma, llama a emergencias.</p></div>
   <div class="mg">
@@ -825,7 +911,7 @@ function setMode(mode) {
   if (mode === 'heart') show('corazon'); else if (mode === 'lungs') showLung('pulmon'); else if (DET[mode]) { detShow(DET[mode], 'intro'); if (DET[mode].onEnter) DET[mode].onEnter(); } else showBody('cuerpo');
 }
 function showBody(id) {
-  state.skel = false;
+  state.skel = false; state.sel = id;
   const d = BINFO[id];
   $('infoName').textContent = d.n; $('infoTxt').textContent = d.x;
   const tag = $('infoTag'); tag.textContent = d.t; tag.className = 'tag ' + d.c;
@@ -834,8 +920,9 @@ function showBody(id) {
   document.querySelectorAll('#olist button').forEach(b => b.classList.toggle('on', b.dataset.id === id));
   $('infoGo').style.display = 'none';
 }
-$('olist').innerHTML = `<button class="big" data-id="heart">Corazón: ver en 3D detallado</button><button class="big" data-id="pulmones">Pulmones: ver en 3D detallado</button><button class="big" data-id="cerebro">Cerebro: ver en 3D detallado</button><button class="big" data-id="rinones">Riñones: ver en 3D detallado</button><button class="big" data-id="utero">Ginecología: útero, ovarios y embarazo</button><button class="big" data-id="esqueleto">Esqueleto: costillas, columna y pelvis</button><button class="big case" data-id="caso">Caso real: tumor con metástasis</button><button class="big case" data-id="caso2">Caso real: corazón y arterias con calcio</button><button class="big case" data-id="caso3">Caso real: vasos del cerebro y ataque cerebral</button>` + Object.keys(BINFO).filter(k => !['cuerpo','heart','pulmones','cerebro','rinones','utero'].includes(k)).map(k => `<button data-id="${k}">${esc(BINFO[k].n)}</button>`).join('');
-$('olist').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const go = {heart:'heart', pulmones:'lungs', cerebro:'brain', rinones:'kidneys', utero:'gyn', caso:'caso', caso2:'caso2', caso3:'caso3'}[b.dataset.id]; if (go) setMode(go); else if (b.dataset.id === 'esqueleto') showSkeleton(); else showBody(b.dataset.id); });
+$('olist').innerHTML = `<button class="big" data-id="heart">Corazón: ver en 3D detallado</button><button class="big" data-id="pulmones">Pulmones: ver en 3D detallado</button><button class="big" data-id="cerebro">Cerebro: ver en 3D detallado</button><button class="big" data-id="rinones">Riñones: ver en 3D detallado</button><button class="big" data-id="utero">Ginecología: útero, ovarios y embarazo</button><button class="big" data-id="esqueleto">Esqueleto: costillas, columna y pelvis</button><button class="big" data-id="prostata">Próstata (cuerpo masculino)</button><button class="big case" data-id="caso">Caso real: tumor con metástasis</button><button class="big case" data-id="caso2">Caso real: corazón y arterias con calcio</button><button class="big case" data-id="caso3">Caso real: vasos del cerebro y ataque cerebral</button>` + Object.keys(BINFO).filter(k => !['cuerpo','heart','pulmones','cerebro','rinones','utero'].includes(k)).map(k => `<button data-id="${k}">${esc(BINFO[k].n)}</button>`).join('');
+$('olist').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const go = {heart:'heart', pulmones:'lungs', cerebro:'brain', rinones:'kidneys', utero:'gyn', caso:'caso', caso2:'caso2', caso3:'caso3'}[b.dataset.id]; if (go) setMode(go); else if (b.dataset.id === 'esqueleto') showSkeleton(); else if (b.dataset.id === 'prostata') openOrgan('prostata'); else { const id = b.dataset.id, hk = {higado:'liver', pancreas:'pancreas', bazo:'spleen', vejiga:'bladder', intestino_d:'small_int', intestino_g:'large_int'}[id];
+  if (id === 'estomago') openOrgan('estomago'); else if (hk && HRA.files[hk]) openOrgan(hk); else showBody(id); } });
 function showSkeleton() {
   state.skin = false; state.bone = true; state.skel = true; applyState();
   $('infoName').textContent = 'El esqueleto'; const tag = $('infoTag'); tag.textContent = 'Huesos'; tag.className = 'tag';
@@ -858,7 +945,7 @@ $('back').addEventListener('click', () => setMode('body'));
 const LG = new THREE.Group(); world.add(LG); LG.visible = false;
 const LGs = new THREE.Group(); LG.add(LGs);           // parte que se expande al respirar
 const LP = V(0, 0.84, -0.02), LS = 0.2;
-const lparts = {}, lpick = [], lwalls = [];
+const lparts = {}, lpick = [], lwalls = [], lungReal = [];
 function lreg(id, m, anchor) { const p = lparts[id] || (lparts[id] = {meshes:[], anchor:anchor || m.position.clone()}); p.meshes.push(m); m.userData.id = id; lpick.push(m); return m; }
 let rs = 7; const rnd = () => { rs = (rs * 16807) % 2147483647; return rs / 2147483647; };
 TEX.lung2 = tissueTex('#b86a70', ['#9a5060', '#d89092', '#7a5a70', '#5e5866', '#a8606c'], false);
@@ -1936,6 +2023,124 @@ let tt = 0;
 d.animate = dt => { tt += dt; if (ves) { const k = .5 + .5 * Math.sin(tt * 7.3); ves.material.emissive.setRGB(.08 * k + .02, 0, 0); } caseG.rotation.y += dt * .12; };
 }
 
+/* ---------- modelos realistas de pulmones, cerebro y riñón ---------- */
+// Las formas hechas con código quedan invisibles: siguen sirviendo para tocar cada parte y para las vistas por dentro.
+const boxIn = (meshes, parent) => { parent.updateMatrixWorld(true); const inv = parent.matrixWorld.clone().invert(), b = new THREE.Box3();
+  meshes.forEach(m => { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); b.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld).applyMatrix4(inv)); }); return b; };
+const realLoad = (url, fn) => { if (THREE.GLTFLoader) new THREE.GLTFLoader().load(url, g => { const ms = []; g.scene.traverse(o => { if (o.isMesh) { dequant(o.geometry); ms.push(o); } }); fn(g.scene, ms); applyState(); }, undefined, () => {}); };
+// Pulmones
+realLoad('models/lung_real.glb', (root, ms) => {
+  const COL = {0:0xd68a90, 1:0xd68a90, 2:0xe4cbbb, 3:0xe0b3a4, 5:0xe0b3a4, 4:0xc0303a, 7:0xc0303a, 12:0xc0303a};
+  ms.forEach(m => { const i = +((m.name + ' ' + (m.parent?.name || '')).match(/(\d+)/)?.[1] ?? -1); m.geometry.computeVertexNormals();
+    m.material = mat(COL[i] ?? 0x3d5fd6, i < 2 ? {roughness:.62, clearcoat:.35, sheen:new THREE.Color(0x3a1418), transparent:true} : {clearcoat:.7, transparent:true}); m.userData.lungIdx = i; lungReal.push(m.material); });
+  const w = new THREE.Group(); w.add(root); root.updateMatrixWorld(true);
+  const rb = boxIn(ms.filter(m => m.userData.lungIdx < 2), w), tb = boxIn(lwalls, LGs);
+  const rs = rb.getSize(V(0, 0, 0)), ts = tb.getSize(V(0, 0, 0)), s = (ts.x / rs.x + ts.y / rs.y) / 2;
+  w.scale.setScalar(s); w.position.copy(tb.getCenter(V(0, 0, 0)).sub(rb.getCenter(V(0, 0, 0)).multiplyScalar(s))); LGs.add(w);
+  lwalls.forEach(m => m.material.visible = false); ['traquea', 'laringe'].forEach(id => lparts[id]?.meshes.forEach(m => m.material.visible = false));
+});
+// Cerebro
+{ const d = DET.brain, lobes = ['frontal', 'parietal', 'temporal', 'occipital'], mats = [], geos = [];
+  realLoad('models/brain_real.glb', (root, ms) => {
+    root.rotation.y = Math.PI;   // el modelo trae la frente hacia atrás
+    const w = new THREE.Group(); w.add(root); w.updateMatrixWorld(true);
+    const proc = [...lobes, 'cerebelo'].flatMap(id => d.parts[id].meshes), tb = boxIn(proc, d.g), cb = boxIn(lobes.flatMap(id => d.parts[id].meshes), d.g), kb = boxIn(d.parts.cerebelo.meshes, d.g);
+    const rb = boxIn(ms, w), rs = rb.getSize(V(0, 0, 0)), ts = tb.getSize(V(0, 0, 0)), s = (ts.x / rs.x + ts.y / rs.y + ts.z / rs.z) / 3;
+    w.scale.setScalar(s); w.position.copy(tb.getCenter(V(0, 0, 0)).sub(rb.getCenter(V(0, 0, 0)).multiplyScalar(s))); w.updateMatrixWorld(true);
+    const cc = cb.getCenter(V(0, 0, 0)), ch = cb.getSize(V(0, 0, 0)).multiplyScalar(.5); kb.expandByScalar(.04);
+    const LOBEC = {frontal:new THREE.Color(0x86a8ff), parietal:new THREE.Color(0xffd36e), temporal:new THREE.Color(0x86dc92), occipital:new THREE.Color(0xff96a6), cerebelo:new THREE.Color(0xc9a2f0)};
+    const base = new THREE.Color(0xe7b9b3), baseK = new THREE.Color(0xd4a29e), p = V(0, 0, 0), n = V(0, 0, 0);
+    ms.forEach(m => { const g = m.geometry; g.computeVertexNormals(); const pos = g.attributes.position, N = pos.count, a = new Float32Array(N * 3), b = new Float32Array(N * 3);
+      for (let i = 0; i < N; i++) { p.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld); const inv = d.g.matrixWorld; // ya está en coordenadas de w = d.g local
+        let lc, bc = base;
+        if (kb.containsPoint(p) && p.y < cc.y - ch.y * .25) { lc = LOBEC.cerebelo; bc = baseK; }
+        else { n.copy(p).sub(cc).divide(ch).normalize(); const sd = Math.sign(p.x - cc.x) || 1;
+          lc = LOBEC[n.z < -.62 ? 'occipital' : (n.y < -.22 - .35 * n.z && n.z > -.7 && n.x * sd > -.2) ? 'temporal' : n.z > .02 ? 'frontal' : 'parietal']; }
+        a.set([bc.r, bc.g, bc.b], i * 3); b.set([lc.r, lc.g, lc.b], i * 3); }
+      g.userData.base = new THREE.BufferAttribute(a, 3); g.userData.lobe = new THREE.BufferAttribute(b, 3); g.setAttribute('color', g.userData.base); geos.push(g);
+      m.material = mat(0xffffff, {vertexColors:true, roughness:.5, clearcoat:.65, clearcoatRoughness:.3, transparent:true, sheen:new THREE.Color(0x2a1216)}); mats.push(m.material); });
+    d.g.add(w); proc.forEach(m => m.material.visible = false);
+    d.cutFn = c => mats.forEach(m => { m.opacity = c ? .14 : 1; m.depthWrite = !c; });
+  });
+  let lob = null; const anim = d.animate;
+  d.animate = dt => { anim(dt); if (geos.length && lob !== state.lobes) { lob = state.lobes; geos.forEach(g => { g.setAttribute('color', lob ? g.userData.lobe : g.userData.base); }); } };
+}
+// Riñón
+{ const d = DET.kidneys;
+  realLoad('models/kidney_real.glb', (root, ms) => {
+    const km = ms.find(m => /kidney02/.test(m.name + (m.parent?.name || ''))) || ms[0];
+    ms.forEach(m => { if (m !== km) m.visible = false; m.material.transparent = false; m.material.envMapIntensity = .9; });
+    const w = new THREE.Group(); w.add(root); w.updateMatrixWorld(true);
+    const rb = boxIn([km], w), tb = boxIn(d.parts.corteza.meshes, d.g), s = tb.getSize(V(0, 0, 0)).y / rb.getSize(V(0, 0, 0)).y;
+    const rc = rb.getCenter(V(0, 0, 0)), tc = tb.getCenter(V(0, 0, 0));
+    w.scale.setScalar(s); w.position.set(tb.max.x - rb.max.x * s, tc.y - rc.y * s, tc.z - rc.z * s); d.g.add(w);
+    const old = d.cutFn; d.cutFn = c => { old && old(c); w.visible = !c; d.parts.corteza.meshes.forEach(m => m.material.visible = c); };
+    d.cutFn(state.cut && state.mode === 'kidneys');
+  });
+}
+
+/* ---------- explorar cualquier órgano: se agranda desde el cuerpo ---------- */
+{
+const d = makeDet('organ', {pos:V(0, 0, 0), scale:.2, bodyIds:[], stepsEl:'orgParts'});
+CAM.organ = {p:V(.35, .45, 5.4), t:V(0, 0, 0)};
+d.info = {intro:{n:'Órgano', t:'Órgano', x:'', f:[]}};
+const holder = new THREE.Group(); d.g.add(holder);
+const PROS = {vas_deferens_L:'Conducto deferente izquierdo', vas_deferens_R:'Conducto deferente derecho', seminal_vesicle:'Vesículas seminales', ejaculatory_duct:'Conducto eyaculador', prostatic_utricle:'Utrículo prostático', seminal_colliculus:'Colículo seminal', prostate_duct_R:'Conductos prostáticos derechos', prostate_duct_L:'Conductos prostáticos izquierdos', apex_of_prostate:'Vértice de la próstata', base_of_prostate:'Base de la próstata', peripheral_zone_of_prostate_R:'Zona periférica derecha', peripheral_zone_of_prostate_L:'Zona periférica izquierda', transition_zone_of_prostate_R:'Zona de transición derecha', transition_zone__of_prostate_L:'Zona de transición izquierda', central_zone_of_prostate_R:'Zona central derecha', central_zone_of_prostate_L:'Zona central izquierda', anterior_fibromuscular_stroma_L:'Estroma fibromuscular anterior izquierdo', anterior_fibromuscular_stroma_R:'Estroma fibromuscular anterior derecho'};
+const EXTRA = {
+  estomago:{url:'models/stomach_real.glb', n:'Estómago', t:'Sistema digestivo', binfo:'estomago'},
+  prostata:{url:'models/prostate.glb', n:'Próstata y vesículas seminales', t:'Sistema reproductor masculino', x:'Glándula del tamaño de una nuez que rodea la uretra debajo de la vejiga del hombre. Produce parte del líquido del semen. Las vesículas seminales y los conductos deferentes llevan y nutren a los espermatozoides. Modelo del Atlas de Referencia Humano, cuerpo masculino.', f:['Pesa unos 20 a 25 gramos en el adulto', 'La mayoría de los cánceres de próstata nacen en la zona periférica', 'Con la edad suele crecer la zona de transición (hiperplasia benigna)'], pos:V(0, -.2, .02), names:PROS}
+};
+let cur = null, labelIds = [];
+function clearHolder() { holder.children.slice().forEach(c => holder.remove(c)); for (const k in d.parts) if (k !== 'intro') delete d.parts[k]; d.pick.length = 0; }
+function fit(obj, startBox) {
+  const w = new THREE.Group(); w.add(obj); w.updateMatrixWorld(true);
+  const b = new THREE.Box3().setFromObject(w), sz = b.getSize(V(0, 0, 0)), mx = Math.max(sz.x, sz.y, sz.z), s = 2.4 / mx;
+  w.scale.setScalar(s); w.position.copy(b.getCenter(V(0, 0, 0)).multiplyScalar(-s)); holder.add(w); w.updateMatrixWorld(true);
+  if (startBox) { const ss = startBox.getSize(V(0, 0, 0)); d.scale = Math.max(ss.x, ss.y, ss.z) / 2.4; d.pos.copy(startBox.getCenter(V(0, 0, 0))); }
+  return w;
+}
+function regParts(root, nameOf) {
+  const seen = {}; const ms = []; root.traverse(o => { if (o.isMesh) ms.push(o); });
+  ms.forEach((m, i) => { const nm = nameOf(m) || 'Parte ' + (i + 1); let id = seen[nm]; if (!id) { id = 'p' + i; seen[nm] = id; d.info[id] = {n:nm, t:d.info.intro.n, x:'', f:[]}; }
+    d.reg(id, m); });
+  // ancla de cada parte: su centro empujado hacia afuera
+  d.g.updateMatrixWorld(true); const inv = d.g.matrixWorld.clone().invert();
+  for (const id in d.parts) { const b = new THREE.Box3(); d.parts[id].meshes.forEach(m => b.expandByObject(m)); b.applyMatrix4(inv); const c = b.getCenter(V(0, 0, 0)); d.parts[id].anchor = c.clone().add(V(c.x >= 0 ? .55 : -.55, 0, .3)); d.parts[id].vol = b.getSize(V(0, 0, 0)).length(); }
+  labelIds = Object.keys(d.parts).sort((a, b) => d.parts[b].vol - d.parts[a].vol).slice(0, 4);
+  d.labels = labelIds;
+  $('orgParts').innerHTML = Object.keys(d.parts).slice(0, 30).map(id => `<button data-id="${id}">${esc(d.info[id].n)}</button>`).join('');
+}
+function setIntro(n, t, x, f) { d.info.intro = {n, t, x:x || '', f:f || []}; }
+window.openOrgan = function openOrgan(key) {
+  if (cur === key && state.mode === 'organ') return; cur = key; clearHolder(); d.labels = []; $('orgParts').innerHTML = '';
+  const ex = EXTRA[key];
+  if (ex) {
+    const b = ex.binfo && BINFO[ex.binfo]; setIntro(ex.n, ex.t, ex.x || (b ? b.x.replace(/ Tóca(lo|los) para verlos? en detalle\.?/, '') : ''), ex.f || (b ? b.f : []));
+    const sb = ex.binfo && bodyPick.find(o => o.userData.id === ex.binfo);
+    const startBox = sb ? (() => { world.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(sb); return bb.applyMatrix4(world.matrixWorld.clone().invert()); })() : new THREE.Box3(ex.pos.clone().addScalar(-.1), ex.pos.clone().addScalar(.1));
+    d.scale = .1; d.pos.copy(startBox.getCenter(V(0, 0, 0)));
+    if (THREE.GLTFLoader) new THREE.GLTFLoader().load(ex.url, g => { if (cur !== key) return;
+      g.scene.traverse(o => { if (!o.isMesh) return; dequant(o.geometry); if (!o.material.map) { const nm = (o.name + (o.parent?.name || '')).toLowerCase(), c = /vas_def|duct/.test(nm) ? 0xe8d0b0 : /seminal_ves/.test(nm) ? 0xd9a08a : /peripheral/.test(nm) ? 0xc97c78 : /transition/.test(nm) ? 0xb8687a : /central/.test(nm) ? 0xa8607c : /stroma/.test(nm) ? 0xd8b0a0 : 0xcf8f86; o.material = mat(c, {clearcoat:.6}); } else { o.material.transparent = false; o.material.envMapIntensity = .9; } });
+      fit(g.scene, startBox);
+      regParts(g.scene, m => { const raw = (m.name || m.parent?.name || '').replace(/^VH_M_/, ''); return ex.names ? (ex.names[raw] || ex.names[(m.parent?.name || '').replace(/^VH_M_/, '')]) : ex.n; });
+      applyState(); detShow(d, 'intro'); });
+  } else {
+    const src = HRA.files[key], hf = HFILES.find(h => h[0] === key); if (!src || !hf) return;
+    const b = hf[4] && BINFO[hf[4]]; setIntro(hf[1], 'Órgano', HDESC[key] || (b ? b.x.replace(/ Tóca(lo|los) para verlos? en detalle\.?/, '') : ''), b ? b.f : []);
+    world.updateMatrixWorld(true); const startBox = new THREE.Box3().setFromObject(src).applyMatrix4(world.matrixWorld.clone().invert());
+    const c = src.clone(true);
+    c.traverse(o => { o.visible = true; if (o.isMesh) { o.material = o.material.clone(); o.material.opacity = 1; o.material.transparent = false; o.material.depthWrite = true; o.material.visible = true; o.material.emissive?.setHex(0); } });
+    // el órgano en el cuerpo viene girado y escalado con el cuerpo: copiamos solo la rotación del cuerpo
+    const w = new THREE.Group(); w.quaternion.copy(hraG.quaternion); w.add(c);
+    fit(w, startBox);
+    regParts(c, m => m.userData.hra?.es);
+  }
+  if (state.mode === 'organ') { detShow(d, 'intro'); drawLabels(); } else setMode('organ');
+};
+$('orgParts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; detShow(d, b.dataset.id); $('orgParts').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); });
+d.onEnter = () => { controls.autoRotate = true; $('vRot').setAttribute('aria-pressed', true); };
+}
+
 /* ---------- estado y UI ---------- */
 const state = Object.assign({beat:true, flow:true, cut:false, labels:true, bpm:70, skin:true, bone:true, ves:true, mode:'body', breath:true, air:true, rpm:14, signal:true, lobes:false, filter:true, gynTab:'anat', play:true, week:12}, window.claude?.hot?.data || {});
 window.claude?.hot?.snapshot?.(() => state);
@@ -1951,11 +2156,12 @@ function applyState() {
   $('rpm').value = state.rpm; $('rpmV').textContent = state.rpm;
   const lcut = state.cut && state.mode === 'lungs';
   lwalls.forEach(w => { w.material.opacity = lcut ? 0.2 : 1; w.material.depthWrite = !lcut; });
+  lungReal.forEach(m => { m.opacity = lcut ? .18 : 1; m.depthWrite = !lcut; });
   $('chipLungs').classList.toggle('on', state.mode === 'lungs');
   $('chipBrain').classList.toggle('on', state.mode === 'brain'); $('chipGyn').classList.toggle('on', state.mode === 'gyn'); setPressed('tPlay', state.play); $('chipKid').classList.toggle('on', state.mode === 'kidneys');
   setPressed('tSignal', state.signal); setPressed('tLobes', state.lobes); setPressed('tFilter', state.filter);
   for (const k in DET) { const d = DET[k], c = state.cut && state.mode === k; if (d.cutFn) d.cutFn(c); else d.walls.forEach(w => { w.material.opacity = c ? .15 : 1; w.material.depthWrite = !c; }); }
-  $('modeTitle').textContent = {body:'Cuerpo humano', heart:'Corazón', lungs:'Pulmones', brain:'Cerebro', kidneys:'Riñones', gyn:'Ginecología', caso:'Caso clínico', caso2:'Caso clínico', caso3:'Caso clínico'}[state.mode];
+  $('modeTitle').textContent = {body:'Cuerpo humano', heart:'Corazón', lungs:'Pulmones', brain:'Cerebro', kidneys:'Riñones', gyn:'Ginecología', caso:'Caso clínico', caso2:'Caso clínico', caso3:'Caso clínico', organ:'Explorar órgano'}[state.mode];
   document.querySelectorAll('.nav').forEach(b => b.setAttribute('aria-current', b.classList.contains('on') ? 'page' : 'false'));
 
   document.body.className = 'm-' + state.mode;
@@ -1988,7 +2194,7 @@ function placeLabels() {
       const [ax, ay] = scr(w < 700 ? V(l.p.x * .58, l.p.y, l.p.z) : l.p), [ox, oy] = scr(l.o), el = $('labels').querySelector(`[data-b="${i}"]`), ln = $('labels').querySelector(`[data-l="${i}"]`), c = $('labels').querySelector(`[data-c="${i}"]`);
       if (!el) return;
       const ew = el.offsetWidth, cx = l.side > 0 ? Math.min(ax, w - ew - 8) : Math.max(ax, ew + 8);
-      const cy = Math.max(ay, tb);
+      const cy = Math.max(ay, tb); el.classList.toggle('sel', l.id === state.sel);
       el.style.left = cx + 'px'; el.style.top = cy + 'px';
       ln.setAttribute('x1', cx); ln.setAttribute('y1', cy); ln.setAttribute('x2', ox); ln.setAttribute('y2', oy);
       c.setAttribute('cx', ox); c.setAttribute('cy', oy);
@@ -2044,14 +2250,18 @@ renderer.domElement.addEventListener('pointerup', e => {
   if (state.mode === 'body' && HRA.ready) {
     const shown = o => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
     const hh = ray.intersectObjects(HRA.meshes, false).filter(h => shown(h.object));
-    if (hh.length) { showHRA(hh[0].object); return; }
+    if (hh.length) { const o = hh[0].object, h = o.userData.hra; showHRA(o);
+      if (h.mode) { setMode(h.mode); return; }
+      if (['pelvis', 'vertebrae', 'skeleton'].includes(h.key)) { showSkeleton(); return; }
+      if (h.key !== 'skin') { openOrgan(h.key); return; }
+      return; }
   }
   if (state.mode === 'body') {
     const bh = ray.intersectObjects(bodyPick, false).filter(h => h.object.visible);
     if (!bh.length) { showBody('cuerpo'); return; }
     const id = bh[0].object.userData.id;
     const go = {heart:'heart', pulmones:'lungs', cerebro:'brain', rinones:'kidneys', utero:'gyn'}[id];
-    if (go) setMode(go); else showBody(id);
+    if (go) setMode(go); else if (id === 'estomago') openOrgan('estomago'); else { showBody(id); const hk = {higado:'liver', pancreas:'pancreas', bazo:'spleen', vejiga:'bladder', intestino_d:'small_int', intestino_g:'large_int'}[id]; if (hk && HRA.files[hk]) openOrgan(hk); }
     return;
   }
   if (DET[state.mode]) {
@@ -2379,6 +2589,27 @@ let lastFocus = null;
 function openEx() { lastFocus = document.activeElement; dlg.hidden = false; requestAnimationFrame(() => dlg.classList.add('in')); if (EX.screen === 'q' || EX.screen === 'res') render(); else { EX.screen = 'setup'; render(); } $('exClose').focus(); }
 function closeEx() { dlg.classList.remove('in'); setTimeout(() => { dlg.hidden = true; }, 180); lastFocus?.focus?.(); }
 $('chipExam').addEventListener('click', openEx); $('examTop').addEventListener('click', openEx);
+// Menú lateral de sistemas (computadora ancha)
+$('side').addEventListener('click', e => { const b = e.target.closest('button[data-go]'); if (!b) return; const g = b.dataset.go;
+  if (g === 'vr') return $('btnStereo').click(); if (g === 'exam') return openEx();
+  if (['skeleton', 'digest', 'skin'].includes(g)) { setMode('body');
+    if (g === 'skeleton') showSkeleton(); else if (g === 'digest') showBody('estomago'); else { state.skin = true; state.skel = false; applyState(); showBody('cuerpo'); }
+    state.sideKey = g; syncSide(); return; }
+  state.sideKey = null; setMode(g); });
+function syncSide() { const m = state.mode; let k = m;
+  if (m === 'body') k = state.skel ? 'skeleton' : (state.sideKey === 'digest' || state.sideKey === 'skin') ? state.sideKey : 'body';
+  document.querySelectorAll('#side [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === k)); }
+new MutationObserver(() => { if (state.mode !== 'body') state.sideKey = null; syncSide(); }).observe(document.body, {attributes:true, attributeFilter:['class']});
+new MutationObserver(syncSide).observe($('infoName'), {childList:true, characterData:true, subtree:true});
+// Controles de la cámara
+controls.autoRotateSpeed = 1.4;
+$('vRot').addEventListener('click', () => { controls.autoRotate = !controls.autoRotate; $('vRot').setAttribute('aria-pressed', controls.autoRotate); });
+const camFly = (p, t) => { camFrom = {p:camera.position.clone(), t:controls.target.clone()}; camTo = {p, t}; tr = 0; };
+const zoomBy = f => { const t = controls.target.clone(), off = camera.position.clone().sub(t), dd = Math.min(Math.max(off.length() * f, controls.minDistance || .3), controls.maxDistance || 40); camFly(t.clone().add(off.setLength(dd)), t); };
+$('vIn').addEventListener('click', () => zoomBy(.72)); $('vOut').addEventListener('click', () => zoomBy(1.38));
+$('vReset').addEventListener('click', () => { const c = CAM[state.mode]; if (c) camFly(c.p.clone(), c.t.clone()); controls.autoRotate = false; $('vRot').setAttribute('aria-pressed', false); });
+if (!document.documentElement.requestFullscreen) $('vFull').hidden = true;
+$('vFull').addEventListener('click', () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}));
 $('exClose').addEventListener('click', closeEx);
 dlg.addEventListener('click', e => { if (e.target === dlg) closeEx(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !dlg.hidden) closeEx(); });
