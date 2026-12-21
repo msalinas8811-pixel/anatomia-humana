@@ -1,4 +1,4 @@
-# Anatomía 3D
+# Corpus: anatomía humana en 3D
 
 Atlas interactivo de anatomía humana en 3D, para celular y computadora. Funciona en el navegador, se puede instalar como app y sigue funcionando sin conexión después de la primera visita.
 

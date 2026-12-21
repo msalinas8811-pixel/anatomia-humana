@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0f14">
-<title>Anatomía 3D: cuerpo humano</title>
+<title>Corpus: anatomía humana en 3D</title>
 <meta name="claude:search" content="App de anatomía humana en 3D para celular y computadora: un cuerpo translúcido con esqueleto y órganos que se tocan para abrir el corazón, los pulmones, el cerebro y los riñones en vistas detalladas y animadas. El corazón late con flujo de sangre, los pulmones respiran, el cerebro muestra señales nerviosas y el riñón filtra la sangre. Incluye un módulo de ginecología (ciclo menstrual, fecundación, embarazo, enfermedades y estudios) y exámenes de opción múltiple que se generan al azar con código para compartir. Es un atlas anatómico interactivo.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="Atlas de anatomía humana en 3D con modelos reales del Atlas de Referencia Humano, órganos animados, ginecología, casos clínicos y exámenes.">
+<meta name="apple-mobile-web-app-title" content="Corpus">
+<meta name="description" content="Corpus: atlas de anatomía humana en 3D con modelos reales del Atlas de Referencia Humano, órganos animados, ginecología, casos clínicos y exámenes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -25,19 +26,26 @@ button:active{transform:scale(.97)}
 .skip:focus{transform:translateY(72px)}
 body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-brain) .mbr,body:not(.m-kidneys) .mk,body:not(.m-gyn) .mg,body:not(.m-caso) .mc,body:not(.m-caso2) .mc2,body:not(.m-caso3) .mc3,body.m-body .md{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:1ms!important}}
+@media (prefers-reduced-motion:reduce){.lc{stroke-dashoffset:0}.lh,.lname,#loading span{opacity:1;transform:none}}
 </style>
 </head>
-<body class="m-body">
+<body class="m-body intro">
 <a class="skip" href="#panel">Ir a la información</a>
 <div id="app">
 
 <style>
-#app{position:fixed;inset:0;display:grid;grid-template-columns:var(--rail) minmax(0,1fr) var(--panel)}
+#app{position:fixed;inset:0;display:grid;grid-template-columns:var(--rail) minmax(0,1fr) var(--panel);grid-template-rows:minmax(0,1fr)}
+#rail,#stage,#panel{min-height:0}
+#rail{overflow-y:auto;scrollbar-width:none}
+#rail::-webkit-scrollbar{display:none}
+@media (min-width:1024px) and (max-height:760px){#rail .nav{min-height:52px;padding:4px;gap:3px}#rail .nav svg{width:22px;height:22px}#rail .brand{gap:4px;padding-bottom:10px}#rail .mark{width:36px;height:36px;border-radius:11px}#rail .navlist{gap:2px;margin-top:8px}#rail{padding:12px 10px}#stage .tools{bottom:14px}}
+@media (min-width:1024px) and (max-width:1279px){.hint{display:none}}
 #rail{display:flex;flex-direction:column;align-items:stretch;padding:16px 10px;background:#0c1319;border-right:1px solid var(--line);z-index:30}
 .brand{display:grid;place-items:center;gap:6px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:radial-gradient(circle at 30% 25%,#7fe0d6,#1f8d84 72%);box-shadow:0 6px 20px rgba(79,195,184,.28)}
 .mark svg{width:24px;height:24px}
-.brand small{font-size:11px;font-weight:700;color:var(--mute)}
+.brand small{font-size:10px;font-weight:600;color:var(--mute);margin-top:-4px}
+.bname{font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1}
 .navlist{position:relative;display:flex;flex-direction:column;gap:6px;margin-top:16px}
 #navInd{position:absolute;left:0;top:0;border-radius:16px;background:var(--acc-soft);box-shadow:inset 0 0 0 1px var(--acc-line);transition:transform 340ms var(--ease-out),width 340ms var(--ease-out),height 340ms var(--ease-out);pointer-events:none}
 .nav{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:68px;padding:8px 4px;border:0;border-radius:16px;background:transparent;color:var(--mute);font-size:12px;font-weight:600}
@@ -47,7 +55,7 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
 @media (hover:hover) and (pointer:fine){.nav:hover{color:var(--ink)}}
 </style>
 <nav id="rail" aria-label="Órganos">
-  <div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><path d="M12 8v7M8 10l4-1.6 4 1.6M9.5 21l2.5-6 2.5 6"/></svg></span><small>Anatomía 3D</small></div>
+  <div class="brand"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.7A7.6 7.6 0 1 0 17.6 17.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M12.4 15.6s-3.3-2-3.3-4.6a1.85 1.85 0 0 1 3.3-1.2 1.85 1.85 0 0 1 3.3 1.2c0 2.6-3.3 4.6-3.3 4.6z" fill="#fff"/></svg></span><b class="bname">Corpus</b><small>Anatomía 3D</small></div>
   <div class="navlist">
     <span id="navInd" aria-hidden="true"></span>
     <button class="nav on" id="chipBody"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.6" r="2.2"/><path d="M12 7.6v7.2M7.5 9.8 12 8.3l4.5 1.5M9.4 21l2.6-6.2 2.6 6.2"/></svg>Cuerpo</button>
@@ -62,11 +70,30 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
 
 <style>
 #stage{position:relative;overflow:hidden;background:radial-gradient(110% 90% at 50% 42%,#1d2c37 0,#111b23 48%,#0a0f14 86%)}
-#stage canvas{display:block;touch-action:none}
+#stage canvas{position:relative;z-index:1;display:block;touch-action:none}
+#stage::before{content:"";position:absolute;left:50%;top:44%;width:min(70vw,780px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(79,195,184,.13),rgba(79,195,184,0) 62%);transform:translate(-50%,-50%);animation:glow 9s ease-in-out infinite;pointer-events:none}
+#stage::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(190,220,235,.07) 1px,transparent 1px);background-size:26px 26px;mask-image:radial-gradient(70% 60% at 50% 45%,#000,transparent);pointer-events:none}
+@keyframes glow{0%,100%{transform:translate(-50%,-50%) scale(.92);opacity:.75}50%{transform:translate(-50%,-50%) scale(1.06);opacity:1}}
+#labels,.top,.tools,#hraLoad,#exitStereo{z-index:3}
 #loading{position:absolute;inset:0;z-index:5;display:grid;place-items:center;align-content:center;gap:14px;background:var(--bg);color:var(--mute);font-weight:600;transition:opacity 420ms ease}
 #loading.done{opacity:0;pointer-events:none}
-.pulse{width:46px;height:46px;border-radius:50%;background:var(--red);animation:beat 1s var(--ease-out) infinite}
-@keyframes beat{0%,100%{transform:scale(.85);opacity:.6}20%{transform:scale(1);opacity:1}40%{transform:scale(.9)}55%{transform:scale(.97)}}
+body.intro .nav,body.intro .brand{opacity:0;transform:translateX(-10px)}
+body.intro #info,body.intro #panel h3,body.intro .olist{opacity:0;transform:translateY(10px)}
+body.intro .tools{opacity:0;translate:0 16px}
+body.intro .top{opacity:0}
+.nav,.brand,#info,#panel h3,.olist,.top{transition:opacity 500ms var(--ease-out),transform 500ms var(--ease-out)}
+.tools{transition:opacity 500ms var(--ease-out) 380ms,translate 500ms var(--ease-out) 380ms}
+.brand{transition-delay:60ms}.nav:nth-child(2){transition-delay:110ms}.nav:nth-child(3){transition-delay:150ms}.nav:nth-child(4){transition-delay:190ms}.nav:nth-child(5){transition-delay:230ms}.nav:nth-child(6){transition-delay:270ms}.nav:nth-child(7){transition-delay:310ms}.nav:nth-child(8){transition-delay:350ms}
+#info{transition-delay:200ms}#panel h3,.olist{transition-delay:280ms}
+.lmark{width:76px;height:76px}
+.lc{fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:44;stroke-dashoffset:44;animation:draw 900ms var(--ease-out) 100ms forwards}
+.lh{fill:var(--acc);transform-origin:12.4px 12.4px;transform:scale(.6);opacity:0;animation:pop 400ms var(--ease-out) 700ms forwards,beat 1.1s var(--ease-out) 1.2s infinite}
+.lname{font-size:26px;font-weight:800;color:var(--ink);letter-spacing:-.02em;opacity:0;animation:fadeUp 500ms var(--ease-out) 500ms forwards}
+#loading span{opacity:0;animation:fadeUp 500ms var(--ease-out) 700ms forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{transform:scale(1);opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes beat{0%,100%{transform:scale(.9)}20%{transform:scale(1.06)}40%{transform:scale(.95)}55%{transform:scale(1)}}
 #labels{position:absolute;inset:0;pointer-events:none;transition:opacity 200ms ease}
 .lbl{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:600;white-space:nowrap;padding:4px 9px;border-radius:8px;background:rgba(10,15,20,.8);border:1px solid var(--line2);backdrop-filter:blur(6px)}
 .lbl.r{transform:translate(0,-50%)}.lbl.l{transform:translate(-100%,-50%)}
@@ -93,7 +120,7 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
 #stage.stereo #exitStereo{display:block}
 </style>
 <main id="stage" aria-label="Modelo 3D interactivo">
-  <div id="loading" role="status"><div class="pulse"></div>Preparando el modelo 3D…</div>
+  <div id="loading" role="status"><svg class="lmark" viewBox="0 0 24 24" aria-hidden="true"><path class="lc" d="M17.6 6.7A7.6 7.6 0 1 0 17.6 17.3"/><path class="lh" d="M12.4 15.6s-3.3-2-3.3-4.6a1.85 1.85 0 0 1 3.3-1.2 1.85 1.85 0 0 1 3.3 1.2c0 2.6-3.3 4.6-3.3 4.6z"/></svg><b class="lname">Corpus</b><span>Preparando el cuerpo en 3D…</span></div>
   <div id="labels"></div>
   <div class="top">
     <button id="back" class="md"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Cuerpo</button>
@@ -163,7 +190,10 @@ body.m-caso #tCut,body.m-caso2 #tCut,body.m-caso3 #tCut{display:none}
 .vr button.alt{color:var(--ink)}
 .vr button.alt{background:transparent;border:1px solid var(--line2)}
 .vr p{margin:0 0 6px;font-size:13px;color:var(--mute)}
-@media (hover:hover) and (pointer:fine){.olist button:hover,.steps button:hover{border-color:var(--line2);background:rgba(255,255,255,.05)}}
+@media (hover:hover) and (pointer:fine){.olist button:hover,.steps button:hover{border-color:var(--line2);background:rgba(255,255,255,.05);transform:translateY(-1px)}.olist button.big:hover{border-color:var(--acc-line)}.olist button.case:hover{border-color:rgba(241,194,122,.6)}.olist button.big:hover::after{translate:3px 0}}
+.olist button.big::after{transition:translate 200ms var(--ease-out)}
+#panel{background:linear-gradient(180deg,rgba(79,195,184,.05),transparent 220px),var(--surf2)}
+#infoName{background:linear-gradient(180deg,var(--ink),#c6d6de);-webkit-background-clip:text;background-clip:text;color:transparent}
 </style>
 <aside id="panel" tabindex="-1" aria-label="Información">
   <div class="grab" id="grab" role="button" tabindex="0" aria-label="Mostrar u ocultar la información"><span></span></div>
@@ -1953,7 +1983,7 @@ function placeLabels() {
   const w = stage.clientWidth, h = stage.clientHeight;
   const scr = v => { tmp.copy(v); world.localToWorld(tmp); tmp.project(camera); return [(tmp.x*.5+.5)*w, (-tmp.y*.5+.5)*h]; };
   if (state.mode === 'body') {
-    const sr = stage.getBoundingClientRect(), tb = (w < 1024 ? document.querySelector('.tools') : document.querySelector('.top')).getBoundingClientRect().bottom - sr.top + 16;
+    const sr = stage.getBoundingClientRect(), tb = (matchMedia('(max-width:1023px)').matches ? document.querySelector('.tools') : document.querySelector('.top')).getBoundingClientRect().bottom - sr.top + 16;
     BLBL.forEach((l, i) => {
       const [ax, ay] = scr(w < 700 ? V(l.p.x * .58, l.p.y, l.p.z) : l.p), [ox, oy] = scr(l.o), el = $('labels').querySelector(`[data-b="${i}"]`), ln = $('labels').querySelector(`[data-l="${i}"]`), c = $('labels').querySelector(`[data-c="${i}"]`);
       if (!el) return;
@@ -2197,7 +2227,7 @@ new MutationObserver(() => {
   grab.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sheet.classList.toggle('open'); } });
   $('olist').addEventListener('click', () => { if (mobile()) sheet.classList.remove('open'); });
 }
-requestAnimationFrame(() => requestAnimationFrame(() => $('loading').classList.add('done')));
+requestAnimationFrame(() => requestAnimationFrame(() => { $('loading').classList.add('done'); setTimeout(() => document.body.classList.remove('intro'), 260); }));
 /* ---------- evaluaciones: exámenes generados al azar ---------- */
 {
 const AL = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -2359,6 +2389,6 @@ addEventListener('hashchange', () => { if (location.hash === '#examen') openEx()
 
 }
 </script>
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(r => r.update()).catch(() => {}));</script>
 </body>
 </html>

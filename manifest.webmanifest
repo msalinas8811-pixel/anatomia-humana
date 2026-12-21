@@ -1,7 +1,7 @@
 {
-  "name": "Anatomía 3D",
-  "short_name": "Anatomía 3D",
-  "description": "Atlas de anatomía humana en 3D con órganos animados, ginecología y exámenes.",
+  "name": "Corpus: anatomía 3D",
+  "short_name": "Corpus",
+  "description": "Corpus, atlas de anatomía humana en 3D con órganos animados, ginecología y exámenes.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
