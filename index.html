@@ -56,13 +56,14 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
 </style>
 <style>
 #side{display:none}
-@media (min-width:1280px){
+@media (min-width:1024px){
   #app{grid-template-columns:var(--side) minmax(0,1fr) var(--panel)}
   #rail{display:none}
   #side{display:flex;flex-direction:column;gap:4px;padding:18px 14px 16px;background:linear-gradient(180deg,#0e1820,#0b1218);border-right:1px solid var(--line);overflow-y:auto;scrollbar-width:none;z-index:30}
 }
 #side::-webkit-scrollbar{display:none}
 :root{--side:256px}
+@media (min-width:1024px) and (max-width:1365px){:root{--side:212px;--panel:336px}.srow{font-size:13px;gap:9px}.sp{display:none}.sn{display:inline-block}.sn::first-letter{text-transform:uppercase}.srow i{width:30px;height:30px}.sbrand small{font-size:11px}#side{padding:16px 10px 14px}.vtools{right:10px}.vtools button{width:42px;height:42px}}
 .sbrand{display:flex;align-items:center;gap:11px;padding:0 4px 16px;margin-bottom:6px;border-bottom:1px solid var(--line)}
 .sbrand .mark{flex:none}
 .sbrand b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
@@ -111,13 +112,13 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
   <button class="sfull on" data-go="body"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.6" r="2.2"/><path d="M12 7.6v7.2M7.5 9.8 12 8.3l4.5 1.5M9.4 21l2.6-6.2 2.6 6.2"/></svg>Cuerpo completo</button>
   <h2 class="shead">Sistemas del cuerpo</h2>
   <div class="slist">
-    <button class="srow" data-go="skeleton" style="--c:#e9dcc6"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5a2 2 0 1 0-2.9 2.6 2 2 0 1 0 2.6 2.9L13 15.8a2 2 0 1 0 2.6 2.9 2 2 0 1 0 2.9-2.6 2 2 0 1 0-2.6-2.9L11.1 8.4a2 2 0 1 0-2.6-2.9z"/></svg></i>Sistema esquelético</button>
-    <button class="srow" data-go="heart" style="--c:#ff6b74"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.2-4.4-7.2-10.2A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.2 2.7c0 5.8-7.2 10.2-7.2 10.2z"/></svg></i>Sistema cardiovascular</button>
-    <button class="srow" data-go="lungs" style="--c:#ff9aa8"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8.5"/><path d="M9.6 7.2C6.6 7.2 4 12 4 17c0 2 1.2 3 2.8 2.6l3.2-1V10.4"/><path d="M14.4 7.2c3 0 5.6 4.8 5.6 9.8 0 2-1.2 3-2.8 2.6l-3.2-1V10.4"/></svg></i>Sistema respiratorio</button>
-    <button class="srow" data-go="digest" style="--c:#ffb57a"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3.5c0 1.6 1.2 2.3 2.6 2.3 3 0 6.4 1.4 6.4 5.2 0 3.6-3 5.5-6.4 5.5-2.4 0-3.6 1.2-3.6 2.5"/><path d="M9 9.5c-2.6.6-4 2.8-4 5"/></svg></i>Sistema digestivo</button>
-    <button class="srow" data-go="brain" style="--c:#d9a6ff"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.6A3 3 0 0 0 6.3 6.8a3 3 0 0 0-2 5 3 3 0 0 0 1.9 5A3.2 3.2 0 0 0 12 18.6z"/><path d="M12 5.6a3 3 0 0 1 5.7 1.2 3 3 0 0 1 2 5 3 3 0 0 1-1.9 5 3.2 3.2 0 0 1-5.8 1.8"/><path d="M12 5.6v13"/></svg></i>Sistema nervioso</button>
-    <button class="srow" data-go="kidneys" style="--c:#ff8a6a"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 4C5.6 4 4 7.4 4 11.4S5.6 19.6 8.6 19.6c2 0 2.6-1.7 2-3.3-.5-1.4-1.6-2.4-1.6-3.9s1.1-2.4 1.6-3.8C11.2 6.9 10.6 4 8.6 4z"/><path d="M15.4 4c3 0 4.6 3.4 4.6 7.4s-1.6 8.2-4.6 8.2c-2 0-2.6-1.7-2-3.3.5-1.4 1.6-2.4 1.6-3.9s-1.1-2.4-1.6-3.8C12.8 6.9 13.4 4 15.4 4z"/></svg></i>Sistema urinario</button>
-    <button class="srow" data-go="gyn" style="--c:#ff8fc8"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7.5c0-1.5 1.8-2.3 4-2.3s4 .8 4 2.3c0 3-1.6 5.6-2.4 7.1V19h-3.2v-4.4C9.6 13.1 8 10.5 8 7.5z"/><path d="M8.2 7.2C6.6 6.6 5 7.4 4.4 9M15.8 7.2c1.6-.6 3.2.2 3.8 1.8"/></svg></i>Sistema reproductor</button>
+    <button class="srow" data-go="skeleton" style="--c:#e9dcc6"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5a2 2 0 1 0-2.9 2.6 2 2 0 1 0 2.6 2.9L13 15.8a2 2 0 1 0 2.6 2.9 2 2 0 1 0 2.9-2.6 2 2 0 1 0-2.6-2.9L11.1 8.4a2 2 0 1 0-2.6-2.9z"/></svg></i><span><span class="sp">Sistema </span><span class="sn">esquelético</span></span></button>
+    <button class="srow" data-go="heart" style="--c:#ff6b74"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.2-4.4-7.2-10.2A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.2 2.7c0 5.8-7.2 10.2-7.2 10.2z"/></svg></i><span><span class="sp">Sistema </span><span class="sn">cardiovascular</span></span></button>
+    <button class="srow" data-go="lungs" style="--c:#ff9aa8"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8.5"/><path d="M9.6 7.2C6.6 7.2 4 12 4 17c0 2 1.2 3 2.8 2.6l3.2-1V10.4"/><path d="M14.4 7.2c3 0 5.6 4.8 5.6 9.8 0 2-1.2 3-2.8 2.6l-3.2-1V10.4"/></svg></i><span><span class="sp">Sistema </span><span class="sn">respiratorio</span></span></button>
+    <button class="srow" data-go="digest" style="--c:#ffb57a"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v3.5c0 1.6 1.2 2.3 2.6 2.3 3 0 6.4 1.4 6.4 5.2 0 3.6-3 5.5-6.4 5.5-2.4 0-3.6 1.2-3.6 2.5"/><path d="M9 9.5c-2.6.6-4 2.8-4 5"/></svg></i><span><span class="sp">Sistema </span><span class="sn">digestivo</span></span></button>
+    <button class="srow" data-go="brain" style="--c:#d9a6ff"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.6A3 3 0 0 0 6.3 6.8a3 3 0 0 0-2 5 3 3 0 0 0 1.9 5A3.2 3.2 0 0 0 12 18.6z"/><path d="M12 5.6a3 3 0 0 1 5.7 1.2 3 3 0 0 1 2 5 3 3 0 0 1-1.9 5 3.2 3.2 0 0 1-5.8 1.8"/><path d="M12 5.6v13"/></svg></i><span><span class="sp">Sistema </span><span class="sn">nervioso</span></span></button>
+    <button class="srow" data-go="kidneys" style="--c:#ff8a6a"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 4C5.6 4 4 7.4 4 11.4S5.6 19.6 8.6 19.6c2 0 2.6-1.7 2-3.3-.5-1.4-1.6-2.4-1.6-3.9s1.1-2.4 1.6-3.8C11.2 6.9 10.6 4 8.6 4z"/><path d="M15.4 4c3 0 4.6 3.4 4.6 7.4s-1.6 8.2-4.6 8.2c-2 0-2.6-1.7-2-3.3.5-1.4 1.6-2.4 1.6-3.9s-1.1-2.4-1.6-3.8C12.8 6.9 13.4 4 15.4 4z"/></svg></i><span><span class="sp">Sistema </span><span class="sn">urinario</span></span></button>
+    <button class="srow" data-go="gyn" style="--c:#ff8fc8"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7.5c0-1.5 1.8-2.3 4-2.3s4 .8 4 2.3c0 3-1.6 5.6-2.4 7.1V19h-3.2v-4.4C9.6 13.1 8 10.5 8 7.5z"/><path d="M8.2 7.2C6.6 6.6 5 7.4 4.4 9M15.8 7.2c1.6-.6 3.2.2 3.8 1.8"/></svg></i><span><span class="sp">Sistema </span><span class="sn">reproductor</span></span></button>
     <button class="srow" data-go="skin" style="--c:#f2c7a5"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9c2-1.5 4-1.5 7 0s5 1.5 7 0M5 14c2-1.5 4-1.5 7 0s5 1.5 7 0"/><rect x="3.5" y="4.5" width="17" height="15" rx="3"/></svg></i>Piel</button>
   </div>
   <h2 class="shead">Casos clínicos reales</h2>
