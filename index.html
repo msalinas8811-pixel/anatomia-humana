@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Corpus">
-<meta name="description" content="Corpus: atlas de anatomía humana en 3D con cuerpo de mujer y de hombre, modelos reales, órganos animados, ginecología, casos clínicos y exámenes.">
+<meta name="description" content="Corpus: atlas de anatomía humana en 3D con cuerpo de mujer y de hombre, simuladores de presión arterial y diabetes, órganos animados, ginecología, casos clínicos y exámenes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -128,6 +128,11 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
     <button class="srow" data-go="kidneys" style="--c:#ff8a6a"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 4C5.6 4 4 7.4 4 11.4S5.6 19.6 8.6 19.6c2 0 2.6-1.7 2-3.3-.5-1.4-1.6-2.4-1.6-3.9s1.1-2.4 1.6-3.8C11.2 6.9 10.6 4 8.6 4z"/><path d="M15.4 4c3 0 4.6 3.4 4.6 7.4s-1.6 8.2-4.6 8.2c-2 0-2.6-1.7-2-3.3.5-1.4 1.6-2.4 1.6-3.9s-1.1-2.4-1.6-3.8C12.8 6.9 13.4 4 15.4 4z"/></svg></i><span><span class="sp">Sistema </span><span class="sn">urinario</span></span></button>
     <button class="srow" data-go="gyn" style="--c:#ff8fc8"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7.5c0-1.5 1.8-2.3 4-2.3s4 .8 4 2.3c0 3-1.6 5.6-2.4 7.1V19h-3.2v-4.4C9.6 13.1 8 10.5 8 7.5z"/><path d="M8.2 7.2C6.6 6.6 5 7.4 4.4 9M15.8 7.2c1.6-.6 3.2.2 3.8 1.8"/></svg></i><span><span class="sp">Sistema </span><span class="sn">reproductor</span></span></button>
     <button class="srow" data-go="skin" style="--c:#f2c7a5"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9c2-1.5 4-1.5 7 0s5 1.5 7 0M5 14c2-1.5 4-1.5 7 0s5 1.5 7 0"/><rect x="3.5" y="4.5" width="17" height="15" rx="3"/></svg></i>Piel</button>
+  </div>
+  <h2 class="shead">Simuladores de salud</h2>
+  <div class="slist">
+    <button class="srow" data-go="sim_bp" style="--c:#ff6b74"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16a7.5 7.5 0 1 1 15 0"/><path d="m12 16 3.5-4.5"/><circle cx="12" cy="16" r="1.2"/></svg></i>Presión arterial</button>
+    <button class="srow" data-go="sim_glu" style="--c:#ffd54a"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5s5.5 6 5.5 10a5.5 5.5 0 0 1-11 0c0-4 5.5-10 5.5-10z"/><path d="M9.8 14.2h4.4M12 12v4.4"/></svg></i>Azúcar y diabetes</button>
   </div>
   <h2 class="shead">Casos clínicos reales</h2>
   <div class="slist">
@@ -262,6 +267,8 @@ body.m-caso #tCut,body.m-caso2 #tCut,body.m-caso3 #tCut,body.m-organ #tCut{displ
 .olist button{min-height:46px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02);text-align:left;font-size:14px;font-weight:600}
 .olist button.big{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;border-color:rgba(56,140,255,.32);background:linear-gradient(90deg,rgba(56,140,255,.13),rgba(56,140,255,.03))}
 .olist button.big::after{content:"";flex:none;width:8px;height:8px;border-top:2px solid var(--acc);border-right:2px solid var(--acc);transform:rotate(45deg)}
+.olist button.sim{border-color:rgba(255,107,116,.4);background:linear-gradient(90deg,rgba(255,107,116,.14),rgba(255,107,116,.02))}
+.olist button.sim::after{border-color:#ff8a90}
 .olist button.case{border-color:rgba(241,194,122,.35);background:linear-gradient(90deg,rgba(241,194,122,.12),rgba(241,194,122,.02))}
 .olist button.case::after{border-color:var(--gold)}
 .olist button.on{border-color:var(--acc)}
@@ -289,6 +296,30 @@ body.m-caso #tCut,body.m-caso2 #tCut,body.m-caso3 #tCut,body.m-organ #tCut{displ
 #panel{background:linear-gradient(180deg,rgba(56,140,255,.05),transparent 220px),var(--surf2)}
 #infoName{background:linear-gradient(180deg,#fff,#b9d3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 </style>
+<style>
+body:not(.simOn) .msim,body.simOn .mb{display:none!important}
+.simHead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:4px 0 10px}
+.simRead{font-size:40px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.simUnit{font-size:14px;color:var(--mute);font-weight:600;white-space:nowrap}
+.simHead>div{white-space:nowrap}
+.simCat{font-size:14px;font-weight:800;text-align:right}
+.simCanvas{display:block;width:100%;height:200px;border-radius:16px;background:radial-gradient(120% 120% at 30% 50%,rgba(56,140,255,.12),rgba(255,255,255,.02));border:1px solid var(--line)}
+.simSl{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;margin-top:14px;font-size:14px;font-weight:600;color:#cfe0f7}
+.simSl b{font-size:18px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.simSl input{grid-column:1/-1;width:100%;min-height:32px;accent-color:var(--acc)}
+.simPresets{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.simPresets button{min-height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.03);font-size:13px;font-weight:700;color:var(--mute)}
+.simPresets button.on{color:var(--ink);border-color:var(--acc-line);background:var(--acc-soft)}
+.simOrgans{display:grid;gap:8px}
+.simOrgans button{display:grid;grid-template-columns:1fr;gap:3px;padding:11px 13px;border-radius:14px;border:1px solid var(--line);border-left:3px solid var(--c);background:rgba(255,255,255,.02);text-align:left;transition:border-color 200ms ease}
+.simOrgans b{font-size:14px}.simOrgans span{font-size:13px;color:#c5d4ea}
+.simBar{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:4px}
+.simBar i{display:block;height:100%;width:calc(var(--d) * 100%);background:var(--c);transition:width 300ms var(--ease-out),background-color 300ms ease}
+.simCauses{display:grid;gap:8px}
+.simCauses div{padding:11px 13px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.simCauses b{font-size:14px}.simCauses p{margin:4px 0 0;font-size:13px;color:#c5d4ea}
+</style>
+
 <aside id="panel" tabindex="-1" aria-label="Información">
   <div class="grab" id="grab" role="button" tabindex="0" aria-label="Mostrar u ocultar la información"><span></span></div>
   <div class="mg gtabs" id="gTabs" role="tablist" aria-label="Secciones de ginecología">
@@ -301,6 +332,7 @@ body.m-caso #tCut,body.m-caso2 #tCut,body.m-caso3 #tCut,body.m-organ #tCut{displ
     <ul id="facts"></ul>
     <button id="infoGo">Ver en detalle</button>
   </div>
+  <div class="msim" id="simBox"></div>
   <div class="mb sexMob"><div class="sexSeg" role="radiogroup" aria-label="Tipo de cuerpo"><button role="radio" data-sx="mujer">Mujer</button><button role="radio" data-sx="hombre">Hombre</button></div></div>
   <div class="mb"><h3>Órganos</h3><div class="olist" id="olist"></div></div>
   <div class="mh">
@@ -909,10 +941,11 @@ function setBodyFade(f) {
   const sk = state.skel && state.mode === 'body';
   boneMats.forEach(m => { m.opacity = (sk ? 1 : .6) * f; m.depthWrite = sk; });
   const of = f * (sk ? .14 : 1);
-  organMats.forEach(m => { m.opacity = of; m.depthWrite = of > .9; m.transparent = of < .99; });
+  const sd = state.sim && state.mode === 'body';
+  organMats.forEach(m => { const o2 = sd && !simMats.has(m) ? of * .2 : of; m.opacity = o2; m.depthWrite = o2 > .9; m.transparent = o2 < .99; });
 }
 function setMode(mode) {
-  state.skel = false;
+  state.skel = false; if (mode !== 'body' && state.sim) simStop(false);
   if (state.mode === mode && tr >= 1) return;
   state.mode = mode;
   camFrom = {p:camera.position.clone(), t:controls.target.clone()}; camTo = CAM[mode]; tr = 0; focus = null;
@@ -931,8 +964,8 @@ function showBody(id) {
   document.querySelectorAll('#olist button').forEach(b => b.classList.toggle('on', b.dataset.id === id));
   $('infoGo').style.display = 'none';
 }
-$('olist').innerHTML = `<button class="big" data-id="heart">Corazón: ver en 3D detallado</button><button class="big" data-id="pulmones">Pulmones: ver en 3D detallado</button><button class="big" data-id="cerebro">Cerebro: ver en 3D detallado</button><button class="big" data-id="rinones">Riñones: ver en 3D detallado</button><button class="big" data-id="utero">Ginecología: útero, ovarios y embarazo</button><button class="big" data-id="esqueleto">Esqueleto: costillas, columna y pelvis</button><button class="big" data-id="prostata">Próstata (cuerpo masculino)</button><button class="big case" data-id="caso">Caso real: tumor con metástasis</button><button class="big case" data-id="caso2">Caso real: corazón y arterias con calcio</button><button class="big case" data-id="caso3">Caso real: vasos del cerebro y ataque cerebral</button>` + Object.keys(BINFO).filter(k => !['cuerpo','heart','pulmones','cerebro','rinones','utero','prostata'].includes(k)).map(k => `<button data-id="${k}">${esc(BINFO[k].n)}</button>`).join('');
-$('olist').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const go = {heart:'heart', pulmones:'lungs', cerebro:'brain', rinones:'kidneys', utero:'gyn', caso:'caso', caso2:'caso2', caso3:'caso3'}[b.dataset.id]; if (go) setMode(go); else if (b.dataset.id === 'esqueleto') showSkeleton(); else if (b.dataset.id === 'prostata') openOrgan(HRA.files.prostate ? 'prostate' : 'prostata'); else { const id = b.dataset.id, hk = {higado:'liver', pancreas:'pancreas', bazo:'spleen', vejiga:'bladder', intestino_d:'small_int', intestino_g:'large_int'}[id];
+$('olist').innerHTML = `<button class="big" data-id="heart">Corazón: ver en 3D detallado</button><button class="big" data-id="pulmones">Pulmones: ver en 3D detallado</button><button class="big" data-id="cerebro">Cerebro: ver en 3D detallado</button><button class="big" data-id="rinones">Riñones: ver en 3D detallado</button><button class="big" data-id="utero">Ginecología: útero, ovarios y embarazo</button><button class="big sim" data-id="sim_bp">Simulador: presión arterial</button><button class="big sim" data-id="sim_glu">Simulador: azúcar y diabetes</button><button class="big" data-id="esqueleto">Esqueleto: costillas, columna y pelvis</button><button class="big" data-id="prostata">Próstata (cuerpo masculino)</button><button class="big case" data-id="caso">Caso real: tumor con metástasis</button><button class="big case" data-id="caso2">Caso real: corazón y arterias con calcio</button><button class="big case" data-id="caso3">Caso real: vasos del cerebro y ataque cerebral</button>` + Object.keys(BINFO).filter(k => !['cuerpo','heart','pulmones','cerebro','rinones','utero','prostata'].includes(k)).map(k => `<button data-id="${k}">${esc(BINFO[k].n)}</button>`).join('');
+$('olist').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.id.startsWith('sim_')) return simStart(b.dataset.id.slice(4)); const go = {heart:'heart', pulmones:'lungs', cerebro:'brain', rinones:'kidneys', utero:'gyn', caso:'caso', caso2:'caso2', caso3:'caso3'}[b.dataset.id]; if (go) setMode(go); else if (b.dataset.id === 'esqueleto') showSkeleton(); else if (b.dataset.id === 'prostata') openOrgan(HRA.files.prostate ? 'prostate' : 'prostata'); else { const id = b.dataset.id, hk = {higado:'liver', pancreas:'pancreas', bazo:'spleen', vejiga:'bladder', intestino_d:'small_int', intestino_g:'large_int'}[id];
   if (id === 'estomago') openOrgan('estomago'); else if (hk && HRA.files[hk]) openOrgan(hk); else showBody(id); } });
 function showSkeleton() {
   state.skin = false; state.bone = true; state.skel = true; applyState();
@@ -2160,6 +2193,191 @@ $('orgParts').addEventListener('click', e => { const b = e.target.closest('butto
 d.onEnter = () => { controls.autoRotate = true; $('vRot').setAttribute('aria-pressed', true); };
 }
 
+/* ---------- simuladores: presión arterial y azúcar en la sangre ---------- */
+// Contenido educativo. Las categorías siguen la guía 2025 de la AHA/ACC (presión) y los criterios de la ADA (glucosa en ayunas).
+const SIM = {
+  bp:{
+    title:'Presión arterial', unit:'mm Hg',
+    sliders:[{id:'sys', label:'Sistólica (la alta)', min:80, max:220, v:120, step:1}, {id:'dia', label:'Diastólica (la baja)', min:45, max:140, v:78, step:1}, {id:'yrs', label:'Años con esta presión', min:0, max:25, v:5, step:1}],
+    presets:[['Normal', 115, 75], ['Elevada', 125, 78], ['Etapa 1', 134, 86], ['Etapa 2', 152, 96], ['Grave', 190, 122]],
+    reading:v => `${v.sys}/${v.dia}`,
+    level:v => { if (v.sys < 90 || v.dia < 60) return -1; if (v.sys > 180 || v.dia > 120) return 4; if (v.sys >= 140 || v.dia >= 90) return 3; if (v.sys >= 130 || v.dia >= 80) return 2; if (v.sys >= 120) return 1; return 0; },
+    cats:{'-1':['Presión baja','#6aa8ff'], 0:['Normal','#4ad48a'], 1:['Elevada','#e8d44a'], 2:['Hipertensión etapa 1','#f2a03d'], 3:['Hipertensión etapa 2','#f2603d'], 4:['Presión muy alta (grave)','#ff3b5c']},
+    summary:{'-1':'La sangre llega con poca fuerza: el cerebro y los riñones pueden recibir menos de la que necesitan. Puede causar mareo, cansancio o desmayo.',
+      0:'Menos de 120/80. Las arterias se estiran con cada latido y vuelven a su forma. Los órganos reciben sangre sin esfuerzo extra.',
+      1:'Entre 120 y 129 la alta, con la baja menor de 80. Todavía no es hipertensión, pero las arterias ya trabajan más.',
+      2:'Entre 130 y 139 la alta, o entre 80 y 89 la baja. Duplica el riesgo de infarto o de ataque cerebral comparado con la presión normal.',
+      3:'140/90 o más. Con los años daña las arterias, el corazón, el cerebro, los riñones y los ojos. Casi nunca da síntomas.',
+      4:'Más de 180/120. Si además hay dolor en el pecho, falta de aire, debilidad, dificultad para hablar, cambios en la vista o confusión, es una emergencia: llama al número de emergencias.'},
+    sev:[0, .18, .42, .72, 1],
+    organs:[
+      {id:'arterias', n:'Arterias (las primeras en dañarse)', keys:['vessels'], w:1, t:['Sanas y elásticas: se estiran con cada latido.', 'Soportan más fuerza de la necesaria; su capa interna empieza a resentirse.', 'La pared se engruesa y se endurece; se pegan grasas y se forman placas.', 'Arterias duras y estrechas (aterosclerosis). Pueden formarse aneurismas.', 'Una arteria grande puede desgarrarse, como la aorta: emergencia.'], low:'La sangre circula con poca fuerza.'},
+      {id:'corazon', n:'Corazón', keys:['heart'], w:.9, go:'heart', t:['Bombea sin esfuerzo extra.', 'Empuja contra más resistencia en cada latido.', 'El músculo del ventrículo izquierdo se engruesa (hipertrofia).', 'Corazón grueso y rígido: más riesgo de infarto, arritmias e insuficiencia cardíaca.', 'Puede fallar de golpe: dolor en el pecho, infarto o líquido en los pulmones.'], low:'Late más rápido para compensar.'},
+      {id:'cerebro', n:'Cerebro', keys:['brain'], w:.85, go:'brain', t:['Recibe sangre de forma estable.', 'Sus arterias pequeñas se adaptan a la presión.', 'Se dañan los vasos pequeños: lesiones silenciosas.', 'Alto riesgo de ataque cerebral y de pérdida de memoria o demencia.', 'Riesgo inmediato de ataque cerebral o sangrado; dolor de cabeza intenso, confusión.'], low:'Puede recibir menos sangre: mareo o desmayo.'},
+      {id:'rinones', n:'Riñones', keys:['kidney_l','kidney_r'], w:.85, go:'kidneys', t:['Filtran la sangre con normalidad.', 'Sus filtros (glomérulos) reciben más presión.', 'Empiezan a perder un poco de proteína en la orina.', 'Enfermedad renal crónica: filtran cada vez menos y eso sube más la presión.', 'Lesión aguda: pueden dejar de filtrar.'], low:'Reciben menos sangre y producen menos orina.'},
+      {id:'ojos', n:'Ojos (retina)', keys:[], w:.8, t:['Los vasos de la retina están sanos.', 'Sin cambios todavía.', 'Los vasos de la retina se estrechan.', 'Retinopatía: pequeños sangrados en la retina.', 'Hinchazón del nervio óptico y visión borrosa: emergencia.'], low:'Visión borrosa al ponerse de pie de golpe.'}
+    ],
+    causesT:'¿De dónde viene la presión alta?',
+    causes:[['Primaria (9 de cada 10 personas)', 'No tiene una sola causa. Se suman la herencia familiar, la edad, comer mucha sal, el sobrepeso, el poco ejercicio, el alcohol, el tabaco, el estrés y dormir mal.'],
+      ['Secundaria (la causa otra enfermedad)', 'Enfermedad de los riñones o estrechez de su arteria, exceso de hormonas (aldosterona, tiroides, cortisol), apnea del sueño, algunos medicamentos (antiinflamatorios, descongestionantes, ciertos anticonceptivos, corticoides), el embarazo (preeclampsia) y drogas como la cocaína.']],
+    steps:null
+  },
+  glu:{
+    title:'Azúcar y diabetes', unit:'mg/dL',
+    sliders:[{id:'g', label:'Azúcar en ayunas', min:40, max:400, v:90, step:1}, {id:'yrs', label:'Años con este nivel', min:0, max:25, v:5, step:1}],
+    presets:[['Baja', 60], ['Normal', 90], ['Prediabetes', 112], ['Diabetes', 160], ['Muy alta', 300]],
+    reading:v => `${v.g}`,
+    level:v => v.g < 54 ? -2 : v.g < 70 ? -1 : v.g < 100 ? 0 : v.g < 126 ? 1 : v.g < 180 ? 2 : v.g < 250 ? 3 : 4,
+    cats:{'-2':['Azúcar muy baja','#4f7dff'], '-1':['Azúcar baja','#6aa8ff'], 0:['Normal','#4ad48a'], 1:['Prediabetes','#e8d44a'], 2:['Diabetes','#f2a03d'], 3:['Diabetes descontrolada','#f2603d'], 4:['Azúcar muy alta','#ff3b5c']},
+    summary:{'-2':'Menos de 54. El cerebro casi no recibe su combustible: confusión, convulsiones o desmayo. Es una emergencia.',
+      '-1':'Entre 54 y 69. Temblor, sudor, hambre, palpitaciones y dificultad para pensar. El cerebro es el primero en notarlo porque usa glucosa todo el tiempo.',
+      0:'Entre 70 y 99 en ayunas. La insulina abre las células y el azúcar entra a dar energía; no se acumula en la sangre.',
+      1:'Entre 100 y 125 en ayunas (o hemoglobina glucosilada de 5,7 a 6,4%). Las células empiezan a resistirse a la insulina. Con dieta y ejercicio se puede revertir.',
+      2:'126 o más en ayunas (o hemoglobina glucosilada de 6,5% o más) es diabetes. El azúcar que no entra a las células se pega a las paredes de los vasos y los va dañando.',
+      3:'Por encima de unos 180, los riñones ya no pueden retenerla y el azúcar sale en la orina: mucha sed y orinar seguido. El daño avanza más rápido.',
+      4:'Muy alta. Con sed intensa, vómito, aliento con olor a fruta, respiración rápida o confusión puede ser cetoacidosis o estado hiperosmolar: emergencia.'},
+    sev:[0, .18, .45, .75, 1],
+    organs:[
+      {id:'vasos', n:'Vasos pequeños (los primeros en dañarse)', keys:['vessels'], w:1, t:['Sanos.', 'El exceso de azúcar empieza a pegarse a las proteínas de la pared.', 'Las paredes se engruesan y se vuelven frágiles.', 'Se cierran o se rompen vasos pequeños en ojos, riñones y nervios.', 'Daño acelerado en todo el cuerpo.'], low:'Sin daño por el azúcar baja.'},
+      {id:'ojos', n:'Ojos (retina)', keys:[], w:.9, t:['Retina sana.', 'Sin cambios todavía.', 'Primeros puntos de daño en los vasos de la retina.', 'Retinopatía diabética: sangrados y vasos nuevos frágiles; puede causar ceguera.', 'Riesgo alto de perder visión.'], low:'Visión borrosa durante la baja.'},
+      {id:'rinones', n:'Riñones', keys:['kidney_l','kidney_r'], w:.9, go:'kidneys', t:['Filtran normal.', 'Trabajan más para filtrar el exceso.', 'Pierden un poco de proteína (albúmina) en la orina.', 'Nefropatía diabética: es la causa más común de diálisis.', 'Además se deshidratan por tanta orina.'], low:'Sin cambios.'},
+      {id:'nervios', n:'Nervios (sobre todo de los pies)', keys:['spinal'], w:.85, t:['Sanos.', 'Sin síntomas todavía.', 'Hormigueo o ardor en pies y manos.', 'Neuropatía: se pierde la sensibilidad; heridas en los pies que no se sienten y tardan en sanar.', 'Riesgo de úlceras e infecciones graves en los pies.'], low:'Temblor y sudor por la alarma del cuerpo.'},
+      {id:'corazon', n:'Corazón y arterias grandes', keys:['heart'], w:.8, go:'heart', t:['Sanos.', 'Empieza a subir el riesgo.', 'Se aceleran las placas en las arterias.', 'El riesgo de infarto y de ataque cerebral se duplica o más.', 'Riesgo alto de infarto.'], low:'Palpitaciones.'},
+      {id:'cerebro', n:'Cerebro', keys:['brain'], w:.7, go:'brain', t:['Recibe su glucosa sin problema.', 'Sin cambios.', 'Más riesgo de ataque cerebral.', 'Más riesgo de ataque cerebral y de deterioro de la memoria.', 'Confusión por el azúcar tan alta.'], low:'Es el primero en sufrir: confusión, convulsiones o desmayo.', lowFirst:true},
+      {id:'pancreas', n:'Páncreas (donde se hace la insulina)', keys:['pancreas'], w:.6, t:['Produce la insulina que hace falta.', 'Trabaja de más para vencer la resistencia.', 'Sus células beta se agotan y producen menos insulina.', 'Produce poca insulina.', 'En la diabetes tipo 1 ya casi no produce.'], low:'Deja de soltar insulina para que el azúcar suba.'},
+      {id:'higado', n:'Hígado', keys:['liver'], w:.5, t:['Guarda el azúcar de sobra como glucógeno.', 'Empieza a guardar grasa.', 'Hígado graso.', 'Hígado graso con inflamación.', 'Suelta más azúcar a la sangre aunque ya haya mucha.'], low:'Suelta el azúcar que tenía guardada.'}
+    ],
+    causesT:'¿Por qué aparece la diabetes?',
+    causes:[['Tipo 2 (9 de cada 10 personas)', 'Las células dejan de responder bien a la insulina y el páncreas se agota. Influyen la herencia, el sobrepeso en el abdomen, el poco ejercicio, la edad, comer muchos azúcares y harinas refinadas, haber tenido prediabetes o diabetes en el embarazo, el ovario poliquístico y algunos medicamentos como los corticoides.'],
+      ['Tipo 1', 'Las defensas del cuerpo destruyen las células del páncreas que hacen insulina. Suele empezar en la infancia o juventud y no se puede prevenir; necesita insulina desde el inicio.'],
+      ['Diabetes del embarazo', 'Aparece durante el embarazo y suele irse después del parto, pero aumenta el riesgo de diabetes tipo 2 más adelante.']],
+    steps:[{n:'Comes', x:'Los almidones y azúcares se digieren en el estómago y el intestino y se vuelven glucosa.', keys:['__stomach','small_int']},
+      {n:'Pasa a la sangre', x:'La glucosa atraviesa la pared del intestino y viaja por los vasos sanguíneos a todo el cuerpo.', keys:['vessels']},
+      {n:'El páncreas suelta insulina', x:'Al subir el azúcar, el páncreas libera insulina, la llave que abre las células.', keys:['pancreas']},
+      {n:'Entra a las células', x:'Músculos, hígado y grasa la usan o la guardan. El cerebro la toma aunque no haya insulina.', keys:['liver','brain']},
+      {n:'Con diabetes', x:'Sin insulina (tipo 1) o con células que no responden (tipo 2), el azúcar se queda en la sangre y daña vasos y nervios.', keys:['vessels','kidney_l','kidney_r']},
+      {n:'Se escapa por la orina', x:'Arriba de unos 180 mg/dL los riñones ya no la retienen: por eso hay mucha sed y se orina seguido.', keys:['kidney_l','kidney_r','bladder']}]
+  }
+};
+const simV = {}; let simT = 0, simMats = new Map(), simFlash = null;
+function simMeshesOf(keys) { const out = []; keys.forEach(k => { if (k === '__stomach') { bodyPick.filter(o => o.userData.id === 'estomago').forEach(o => out.push(o)); return; } HRA.files[k]?.traverse(o => { if (o.isMesh) out.push(o); }); }); return out; }
+function simCalc() {
+  const S = SIM[state.sim], v = simV[state.sim], L = S.level(v), tf = .3 + .7 * Math.min(v.yrs, 15) / 15;
+  const dmg = {}; S.organs.forEach(o => { let d = L > 0 ? S.sev[L] * o.w * tf : 0; if (L === 4) d = Math.max(d, .85 * o.w); dmg[o.id] = Math.min(1, d); });
+  return {S, v, L, dmg};
+}
+function simTier(d) { return Math.min(4, Math.round(d * 4 + (d > 0 ? .25 : 0))); }
+function simRender() {
+  if (!state.sim) return; const {S, v, L, dmg} = simCalc(), [cn, cc] = S.cats[L];
+  $('infoName').textContent = S.title;
+  const tag = $('infoTag'); tag.textContent = cn; tag.className = 'tag'; tag.style.cssText = `background:${cc}26;color:${cc}`;
+  $('infoTxt').textContent = S.summary[L];
+  $('facts').innerHTML = `<li>${v.yrs === 0 ? 'Recién empieza: casi no hay daño acumulado.' : `Con ${v.yrs} ${v.yrs === 1 ? 'año' : 'años'} así, el daño se acumula sin dar síntomas por mucho tiempo.`}</li><li>Toca un órgano del cuerpo para ver qué le pasa.</li>`;
+  $('infoGo').style.display = 'none';
+  $('simRead').textContent = S.reading(v); $('simUnit').textContent = S.unit; $('simCat').textContent = cn; $('simCat').style.color = cc;
+  $('simOrgans').innerHTML = S.organs.map(o => { const d = dmg[o.id], low = L < 0, tr = simTier(d), txt = low ? o.low : o.t[tr], col = low ? (o.lowFirst ? '#6aa8ff' : '#4a6a9a') : ['#4ad48a', '#e8d44a', '#f2a03d', '#f2603d', '#ff3b5c'][tr];
+    return `<button data-o="${o.id}" style="--d:${low ? (o.lowFirst ? 1 : .2) : d};--c:${col}"><span class="simBar"><i></i></span><b>${esc(o.n)}</b><span>${esc(txt)}</span></button>`; }).join('');
+  document.querySelectorAll('#simPresets button').forEach(b => b.classList.toggle('on', S.presets[+b.dataset.i] && S.level(Object.assign({}, v, b.dataset.sys ? {sys:+b.dataset.sys, dia:+b.dataset.dia} : {g:+b.dataset.g})) === L));
+  $('simCanvas').setAttribute('aria-label', state.sim === 'bp' ? `Corte de una arteria con presión ${S.reading(v)}: la pared ${dmg.arterias > .4 ? 'está engrosada' : 'es delgada y elástica'}` : `Vaso sanguíneo con azúcar de ${v.g} mg/dL y una célula que la recibe con insulina`);
+}
+function simBuild() {
+  const S = SIM[state.sim], v = simV[state.sim] || (simV[state.sim] = Object.fromEntries(S.sliders.map(s => [s.id, s.v])));
+  $('simBox').innerHTML = `<div class="simHead"><div><span class="simRead" id="simRead"></span> <span class="simUnit" id="simUnit"></span></div><span class="simCat" id="simCat"></span></div>
+  <canvas id="simCanvas" class="simCanvas" role="img"></canvas>
+  <p class="note">${state.sim === 'bp' ? 'Corte de una arteria: mira cómo la empuja cada latido y cómo se engruesa la pared con los años.' : 'Arriba, la sangre con azúcar (puntos amarillos). Abajo, una célula: la insulina (verde) abre la puerta para que el azúcar entre.'}</p>
+  ${S.sliders.map(s => `<label class="simSl"><span>${s.label}</span><b id="sv_${s.id}">${v[s.id]}</b><input type="range" id="s_${s.id}" min="${s.min}" max="${s.max}" step="${s.step}" value="${v[s.id]}"></label>`).join('')}
+  <div class="simPresets" id="simPresets">${S.presets.map((p, i) => `<button data-i="${i}" ${p.length === 3 ? `data-sys="${p[1]}" data-dia="${p[2]}"` : `data-g="${p[1]}"`}>${p[0]}</button>`).join('')}</div>
+  <h3>Qué le pasa a cada órgano</h3><div class="simOrgans" id="simOrgans"></div>
+  ${S.steps ? `<h3>Cómo llega el azúcar a los órganos</h3><div class="steps" id="simSteps">${S.steps.map((s, i) => `<button data-i="${i}"><i style="background:#f1c27a">${i + 1}</i><div><b>${esc(s.n)}</b><span>${esc(s.x)}</span></div></button>`).join('')}</div>` : ''}
+  <h3>${S.causesT}</h3><div class="simCauses">${S.causes.map(([a, b]) => `<div><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join('')}</div>
+  <p class="note">Simulación educativa con categorías de guías médicas; no sirve para diagnosticar a nadie. Una sola medición no basta: tu médico confirma con varias.</p>
+  <button class="exSecondary caseBtn" id="simExit">Salir del simulador</button>`;
+  S.sliders.forEach(s => $('s_' + s.id).addEventListener('input', e => { v[s.id] = +e.target.value; $('sv_' + s.id).textContent = v[s.id]; simRender(); }));
+  $('simPresets').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const p = S.presets[+b.dataset.i];
+    if (p.length === 3) { v.sys = p[1]; v.dia = p[2]; } else v.g = p[1]; S.sliders.forEach(s => { $('s_' + s.id).value = v[s.id]; $('sv_' + s.id).textContent = v[s.id]; }); simRender(); });
+  $('simOrgans').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const o = S.organs.find(x => x.id === b.dataset.o); simFlash = {meshes:simMeshesOf(o.keys), t:1.6}; });
+  $('simSteps')?.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const s = S.steps[+b.dataset.i]; simFlash = {meshes:simMeshesOf(s.keys), t:2.2};
+    $('simSteps').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); });
+  $('simExit').addEventListener('click', () => simStop(true));
+  const c = $('simCanvas'), r = c.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); c.width = Math.max(300, r.width) * dpr; c.height = 200 * dpr;
+  simRender();
+}
+function simStart(k) {
+  if (state.mode !== 'body') setMode('body');
+  state.skel = false; state.skin = true; state.sim = k; applyState(); document.body.classList.add('simOn');
+  // los órganos que importan quedan visibles; el resto se aclara
+  const S = SIM[k]; simMats = new Map(); S.organs.forEach(o => simMeshesOf(o.keys).forEach(m => simMats.set(m.material, o.id)));
+  simMeshesOf(['vessels']).forEach(m => simMats.set(m.material, simMats.get(m.material) || 'vasos'));
+  (S.steps || []).forEach(s => simMeshesOf(s.keys).forEach(m => { if (!simMats.has(m.material)) simMats.set(m.material, '_'); }));
+  simBuild(); syncSide();
+  const c = CAM.body; if (c) { camFrom = {p:camera.position.clone(), t:controls.target.clone()}; camTo = {p:c.p.clone(), t:c.t.clone()}; tr = 0; }
+}
+function simStop(toBody) {
+  if (!state.sim) return; state.sim = null; document.body.classList.remove('simOn'); $('infoTag').style.cssText = '';
+  simMats.forEach((_, m) => m.emissive && m.emissive.setHex(0)); simMats = new Map(); simFlash = null;
+  if (toBody) showBody('cuerpo'); syncSide();
+}
+function simPick(key) {
+  const S = SIM[state.sim], o = S.organs.find(x => x.keys.includes(key)); if (!o) return false;
+  const {L, dmg} = simCalc(); $('infoName').textContent = o.n; $('infoTxt').textContent = L < 0 ? o.low : o.t[simTier(dmg[o.id])];
+  $('facts').innerHTML = o.go ? `<li>Toca de nuevo el botón de abajo para verlo en 3D detallado.</li>` : ''; const go = $('infoGo');
+  if (o.go) { go.style.display = 'block'; go.textContent = 'Ver este órgano en 3D detallado'; go.onclick = () => { simStop(false); setMode(o.go); }; } else go.style.display = 'none';
+  simFlash = {meshes:simMeshesOf(o.keys), t:1.4}; return true;
+}
+const _ec = new THREE.Color();
+function simTick(dt) {
+  if (!state.sim || state.mode !== 'body') return; simT += dt;
+  const {v, L, dmg} = simCalc(), hr = state.sim === 'bp' ? (L < 0 ? 95 : 70 + Math.max(0, L - 2) * 8) : (L < 0 ? 105 : 72);
+  const ph = (simT * hr / 60) % 1, beat = Math.exp(-ph * 7) + .35 * Math.exp(-Math.max(0, ph - .3) * 9) * (ph > .3);
+  simMats.forEach((id, m) => { if (!m.emissive) return; const d = dmg[id] ?? 0;
+    if (id === 'arterias' || id === 'vasos') { const p = state.sim === 'bp' ? Math.min(1.4, (v.sys - 70) / 110) : Math.min(1, (v.g - 70) / 230);
+      if (state.sim === 'bp') _ec.setRGB(.35 * p * beat + .25 * d, .02 * beat, 0); else _ec.setRGB(.3 * Math.max(0, p) + .1 * beat, .22 * Math.max(0, p), 0); }
+    else if (L < 0) _ec.setRGB(0, .05, (dmg[id] !== undefined && SIM[state.sim].organs.find(o => o.id === id)?.lowFirst ? .45 : .06) * (.6 + .4 * beat));
+    else _ec.setRGB(.55 * d * (.65 + .35 * beat), .05 * d, 0);
+    m.emissive.copy(_ec); });
+  if (simFlash) { simFlash.t -= dt; const k = Math.max(0, Math.sin(simT * 9)) * .45; simFlash.meshes.forEach(o => o.material.emissive && o.material.emissive.setRGB(.05, .25 * k + .1, .55 * k + .2)); if (simFlash.t <= 0) simFlash = null; }
+  simDraw(v, L, dmg, ph, beat);
+}
+function simDraw(v, L, dmg, ph, beat) {
+  const c = $('simCanvas'); if (!c || !c.width) return; const g = c.getContext('2d'), W = c.width, H = c.height, s = W / 340, T = simT;
+  g.clearRect(0, 0, W, H);
+  if (state.sim === 'bp') {
+    const R = 74 * s, cx = 108 * s, cy = H / 2, ch = dmg.arterias, wall = R * (.17 + .24 * ch), amp = R * .07 * (1 - .75 * ch) * Math.max(.5, (v.sys - 60) / 60) * beat;
+    const lr = Math.max(R * .25, R - wall - R * .05 * ch + amp);
+    g.beginPath(); g.arc(cx, cy, R + amp * .6, 0, 7); g.fillStyle = '#e4b2a4'; g.fill();
+    g.beginPath(); g.arc(cx, cy, lr + wall * .85 + amp * .3, 0, 7); g.fillStyle = ch > .5 ? '#c97a72' : '#d98d8a'; g.fill();
+    g.beginPath(); g.arc(cx, cy, lr + 2 * s, 0, 7); g.fillStyle = '#f3d6cc'; g.fill();
+    const gr = g.createRadialGradient(cx, cy, lr * .1, cx, cy, lr); gr.addColorStop(0, '#d8303c'); gr.addColorStop(1, '#8e0f1c'); g.beginPath(); g.arc(cx, cy, lr, 0, 7); g.fillStyle = gr; g.fill();
+    if (ch > .45) { const n = Math.round((ch - .45) * 16); for (let i = 0; i < n; i++) { const a = i * 2.39 + .4; g.beginPath(); g.ellipse(cx + Math.cos(a) * (lr + 1 * s), cy + Math.sin(a) * (lr + 1 * s), 9 * s, 5 * s, a + 1.57, 0, 7); g.fillStyle = '#f1c27a'; g.fill(); } }
+    for (let i = 0; i < 16; i++) { const a = i * 2.4 + T * .6, rr = lr * (.25 + .6 * ((i * .37) % 1)); g.beginPath(); g.ellipse(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, 6 * s, 3.6 * s, a, 0, 7); g.fillStyle = 'rgba(255,120,120,.55)'; g.fill(); }
+    const al = (6 + Math.max(0, v.sys - 80) / 140 * 22) * s * (.5 + .5 * beat); g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 2 * s;
+    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, x0 = cx + Math.cos(a) * lr * .55, y0 = cy + Math.sin(a) * lr * .55, x1 = cx + Math.cos(a) * (lr * .55 + al), y1 = cy + Math.sin(a) * (lr * .55 + al);
+      g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 - Math.cos(a - .5) * 5 * s, y1 - Math.sin(a - .5) * 5 * s); g.moveTo(x1, y1); g.lineTo(x1 - Math.cos(a + .5) * 5 * s, y1 - Math.sin(a + .5) * 5 * s); g.stroke(); }
+    // escala de categorías
+    const x0 = 214 * s, bw = 110 * s, segs = [[80, 120, '#4ad48a'], [120, 130, '#e8d44a'], [130, 140, '#f2a03d'], [140, 180, '#f2603d'], [180, 220, '#ff3b5c']], y = 52 * s, px = x => x0 + (x - 80) / 140 * bw;
+    g.font = `700 ${12 * s}px Manrope,sans-serif`; g.fillStyle = '#cfe0f7'; g.fillText('Sistólica', x0, 30 * s);
+    segs.forEach(([a, b, c2]) => { g.fillStyle = c2; g.fillRect(px(a), y, px(b) - px(a) - 1, 10 * s); });
+    const mx = px(Math.min(220, Math.max(80, v.sys))); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(mx, y - 2 * s); g.lineTo(mx - 6 * s, y - 10 * s); g.lineTo(mx + 6 * s, y - 10 * s); g.fill();
+    g.font = `600 ${10.5 * s}px Manrope,sans-serif`; g.fillStyle = '#9fb3cf'; [['Pared', ch > .5 ? 'engrosada' : 'elástica'], ['Latido', `${Math.round(70 + Math.max(0, L - 2) * 8)} por min`], ['Placas', ch > .45 ? 'sí' : 'no']].forEach(([a, b], i) => { g.fillText(a, x0, (98 + i * 30) * s); g.fillStyle = '#eef5ff'; g.font = `700 ${13 * s}px Manrope,sans-serif`; g.fillText(b, x0, (113 + i * 30) * s); g.fillStyle = '#9fb3cf'; g.font = `600 ${10.5 * s}px Manrope,sans-serif`; });
+  } else {
+    const ch = dmg.vasos, y0 = 16 * s, y1 = 86 * s, wall = (5 + 12 * ch) * s, n = Math.round(Math.max(2, v.g / 9));
+    g.fillStyle = ch > .4 ? '#c99a6a' : '#e0a79c'; g.fillRect(0, y0, W, wall); g.fillRect(0, y1 - wall, W, wall);
+    const gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, '#9a1422'); gr.addColorStop(.5, '#c92a36'); gr.addColorStop(1, '#9a1422'); g.fillStyle = gr; g.fillRect(0, y0 + wall, W, y1 - y0 - 2 * wall);
+    if (ch > .3) for (let i = 0; i < Math.round(ch * 22); i++) { g.fillStyle = '#e8b84a'; g.beginPath(); g.arc((i * 61) % W, i % 2 ? y0 + wall : y1 - wall, 3.2 * s, 0, 7); g.fill(); }
+    for (let i = 0; i < 12; i++) { const x = ((i * 53 + T * 60 * s) % (W + 40)) - 20, yy = y0 + wall + ((i * 37) % 100) / 100 * (y1 - y0 - 2 * wall); g.fillStyle = 'rgba(255,140,140,.6)'; g.beginPath(); g.ellipse(x, yy, 8 * s, 4.5 * s, 0, 0, 7); g.fill(); }
+    for (let i = 0; i < n; i++) { const x = ((i * 97 + T * 75 * s * (1 + (i % 3) * .2)) % (W + 20)) - 10, yy = y0 + wall + 4 * s + ((i * 53) % 100) / 100 * (y1 - y0 - 2 * wall - 8 * s); g.fillStyle = '#ffd54a'; g.beginPath(); for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; g.lineTo(x + Math.cos(a) * 3.6 * s, yy + Math.sin(a) * 3.6 * s); } g.fill(); }
+    // célula
+    const cyT = 118 * s, cx0 = 40 * s, cw = W - 80 * s; g.fillStyle = 'rgba(120,170,255,.16)'; g.strokeStyle = 'rgba(150,190,255,.6)'; g.lineWidth = 2 * s; g.beginPath(); g.roundRect ? g.roundRect(cx0, cyT, cw, 66 * s, 18 * s) : g.rect(cx0, cyT, cw, 66 * s); g.fill(); g.stroke();
+    g.font = `600 ${11 * s}px Manrope,sans-serif`; g.fillStyle = '#cfe0f7'; g.fillText('Célula del músculo', cx0 + 12 * s, cyT + 58 * s);
+    const eff = L < 0 ? 1 : [1, .7, .4, .25, .12][L], doors = 5;
+    for (let i = 0; i < doors; i++) { const dx = cx0 + cw * (i + .5) / doors, open = ((T * 1.3 + i * .37) % 1) < eff; g.fillStyle = open ? '#4ad48a' : '#5a6a80'; g.fillRect(dx - 7 * s, cyT - 3 * s, 14 * s, 6 * s);
+      if (open) { const k = (T * 1.6 + i * .5) % 1, yy = y1 + (cyT + 20 * s - y1) * k; g.fillStyle = '#ffd54a'; g.beginPath(); g.arc(dx, yy, 3.6 * s, 0, 7); g.fill(); } }
+    const inside = Math.round(eff * Math.min(v.g, 130) / 12); for (let i = 0; i < inside; i++) { g.fillStyle = 'rgba(255,213,74,.75)'; g.beginPath(); g.arc(cx0 + 20 * s + (i * 37 * s) % (cw - 40 * s), cyT + 18 * s + ((i * 13) % 3) * 9 * s, 3 * s, 0, 7); g.fill(); }
+    g.font = `700 ${11 * s}px Manrope,sans-serif`; g.fillStyle = '#eef5ff'; g.fillText(`Azúcar en sangre: ${v.g} mg/dL`, 12 * s, y1 + 16 * s);
+  }
+}
+// Menú y lista: abrir los simuladores
+
 /* ---------- estado y UI ---------- */
 const state = Object.assign({beat:true, flow:true, cut:false, labels:true, bpm:70, skin:true, bone:true, ves:true, mode:'body', breath:true, air:true, rpm:14, signal:true, lobes:false, filter:true, gynTab:'anat', play:true, week:12}, window.claude?.hot?.data || {});
 window.claude?.hot?.snapshot?.(() => state);
@@ -2269,7 +2487,7 @@ renderer.domElement.addEventListener('pointerup', e => {
   if (state.mode === 'body' && HRA.ready) {
     const shown = o => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
     const hh = ray.intersectObjects(HRA.meshes, false).filter(h => shown(h.object));
-    if (hh.length) { const o = hh[0].object, h = o.userData.hra; showHRA(o);
+    if (hh.length) { const o = hh[0].object, h = o.userData.hra; if (state.sim) { simPick(h.key); return; } showHRA(o);
       if (h.mode) { setMode(h.mode); return; }
       if (['pelvis', 'vertebrae', 'skeleton'].includes(h.key)) { showSkeleton(); return; }
       if (h.key !== 'skin') { openOrgan(h.key); return; }
@@ -2277,7 +2495,7 @@ renderer.domElement.addEventListener('pointerup', e => {
   }
   if (state.mode === 'body') {
     const bh = ray.intersectObjects(bodyPick, false).filter(h => h.object.visible);
-    if (!bh.length) { showBody('cuerpo'); return; }
+    if (!bh.length) { if (!state.sim) showBody('cuerpo'); return; }
     const id = bh[0].object.userData.id;
     const go = {heart:'heart', pulmones:'lungs', cerebro:'brain', rinones:'kidneys', utero:'gyn'}[id];
     if (go) setMode(go); else if (id === 'estomago') openOrgan('estomago'); else { showBody(id); const hk = {higado:'liver', pancreas:'pancreas', bazo:'spleen', vejiga:'bladder', intestino_d:'small_int', intestino_g:'large_int'}[id]; if (hk && HRA.files[hk]) openOrgan(hk); }
@@ -2371,7 +2589,7 @@ renderer.setAnimationLoop(() => {
   LG.position.lerpVectors(LP, ORIGIN, mkL); LG.scale.setScalar(LS + (1 - LS) * mkL); LG.visible = mvL > 0.001;
   heart.visible = mkL < 0.1 && detK < 0.1 && (!HRA.ready || mk > .01);
   bodyLungs.forEach(o => o.visible = mvL < 0.02 && !HRA.ready);
-  setBodyFade(1 - Math.min(1, Math.max(mk, mkL, detK) * 1.5));
+  setBodyFade(1 - Math.min(1, Math.max(mk, mkL, detK) * 1.5)); simTick(dt);
   elapsed += dt;
   if (LG.visible) animateLungs(dt, elapsed);
   if (tr < 1) { tr = Math.min(1, tr + dt / 1.7); const k = ease(tr); camera.position.lerpVectors(camFrom.p, camTo.p, k); controls.target.lerpVectors(camFrom.t, camTo.t, k); }
@@ -2615,13 +2833,15 @@ document.querySelectorAll('.sexSeg button').forEach(b => { b.setAttribute('aria-
 // Menú lateral de sistemas (computadora ancha)
 $('side').addEventListener('click', e => { const b = e.target.closest('button[data-go]'); if (!b) return; const g = b.dataset.go;
   if (g === 'vr') return $('btnStereo').click(); if (g === 'exam') return openEx();
+  if (g === 'sim_bp' || g === 'sim_glu') { state.sideKey = null; return simStart(g.slice(4)); }
+  if (state.sim) simStop(false);
   if (['skeleton', 'digest', 'skin'].includes(g)) { setMode('body');
     if (g === 'skeleton') showSkeleton(); else if (g === 'digest') showBody('estomago'); else { state.skin = true; state.skel = false; applyState(); showBody('cuerpo'); }
     state.sideKey = g; syncSide(); return; }
   if (g === 'gyn' && SEX === 'hombre' && HRA.files.prostate) { state.sideKey = null; openOrgan('prostate'); return; }
   state.sideKey = null; setMode(g); });
 function syncSide() { const m = state.mode; let k = m;
-  if (m === 'body') k = state.skel ? 'skeleton' : (state.sideKey === 'digest' || state.sideKey === 'skin') ? state.sideKey : 'body';
+  if (m === 'body' && state.sim) k = 'sim_' + state.sim; else if (m === 'body') k = state.skel ? 'skeleton' : (state.sideKey === 'digest' || state.sideKey === 'skin') ? state.sideKey : 'body';
   document.querySelectorAll('#side [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === k)); }
 new MutationObserver(() => { if (state.mode !== 'body') state.sideKey = null; syncSide(); }).observe(document.body, {attributes:true, attributeFilter:['class']});
 new MutationObserver(syncSide).observe($('infoName'), {childList:true, characterData:true, subtree:true});
