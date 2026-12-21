@@ -4,10 +4,6 @@ Atlas interactivo de anatomía humana en 3D, para celular y computadora. Funcion
 
 ## Qué incluye
 
-- **Cuerpo real:** 27 modelos del Atlas de Referencia Humano (HRA) colocados en el mismo cuerpo, con más de 600 partes que se pueden tocar y su nombre en español y en inglés.
-- **Casos clínicos reales:** tumor de células germinales con metástasis, y corazón y arterias con calcio, reconstruidos de tomografías de pacientes anonimizados.
-- **Esqueleto del tronco** (costillas, esternón, clavículas, omóplatos, columna y pelvis) tomado de una tomografía real y ajustado al cuerpo del atlas.
-
 - **Cuerpo humano:** piel translúcida, esqueleto, vasos y órganos. Al tocar un órgano se abre su vista detallada.
 - **Corazón:** latido, válvulas que se abren y cierran, flujo de sangre, sistema eléctrico y vista por dentro.
 - **Pulmones:** respiración con diafragma, árbol bronquial, flujo de aire y vista ampliada de los alvéolos.
@@ -67,24 +63,13 @@ git push -u origin main
 | `manifest.webmanifest` | Nombre, colores e íconos para instalarla |
 | `sw.js` | Guarda la app para usarla sin conexión |
 | `icons/` | Íconos de la app |
-| `models/heart.glb` | Modelo 3D realista del corazón |
-| `models/hra/` | Órganos del cuerpo real (Atlas de Referencia Humano) |
-| `models/casos/` | Modelos de casos clínicos |
 | `.nojekyll` | Hace que GitHub Pages sirva los archivos tal cual |
 
 ## Tecnología
 
 - [three.js](https://threejs.org/) r128 para el 3D, cargado desde cdnjs y jsDelivr.
-- Las vistas detalladas animadas (corazón por dentro, pulmones, cerebro, riñones y ginecología) se generan con código.
-- Los modelos del cuerpo real se simplificaron con [glTF Transform](https://gltf-transform.dev/) para que carguen rápido en celulares.
-
-## Créditos y licencias de los modelos 3D
-
-- **`models/hra/`**: Human Reference Atlas, HuBMAP CCF 3D Reference Object Library (Visible Human Female, v1.2). Licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Repositorio: https://github.com/hubmapconsortium/ccf-3d-reference-object-library. Modificados: simplificados y comprimidos para la web.
-  Cita: Browne, K., Herr II, B. W., Quardokus, E., Bueckle, A., Börner, K. *HuBMAP CCF 3D Reference Object Library*. Human Reference Atlas.
-- **`models/heart.glb`**: corazón descargado de NIH 3D (https://3d.nih.gov/). Confirma su licencia en la página del modelo.
-- **`models/casos/germinal.glb`**: caso PSC0042, tumor de células germinales con metástasis, descargado de NIH 3D. Confirma su licencia en la página del modelo y da el crédito que indique. Fue simplificado para la web.
-- **`models/casos/cm0114.glb`**: modelo CM0114 de NIH 3D (tomografía de tórax y abdomen). Se usa como segundo caso clínico y como esqueleto del tronco. Confirma su licencia en la página del modelo. Fue convertido de X3D a GLB y simplificado.
+- Los modelos se generan con código; no hay archivos 3D externos.
+- Para cambiar a modelos anatómicos reales en formato `.glb`, se pueden cargar con `GLTFLoader` y conectarlos a las mismas funciones de selección, etiquetas e información.
 
 ## Aviso
 
