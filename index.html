@@ -3,27 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0e0809">
+<meta name="theme-color" content="#0a0f14">
 <title>Anatomía 3D: cuerpo humano</title>
 <meta name="claude:search" content="App de anatomía humana en 3D para celular y computadora: un cuerpo translúcido con esqueleto y órganos que se tocan para abrir el corazón, los pulmones, el cerebro y los riñones en vistas detalladas y animadas. El corazón late con flujo de sangre, los pulmones respiran, el cerebro muestra señales nerviosas y el riñón filtra la sangre. Incluye un módulo de ginecología (ciclo menstrual, fecundación, embarazo, enfermedades y estudios) y exámenes de opción múltiple que se generan al azar con código para compartir. Es un atlas anatómico interactivo.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="Atlas de anatomía humana en 3D: cuerpo, corazón, pulmones, cerebro, riñones, ginecología y exámenes generados al azar.">
+<meta name="description" content="Atlas de anatomía humana en 3D con modelos reales del Atlas de Referencia Humano, órganos animados, ginecología, casos clínicos y exámenes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0e0809;--surf:rgba(26,15,17,.8);--surf2:#170d0f;--line:rgba(255,222,216,.1);--line2:rgba(255,222,216,.18);--ink:#f7eeec;--mute:#c9b0ad;--red:#e5484d;--blue:#6680f5;--gold:#f1c27a;--ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1);--rail:92px;--panel:392px;--nav-h:64px}
+:root{color-scheme:dark;--bg:#0a0f14;--surf:rgba(15,23,30,.84);--surf2:#0f171e;--line:rgba(190,220,235,.09);--line2:rgba(190,220,235,.17);--ink:#edf3f6;--mute:#a3b4bf;--acc:#4fc3b8;--acc-ink:#04221f;--acc-soft:rgba(79,195,184,.14);--acc-line:rgba(79,195,184,.55);--red:#e5484d;--blue:#6680f5;--gold:#f1c27a;--ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1);--rail:92px;--panel:392px;--nav-h:64px}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform 140ms var(--ease-out),background-color 180ms ease,border-color 180ms ease,color 180ms ease}
 button:active{transform:scale(.97)}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.skip{position:fixed;left:12px;top:-60px;z-index:99;padding:10px 14px;border-radius:10px;background:var(--ink);color:#170d0f;font-weight:700;transition:transform 200ms var(--ease-out)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.skip{position:fixed;left:12px;top:-60px;z-index:99;padding:10px 14px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700;transition:transform 200ms var(--ease-out)}
 .skip:focus{transform:translateY(72px)}
-body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-brain) .mbr,body:not(.m-kidneys) .mk,body:not(.m-gyn) .mg,body.m-body .md{display:none!important}
+body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-brain) .mbr,body:not(.m-kidneys) .mk,body:not(.m-gyn) .mg,body:not(.m-caso) .mc,body:not(.m-caso2) .mc2,body:not(.m-caso3) .mc3,body.m-body .md{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:1ms!important}}
 </style>
 </head>
@@ -33,17 +33,17 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
 
 <style>
 #app{position:fixed;inset:0;display:grid;grid-template-columns:var(--rail) minmax(0,1fr) var(--panel)}
-#rail{display:flex;flex-direction:column;align-items:stretch;padding:16px 10px;background:#110a0b;border-right:1px solid var(--line);z-index:30}
+#rail{display:flex;flex-direction:column;align-items:stretch;padding:16px 10px;background:#0c1319;border-right:1px solid var(--line);z-index:30}
 .brand{display:grid;place-items:center;gap:6px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:radial-gradient(circle at 30% 25%,#ff7a7e,#b3242b 70%);box-shadow:0 6px 20px rgba(229,72,77,.35)}
+.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:radial-gradient(circle at 30% 25%,#7fe0d6,#1f8d84 72%);box-shadow:0 6px 20px rgba(79,195,184,.28)}
 .mark svg{width:24px;height:24px}
 .brand small{font-size:11px;font-weight:700;color:var(--mute)}
 .navlist{position:relative;display:flex;flex-direction:column;gap:6px;margin-top:16px}
-#navInd{position:absolute;left:0;top:0;border-radius:16px;background:rgba(229,72,77,.16);box-shadow:inset 0 0 0 1px rgba(229,72,77,.5);transition:transform 340ms var(--ease-out),width 340ms var(--ease-out),height 340ms var(--ease-out);pointer-events:none}
+#navInd{position:absolute;left:0;top:0;border-radius:16px;background:var(--acc-soft);box-shadow:inset 0 0 0 1px var(--acc-line);transition:transform 340ms var(--ease-out),width 340ms var(--ease-out),height 340ms var(--ease-out);pointer-events:none}
 .nav{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:68px;padding:8px 4px;border:0;border-radius:16px;background:transparent;color:var(--mute);font-size:12px;font-weight:600}
 .nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform 340ms var(--ease-out)}
 .nav.on{color:var(--ink)}
-.nav.on svg{color:#ff8a8e;transform:translateY(-1px)}
+.nav.on svg{color:var(--acc);transform:translateY(-1px)}
 @media (hover:hover) and (pointer:fine){.nav:hover{color:var(--ink)}}
 </style>
 <nav id="rail" aria-label="Órganos">
@@ -61,30 +61,31 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
 </nav>
 
 <style>
-#stage{position:relative;overflow:hidden;background:radial-gradient(110% 90% at 50% 42%,#3d161a 0,#1b0c0e 46%,#0e0809 82%)}
+#stage{position:relative;overflow:hidden;background:radial-gradient(110% 90% at 50% 42%,#1d2c37 0,#111b23 48%,#0a0f14 86%)}
 #stage canvas{display:block;touch-action:none}
 #loading{position:absolute;inset:0;z-index:5;display:grid;place-items:center;align-content:center;gap:14px;background:var(--bg);color:var(--mute);font-weight:600;transition:opacity 420ms ease}
 #loading.done{opacity:0;pointer-events:none}
 .pulse{width:46px;height:46px;border-radius:50%;background:var(--red);animation:beat 1s var(--ease-out) infinite}
 @keyframes beat{0%,100%{transform:scale(.85);opacity:.6}20%{transform:scale(1);opacity:1}40%{transform:scale(.9)}55%{transform:scale(.97)}}
 #labels{position:absolute;inset:0;pointer-events:none;transition:opacity 200ms ease}
-.lbl{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:600;white-space:nowrap;padding:4px 9px;border-radius:8px;background:rgba(14,8,9,.78);border:1px solid var(--line2);backdrop-filter:blur(6px)}
+.lbl{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:600;white-space:nowrap;padding:4px 9px;border-radius:8px;background:rgba(10,15,20,.8);border:1px solid var(--line2);backdrop-filter:blur(6px)}
 .lbl.r{transform:translate(0,-50%)}.lbl.l{transform:translate(-100%,-50%)}
 .lbl.v{border-color:rgba(241,194,122,.6);color:var(--gold)}
 .top{position:absolute;top:18px;left:22px;right:22px;z-index:3;display:flex;align-items:center;gap:12px;pointer-events:none}
 .top>*{pointer-events:auto}
 #modeTitle{margin:0;font-size:clamp(24px,2.6vw,34px);line-height:1.05;font-weight:800;letter-spacing:-.015em}
 .hint{margin:0 0 0 auto;font-size:13px;color:var(--mute)}
-#back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px;border-radius:12px;border:1px solid var(--line2);background:var(--surf);backdrop-filter:blur(12px);font-size:14px;font-weight:600}
-#back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tools{position:absolute;left:50%;bottom:22px;z-index:3;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:5px;border-radius:18px;background:var(--surf);border:1px solid var(--line2);backdrop-filter:blur(16px);box-shadow:0 12px 40px rgba(0,0,0,.35);max-width:calc(100% - 32px);overflow-x:auto;scrollbar-width:none}
+#back,.examTop{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px;border-radius:12px;border:1px solid var(--line2);background:var(--surf);backdrop-filter:blur(12px);font-size:14px;font-weight:600}
+#back svg,.examTop svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tools{position:absolute;left:50%;bottom:22px;z-index:3;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:5px;border-radius:18px;background:var(--surf);border:1px solid var(--line2);backdrop-filter:blur(16px);box-shadow:0 12px 40px rgba(0,0,0,.35);width:max-content;max-width:calc(100% - 32px)}
+.examTop{display:none;margin-left:auto}
 .tools::-webkit-scrollbar{display:none}
 .tools button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:13px;background:transparent;color:var(--mute);font-size:14px;font-weight:600}
 .tools button[aria-pressed=true]{background:rgba(255,255,255,.09);color:var(--ink)}
-.dot{width:8px;height:8px;border-radius:50%;background:#5e4a48;transition:background-color 180ms ease,box-shadow 180ms ease}
-.tools button[aria-pressed=true] .dot{background:var(--red);box-shadow:0 0 0 3px rgba(229,72,77,.22)}
+.dot{width:8px;height:8px;border-radius:50%;background:#4a5a64;transition:background-color 180ms ease,box-shadow 180ms ease}
+.tools button[aria-pressed=true] .dot{background:var(--acc);box-shadow:0 0 0 3px rgba(79,195,184,.22)}
 .bpm{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;font-size:14px;color:var(--mute)}
-.bpm input{width:96px;accent-color:var(--red)}
+.bpm input{width:96px;accent-color:var(--acc)}
 .bpm b{min-width:2.2ch;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
 #exitStereo{display:none;position:absolute;top:12px;right:12px;z-index:6;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:var(--surf)}
 #stage.stereo{position:fixed;inset:0;z-index:60}
@@ -98,11 +99,14 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
     <button id="back" class="md"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Cuerpo</button>
     <h1 id="modeTitle">Cuerpo humano</h1>
     <p class="hint">Arrastra para girar, pellizca para acercar, toca una parte</p>
+    <button id="examTop" class="examTop" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 3.5V5h6V3.5M8.5 10.5l1.5 1.5 3-3M8.5 16h7"/></svg>Examen</button>
   </div>
   <button id="exitStereo">Salir del visor</button>
+  <p id="hraLoad" class="hraLoad" role="status">Cargando el cuerpo real…</p>
   <div class="tools" role="toolbar" aria-label="Opciones de la vista">
     <button id="tSkin" class="mb" aria-pressed="true"><span class="dot"></span>Piel</button>
     <button id="tBone" class="mb" aria-pressed="true"><span class="dot"></span>Esqueleto</button>
+    <button id="tVes" class="mb" aria-pressed="true"><span class="dot"></span>Vasos</button>
     <button id="tBeat" class="mh" aria-pressed="true"><span class="dot"></span>Latido</button>
     <button id="tFlow" class="mh" aria-pressed="true"><span class="dot"></span>Flujo de sangre</button>
     <button id="tBreath" class="ml" aria-pressed="true"><span class="dot"></span>Respiración</button>
@@ -127,16 +131,23 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
 #infoTxt{margin:0 0 10px;max-width:62ch}
 #facts{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
 #facts li{margin:3px 0}
-#infoGo{display:none}
+#infoGo{display:none;margin-top:14px;min-height:48px;width:100%;border-radius:14px;border:0;background:var(--acc);color:var(--acc-ink);font-weight:800}
+.hraLoad{position:absolute;left:22px;bottom:92px;z-index:3;margin:0;padding:6px 12px;border-radius:10px;background:var(--surf);border:1px solid var(--line);font-size:13px;color:var(--mute)}
+.caseBtn{margin-top:12px;width:100%}
+body.m-caso #tCut,body.m-caso2 #tCut,body.m-caso3 #tCut{display:none}
+#cSteps{margin-bottom:6px}
 #panel h3{margin:26px 0 10px;font-size:14px;font-weight:700;color:var(--mute)}
 .olist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .olist button{min-height:46px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02);text-align:left;font-size:14px;font-weight:600}
-.olist button.big{grid-column:1/-1;border-color:rgba(229,72,77,.45);background:linear-gradient(90deg,rgba(229,72,77,.22),rgba(229,72,77,.06))}
-.olist button.on{border-color:var(--red)}
+.olist button.big{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;border-color:rgba(79,195,184,.32);background:linear-gradient(90deg,rgba(79,195,184,.13),rgba(79,195,184,.03))}
+.olist button.big::after{content:"";flex:none;width:8px;height:8px;border-top:2px solid var(--acc);border-right:2px solid var(--acc);transform:rotate(45deg)}
+.olist button.case{border-color:rgba(241,194,122,.35);background:linear-gradient(90deg,rgba(241,194,122,.12),rgba(241,194,122,.02))}
+.olist button.case::after{border-color:var(--gold)}
+.olist button.on{border-color:var(--acc)}
 .steps{display:grid;gap:8px}
 .steps button{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;min-height:48px;padding:11px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02);text-align:left}
-.steps button.on{border-color:var(--red);background:rgba(229,72,77,.1)}
-.steps i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-style:normal;font-weight:800;font-size:13px;color:#170d0f}
+.steps button.on{border-color:var(--acc);background:var(--acc-soft)}
+.steps i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-style:normal;font-weight:800;font-size:13px;color:#0a0f14}
 .steps b{display:block;font-size:14px}.steps span{font-size:13px;color:var(--mute)}
 .steps button,.olist button{animation:rise 360ms var(--ease-out) both}
 .steps button:nth-child(2),.olist button:nth-child(2){animation-delay:40ms}.steps button:nth-child(3),.olist button:nth-child(3){animation-delay:80ms}
@@ -148,7 +159,8 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
 .legend .b::before{background:var(--blue)}.legend .o::before{background:#6fe0ff}.legend .g::before{background:#9a90a4}.legend .y::before{background:#ffd23a}.legend .s::before{background:#ffb640}
 .legend .f::before{background:#86a8ff}.legend .p::before{background:#ffd36e}.legend .t::before{background:#86dc92}.legend .c::before{background:#ff96a6}
 .vr{display:grid;gap:8px}
-.vr button{min-height:48px;border-radius:14px;border:0;background:var(--red);font-weight:700}
+.vr button{min-height:48px;border-radius:14px;border:0;background:var(--acc);color:var(--acc-ink);font-weight:800}
+.vr button.alt{color:var(--ink)}
 .vr button.alt{background:transparent;border:1px solid var(--line2)}
 .vr p{margin:0 0 6px;font-size:13px;color:var(--mute)}
 @media (hover:hover) and (pointer:fine){.olist button:hover,.steps button:hover{border-color:var(--line2);background:rgba(255,255,255,.05)}}
@@ -180,12 +192,19 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
     <div class="legend"><span class="s">Señal nerviosa</span><span class="f">Frontal</span><span class="p">Parietal</span><span class="t">Temporal</span><span class="c">Occipital</span></div>
     <h3>Cómo viaja una señal, paso a paso</h3>
     <div class="steps" id="brSteps"></div>
+    <button class="exSecondary caseBtn" id="brCase">Ver los vasos reales de un cerebro en 3D</button>
   </div>
   <div class="mk">
     <div class="legend"><span>Sangre que llega</span><span class="b">Sangre filtrada</span><span class="y">Orina</span></div>
     <h3>Cómo se forma la orina, paso a paso</h3>
     <div class="steps" id="kSteps"></div>
   </div>
+  <div class="mc"><h3>Estructuras (toca para mostrar u ocultar)</h3><div class="exChips" id="cSteps"></div>
+    <p class="note">Contenido educativo basado en un caso publicado. No sirve para diagnosticar a ninguna persona.</p></div>
+  <div class="mc2"><h3>Estructuras (toca para mostrar u ocultar)</h3><div class="exChips" id="c2Steps"></div>
+    <p class="note">Contenido educativo basado en un caso publicado. No sirve para diagnosticar a ninguna persona.</p></div>
+  <div class="mc3"><div class="legend"><span>Arterias</span><span class="b">Venas</span></div><h3>Cómo llega la sangre al cerebro y qué pasa en un ataque cerebral</h3><div class="steps" id="c3Steps"></div>
+    <p class="note">Contenido educativo basado en un caso publicado. No sirve para diagnosticar a ninguna persona. Ante señales de alarma, llama a emergencias.</p></div>
   <div class="mg">
     <div data-gt="anat"><h3>Partes</h3><div class="olist" id="gParts"></div></div>
     <div data-gt="ciclo" hidden>
@@ -199,7 +218,7 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
     </div>
     <div data-gt="fec" hidden><h3>Paso a paso</h3><div class="steps" id="gFec"></div></div>
     <div data-gt="emb" hidden><h3>Semana de embarazo</h3><div class="weeks" id="gWeeks"></div></div>
-    <div data-gt="pat" hidden><h3>Elige una condición</h3><div class="olist" id="gPat"></div><p class="note">Contenido educativo. Ante cualquier síntoma, consulta a tu ginecólogo o ginecóloga.</p></div>
+    <div data-gt="pat" hidden><h3>Elige una condición</h3><div class="olist" id="gPat"></div><p class="note">Contenido educativo. Ante cualquier síntoma, consulta a tu ginecólogo o ginecóloga.</p><button class="exSecondary caseBtn" id="gCase">Ver un caso real de tumor con metástasis en 3D</button></div>
     <div data-gt="est" hidden><h3>Elige un estudio</h3><div class="olist" id="gEst"></div><p class="note">Contenido educativo. Los estudios y su frecuencia dependen de tu edad, tu historia y la guía de tu país.</p></div>
   </div>
   <h3>Realidad virtual</h3>
@@ -215,12 +234,12 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
 @media (max-width:1023px){
   #app{display:block}
   #stage{position:fixed;inset:0}
-  #rail{position:fixed;left:0;right:0;bottom:0;flex-direction:row;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);background:rgba(17,10,11,.94);backdrop-filter:blur(18px)}
+  #rail{position:fixed;left:0;right:0;bottom:0;flex-direction:row;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);background:rgba(12,19,25,.94);backdrop-filter:blur(18px)}
   .brand{display:none}
   .navlist{flex-direction:row;justify-content:space-around;gap:2px;width:100%;margin:0}
   .nav{flex:1;min-height:56px;padding:6px 2px;font-size:11px;border-radius:14px}
   .nav svg{width:24px;height:24px}
-  #panel{position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));height:min(74dvh,640px);border:1px solid var(--line2);border-bottom:0;border-radius:24px 24px 0 0;padding:0 18px 24px;transform:translateY(calc(100% - 124px));transition:transform 420ms var(--ease-drawer);overflow:hidden;box-shadow:0 -16px 40px rgba(0,0,0,.4);background:rgba(23,13,15,.96);backdrop-filter:blur(18px)}
+  #panel{position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));height:min(74dvh,640px);border:1px solid var(--line2);border-bottom:0;border-radius:24px 24px 0 0;padding:0 18px 24px;transform:translateY(calc(100% - 124px));transition:transform 420ms var(--ease-drawer);overflow:hidden;box-shadow:0 -16px 40px rgba(0,0,0,.4);background:rgba(15,23,30,.97);backdrop-filter:blur(18px)}
   #panel.open{transform:translateY(0);overflow-y:auto}
   .grab{display:flex;justify-content:center;position:sticky;top:0;z-index:2;margin:0 -18px;padding:10px 0 12px;cursor:grab;touch-action:none;background:inherit}
   .grab span{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.28)}
@@ -228,7 +247,14 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
   .top{top:calc(12px + env(safe-area-inset-top));left:14px;right:14px}
   #modeTitle{font-size:22px}
   .hint{display:none}
-  .tools{top:calc(66px + env(safe-area-inset-top));bottom:auto;left:12px;right:12px;transform:none;max-width:none}
+  .examTop{display:inline-flex;padding:0 12px}
+  #modeTitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #back{flex:none}
+  .tools{top:calc(68px + env(safe-area-inset-top));bottom:auto;left:12px;right:12px;transform:none;width:auto;max-width:none;gap:4px;padding:4px;border-radius:16px}
+  .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tools button{justify-content:center;min-height:40px;padding:0 10px;gap:7px;font-size:13px;border-radius:12px}
+  .bpm{grid-column:1/-1;justify-content:center;min-height:38px;font-size:13px}
+  .bpm input{flex:1;max-width:180px}
   .lbl{font-size:11px;padding:3px 7px}
 }
 </style>
@@ -236,10 +262,10 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
 .gtabs{display:flex;gap:4px;margin:0 0 16px;padding:4px;border-radius:14px;background:rgba(255,255,255,.05);overflow-x:auto;scrollbar-width:none}
 .gtabs::-webkit-scrollbar{display:none}
 .gtabs button{flex:none;min-height:40px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-size:13px;font-weight:700}
-.gtabs button[aria-selected=true]{background:var(--ink);color:#170d0f}
+.gtabs button[aria-selected=true]{background:var(--ink);color:#0a0f14}
 .dayrow{display:flex;align-items:baseline;justify-content:space-between;margin-top:18px;font-weight:600}
 .dayrow b{font-size:28px;font-variant-numeric:tabular-nums}
-#gDay{width:100%;accent-color:var(--red);min-height:32px}
+#gDay{width:100%;accent-color:var(--acc);min-height:32px}
 .phase{display:flex;gap:3px;margin-top:4px;font-size:11px;font-weight:700}
 .phase span{padding:6px 4px;border-radius:7px;background:rgba(255,255,255,.06);color:var(--mute);text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;transition:background-color 200ms ease,color 200ms ease}
 .phase span.on{background:var(--red);color:#fff}
@@ -248,12 +274,12 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
 .note{margin:12px 0 0;font-size:13px;color:var(--mute)}
 .weeks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .weeks button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02);font-weight:700;font-variant-numeric:tabular-nums}
-.weeks button.on{background:var(--red);border-color:var(--red)}
+.weeks button.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
 .nav.navx{margin-top:auto}
-.exam{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,4,5,.6);backdrop-filter:blur(6px);opacity:0;transition:opacity 180ms ease}
+.exam{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,8,11,.62);backdrop-filter:blur(6px);opacity:0;transition:opacity 180ms ease}
 .exam[hidden]{display:none}
 .exam.in{opacity:1}
-.exCard{display:flex;flex-direction:column;width:min(720px,100%);max-height:min(860px,calc(100dvh - 40px));min-height:0;border-radius:24px;background:#1a0f11;border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.5);transform:scale(.96);transition:transform 240ms var(--ease-out)}
+.exCard{display:flex;flex-direction:column;width:min(720px,100%);max-height:min(860px,calc(100dvh - 40px));min-height:0;border-radius:24px;background:#111a22;border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.5);transform:scale(.96);transition:transform 240ms var(--ease-out)}
 .exam.in .exCard{transform:none}
 .exHead{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}
 .exHead h2{margin:0;font-size:24px;font-weight:800}
@@ -266,12 +292,12 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
 .exChips{display:flex;flex-wrap:wrap;gap:8px}
 .exChips button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:transparent;font-size:14px;font-weight:600;color:var(--mute)}
 .exChips button[aria-pressed=true]{color:var(--ink);background:rgba(255,255,255,.08)}
-.exChips button[aria-pressed=true] .dot{background:var(--red);box-shadow:0 0 0 3px rgba(229,72,77,.22)}
+.exChips button[aria-pressed=true] .dot{background:var(--acc);box-shadow:0 0 0 3px rgba(79,195,184,.22)}
 .exSeg{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:rgba(255,255,255,.05)}
 .exSeg button{min-width:64px;min-height:42px;border:0;border-radius:10px;background:transparent;font-weight:700;color:var(--mute)}
-.exSeg button[aria-checked=true]{background:var(--ink);color:#170d0f}
+.exSeg button[aria-checked=true]{background:var(--ink);color:#0a0f14}
 .exErr{min-height:1.2em;margin:10px 0 0;color:#ff9a9e;font-size:14px}
-.exPrimary{min-height:52px;padding:0 22px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:800;font-size:16px}
+.exPrimary{min-height:52px;padding:0 22px;border:0;border-radius:14px;background:var(--acc);color:var(--acc-ink);font-weight:800;font-size:16px}
 .exPrimary:disabled,.exSecondary:disabled{opacity:.4;cursor:not-allowed;transform:none}
 .exSecondary{min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--line2);background:transparent;font-weight:700}
 #exGen{width:100%;margin-top:6px}
@@ -280,18 +306,18 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
 .exTop{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:700;color:var(--mute)}
 .exCode{font-variant-numeric:tabular-nums}
 .exBar{height:6px;margin:10px 0 18px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
-.exBar span{display:block;height:100%;background:var(--red);transform-origin:left;transition:transform 300ms var(--ease-out)}
+.exBar span{display:block;height:100%;background:var(--acc);transform-origin:left;transition:transform 300ms var(--ease-out)}
 .exQ h3{margin:10px 0 16px;font-size:clamp(19px,2.2vw,23px);line-height:1.3;font-weight:800;text-wrap:balance}
 .exOpts{display:grid;gap:8px}
 .exOpts button{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;min-height:56px;padding:10px 14px;border-radius:14px;border:1px solid var(--line2);background:rgba(255,255,255,.02);text-align:left;font-size:15px}
 .exOpts i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.07);font-style:normal;font-weight:800}
-.exOpts button[aria-checked=true]{border-color:var(--red);background:rgba(229,72,77,.12)}
-.exOpts button[aria-checked=true] i{background:var(--red);color:#fff}
+.exOpts button[aria-checked=true]{border-color:var(--acc);background:var(--acc-soft)}
+.exOpts button[aria-checked=true] i{background:var(--acc);color:var(--acc-ink)}
 .exNav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
 .exScore{display:flex;align-items:center;gap:20px}
 .exScore svg{width:120px;height:120px;flex:none;transform:rotate(-90deg)}
 .exScore circle{fill:none;stroke-width:10}
-.exScore .trk{stroke:rgba(255,255,255,.08)}.exScore .val{stroke:var(--red);stroke-linecap:round;transition:stroke-dashoffset 900ms var(--ease-out)}
+.exScore .trk{stroke:rgba(255,255,255,.08)}.exScore .val{stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset 900ms var(--ease-out)}
 .exBig{margin:0;font-size:44px;font-weight:800;line-height:1}
 .exScore p{margin:4px 0}
 .exMute{color:var(--mute);font-size:14px}
@@ -305,7 +331,7 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
 .ok .rmk{background:rgba(134,220,146,.18);color:#86dc92}.no .rmk{background:rgba(229,72,77,.18);color:#ff8a8e}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .exLink{margin-top:6px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:transparent;font-size:13px;font-weight:700}
-@media (max-width:1023px){.nav.navx{margin-top:0}.exam{padding:0;align-items:flex-end}.exCard{width:100%;max-height:94dvh;border-radius:24px 24px 0 0;transform:translateY(24px)}.weeks{grid-template-columns:repeat(4,minmax(0,1fr))}.navlist{overflow-x:auto;scrollbar-width:none}.nav{min-width:52px}}
+@media (max-width:1023px){.nav.navx{display:none}.exam{padding:0;align-items:flex-end}.exCard{width:100%;max-height:94dvh;border-radius:24px 24px 0 0;transform:translateY(24px)}.weeks{grid-template-columns:repeat(4,minmax(0,1fr))}.navlist{overflow-x:auto;scrollbar-width:none}.nav{min-width:52px}}
 </style>
 <div id="exam" class="exam" role="dialog" aria-modal="true" aria-labelledby="exTitle" hidden>
   <div class="exCard">
@@ -318,6 +344,7 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/effects/StereoEffect.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -554,6 +581,22 @@ const nodeMat = () => mat(0xffe9a8, {emissive:0xffc040, emissiveIntensity:0});
 const SA = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12), nodeMat()); SA.position.set(-0.62,0.78,0.3); heart.add(SA); reg('electrico', SA, V(-0.62,0.78,0.3));
 const AV = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 12), nodeMat()); AV.position.set(-0.15,0.05,0.12); heart.add(AV); reg('electrico', AV);
 
+/* ---------- corazón realista (modelo 3D con texturas, NIH 3D) ---------- */
+// Las formas de código quedan invisibles: siguen sirviendo para tocar cada parte y para la vista por dentro.
+const heartGLB = new THREE.Group(); heartGLB.quaternion.copy(heart.quaternion).invert(); heart.add(heartGLB);
+let glbMesh = null; const glbMats = [];
+const EXT = ['ad','vd','ai','vi','aorta','pulmonar','vcs','vci','vpulm','coronarias'];
+if (THREE.GLTFLoader) new THREE.GLTFLoader().load('models/heart.glb', g => {
+  g.scene.traverse(o => { if (!o.isMesh) return;
+    if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals();
+    const m = o.material; m.flatShading = false; m.transparent = true; m.envMapIntensity = .9; m.needsUpdate = true;
+    glbMats.push(m); glbMesh = o; o.userData.id = 'corazon'; });
+  g.scene.rotation.y = -Math.PI / 2; g.scene.scale.setScalar(3.4); g.scene.position.y = .25;
+  heartGLB.add(g.scene);
+  EXT.forEach(id => parts[id].meshes.forEach(m => m.material.visible = false));
+  applyState();
+}, undefined, () => {});   // si el modelo no carga, se queda el corazón hecho con código
+
 /* ---------- flujo de sangre ---------- */
 const flows = [];
 function flow(pts, col, n) {
@@ -733,20 +776,26 @@ BLBL.length = 0;
  .forEach(([id, o, side, y]) => BLBL.push({id, o, side, p:V(side * .98, y, 0)}));
 function setBodyFade(f) {
   body.visible = f > 0.01;
-  skin.visible = state.skin; bones.visible = state.bone;
+  skin.visible = state.skin && !HRA.ready; bones.visible = state.bone && !HRA.ready;
+  hraSkinG.visible = state.skin; hraBoneG.visible = state.bone; hraVesG.visible = state.ves;
   skinMat.uniforms.o.value = f;
-  boneMats.forEach(m => m.opacity = .6 * f);
-  organMats.forEach(m => { m.opacity = f; m.depthWrite = f > .9; });
+  const sk = state.skel && state.mode === 'body';
+  boneMats.forEach(m => { m.opacity = (sk ? 1 : .6) * f; m.depthWrite = sk; });
+  const of = f * (sk ? .14 : 1);
+  organMats.forEach(m => { m.opacity = of; m.depthWrite = of > .9; m.transparent = of < .99; });
 }
 function setMode(mode) {
+  state.skel = false;
   if (state.mode === mode && tr >= 1) return;
   state.mode = mode;
   camFrom = {p:camera.position.clone(), t:controls.target.clone()}; camTo = CAM[mode]; tr = 0; focus = null;
+  $('infoGo').style.display = 'none';
   controls.minDistance = mode === 'body' ? 1.2 : 1.6;
   applyState();
   if (mode === 'heart') show('corazon'); else if (mode === 'lungs') showLung('pulmon'); else if (DET[mode]) { detShow(DET[mode], 'intro'); if (DET[mode].onEnter) DET[mode].onEnter(); } else showBody('cuerpo');
 }
 function showBody(id) {
+  state.skel = false;
   const d = BINFO[id];
   $('infoName').textContent = d.n; $('infoTxt').textContent = d.x;
   const tag = $('infoTag'); tag.textContent = d.t; tag.className = 'tag ' + d.c;
@@ -755,11 +804,21 @@ function showBody(id) {
   document.querySelectorAll('#olist button').forEach(b => b.classList.toggle('on', b.dataset.id === id));
   $('infoGo').style.display = 'none';
 }
-$('olist').innerHTML = `<button class="big" data-id="heart">Corazón: ver en 3D detallado</button><button class="big" data-id="pulmones">Pulmones: ver en 3D detallado</button><button class="big" data-id="cerebro">Cerebro: ver en 3D detallado</button><button class="big" data-id="rinones">Riñones: ver en 3D detallado</button><button class="big" data-id="utero">Ginecología: útero, ovarios y embarazo</button>` + Object.keys(BINFO).filter(k => !['cuerpo','heart','pulmones','cerebro','rinones','utero'].includes(k)).map(k => `<button data-id="${k}">${esc(BINFO[k].n)}</button>`).join('');
-$('olist').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const go = {heart:'heart', pulmones:'lungs', cerebro:'brain', rinones:'kidneys', utero:'gyn'}[b.dataset.id]; if (go) setMode(go); else showBody(b.dataset.id); });
+$('olist').innerHTML = `<button class="big" data-id="heart">Corazón: ver en 3D detallado</button><button class="big" data-id="pulmones">Pulmones: ver en 3D detallado</button><button class="big" data-id="cerebro">Cerebro: ver en 3D detallado</button><button class="big" data-id="rinones">Riñones: ver en 3D detallado</button><button class="big" data-id="utero">Ginecología: útero, ovarios y embarazo</button><button class="big" data-id="esqueleto">Esqueleto: costillas, columna y pelvis</button><button class="big case" data-id="caso">Caso real: tumor con metástasis</button><button class="big case" data-id="caso2">Caso real: corazón y arterias con calcio</button><button class="big case" data-id="caso3">Caso real: vasos del cerebro y ataque cerebral</button>` + Object.keys(BINFO).filter(k => !['cuerpo','heart','pulmones','cerebro','rinones','utero'].includes(k)).map(k => `<button data-id="${k}">${esc(BINFO[k].n)}</button>`).join('');
+$('olist').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const go = {heart:'heart', pulmones:'lungs', cerebro:'brain', rinones:'kidneys', utero:'gyn', caso:'caso', caso2:'caso2', caso3:'caso3'}[b.dataset.id]; if (go) setMode(go); else if (b.dataset.id === 'esqueleto') showSkeleton(); else showBody(b.dataset.id); });
+function showSkeleton() {
+  state.skin = false; state.bone = true; state.skel = true; applyState();
+  $('infoName').textContent = 'El esqueleto'; const tag = $('infoTag'); tag.textContent = 'Huesos'; tag.className = 'tag';
+  $('infoTxt').textContent = 'Sostiene el cuerpo, protege los órganos y permite el movimiento junto con los músculos. Aquí ves las costillas y el esternón, que protegen el corazón y los pulmones; las clavículas y los omóplatos; la columna, que guarda la médula espinal; y la pelvis, que sostiene los órganos del vientre.';
+  $('facts').innerHTML = ['El adulto tiene 206 huesos', '12 pares de costillas protegen el tórax', 'La columna tiene 33 vértebras', 'Toca un hueso para ver su nombre', 'Usa el botón Piel para volver a ver la piel'].map(f => `<li>${esc(f)}</li>`).join('');
+  document.querySelectorAll('#olist button').forEach(b => b.classList.toggle('on', b.dataset.id === 'esqueleto'));
+  $('infoGo').style.display = 'none';
+}
 $('chipBrain').addEventListener('click', () => setMode('brain'));
 $('chipKid').addEventListener('click', () => setMode('kidneys'));
 $('chipGyn').addEventListener('click', () => setMode('gyn'));
+$('gCase').addEventListener('click', () => setMode('caso'));
+$('brCase').addEventListener('click', () => setMode('caso3'));
 $('chipLungs').addEventListener('click', () => setMode('lungs'));
 $('chipBody').addEventListener('click', () => setMode('body'));
 $('chipHeart').addEventListener('click', () => setMode('heart'));
@@ -1560,16 +1619,305 @@ d.fec = FEC; d.weeks = WEEKS;
 setL(.7);
 }
 
+/* ---------- cuerpo real: Atlas de Referencia Humano (HRA, NIH · CC BY 4.0) ---------- */
+const HRA = {ready:false, meshes:[], files:{}, n:0};
+const hraG = new THREE.Group(), hraSkinG = new THREE.Group(), hraBoneG = new THREE.Group(), hraVesG = new THREE.Group();
+hraG.add(hraSkinG, hraBoneG, hraVesG); hraG.scale.setScalar(2.58); hraG.position.set(0, -.3, .15); body.add(hraG);
+const HFILES = [
+  ['skin','Piel','skin'],['pelvis','Pelvis','bone'],['vertebrae','Columna vertebral','bone'],['spinal','Médula espinal','org'],
+  ['heart','Corazón','org','heart','heart'],['vessels','Vasos sanguíneos','ves'],['lung','Pulmones y vías respiratorias','org','lungs','pulmones'],
+  ['liver','Hígado','org',null,'higado'],['gallbladder','Vesícula biliar','org'],['pancreas','Páncreas','org',null,'pancreas'],['spleen','Bazo','org',null,'bazo'],
+  ['kidney_l','Riñón izquierdo','org','kidneys','rinones'],['kidney_r','Riñón derecho','org','kidneys','rinones'],['ureter_l','Vía urinaria izquierda','org','kidneys'],['ureter_r','Vía urinaria derecha','org','kidneys'],
+  ['bladder','Vejiga','org',null,'vejiga'],['small_int','Intestino delgado','org',null,'intestino_d'],['large_int','Intestino grueso','org',null,'intestino_g'],
+  ['uterus','Útero','org','gyn','utero'],['ovary_l','Ovario izquierdo','org','gyn'],['ovary_r','Ovario derecho','org','gyn'],['tube_l','Trompa de Falopio izquierda','org','gyn'],['tube_r','Trompa de Falopio derecha','org','gyn'],
+  ['vagina','Vagina','org','gyn'],['ligaments','Ligamentos del útero y los ovarios','org','gyn'],['thymus','Timo','org'],['brain','Cerebro','org','brain','cerebro']
+];
+const HDESC = {
+  skin:'El órgano más grande del cuerpo: protege, regula la temperatura y siente el tacto.',
+  pelvis:'Anillo de huesos que sostiene el tronco, protege los órganos de la pelvis y une la columna con las piernas. En la mujer es más ancha, para el parto.',
+  vertebrae:'Las vértebras protegen la médula espinal y sostienen el cuerpo. Se dividen en cervicales, torácicas y lumbares, más el sacro y el cóccix.',
+  spinal:'Conduce las señales entre el cerebro y el cuerpo, y controla reflejos sin pasar por el cerebro. Se divide en segmentos de los que salen los nervios.',
+  vessels:'Las arterias (rojo) llevan la sangre desde el corazón y las venas (azul) la devuelven. Juntas recorren unos 100.000 km.',
+  gallbladder:'Pequeña bolsa bajo el hígado que guarda la bilis y la libera al intestino cuando comemos grasas.',
+  skeleton:'Costillas, esternón, clavículas, omóplatos, columna, pelvis y cabeza de los fémures, reconstruidos de la tomografía de una persona real y ajustados a este cuerpo. Protegen los órganos y sostienen el tronco.',
+  thymus:'Glándula del sistema inmune donde maduran los linfocitos T. Es grande en la infancia y se va reduciendo en la adultez.',
+  ureter_l:'Cálices y pelvis renal recogen la orina del riñón, y el uréter la lleva a la vejiga.', ureter_r:'Cálices y pelvis renal recogen la orina del riñón, y el uréter la lleva a la vejiga.',
+  ovary_l:'Guarda los óvulos y produce estrógeno y progesterona.', ovary_r:'Guarda los óvulos y produce estrógeno y progesterona.',
+  tube_l:'Atrapa el óvulo con sus fimbrias; aquí suele ocurrir la fecundación.', tube_r:'Atrapa el óvulo con sus fimbrias; aquí suele ocurrir la fecundación.',
+  vagina:'Conducto muscular que une el cuello uterino con el exterior.', ligaments:'Sostienen el útero, las trompas y los ovarios en su lugar.'
+};
+// --- Nombres en español ---
+const ORD = {first:1,second:2,third:3,fourth:4,fifth:5,sixth:6,seventh:7,eigth:8,eighth:8,ninth:9,tenth:10,eleventh:11,twelfth:12};
+const ADJ = {anterior:'anterior',posterior:'posterior',apical:'apical',superior:'superior',inferior:'inferior',medial:'medial',lateral:'lateral',basal:'basal',lobar:'lobar',main:'principal',middle:'medio',anterolateral:'anterolateral',anteroinferior:'anteroinferior',anterosuperior:'anterosuperior',posteroinferior:'posteroinferior',posterosuperior:'posterosuperior',superomedial:'superomedial',inferomedial:'inferomedial'};
+const ES = {
+  skin:'Piel',coccyx:'Cóccix',sacrum:'Sacro',ilium_compact_bone:'Ilion (hueso compacto)',ilium_spongy_bone:'Ilion (hueso esponjoso)',ischium_compact_bone:'Isquion (hueso compacto)',ischium_spongy_bone:'Isquion (hueso esponjoso)',pubis_compact_bone:'Pubis (hueso compacto)',pubis_spongy_bone:'Pubis (hueso esponjoso)',
+  aortic_valve:'Válvula aórtica',interventricular_septum:'Tabique interventricular',cardiac_atrium:'Aurícula',ventricle:'Ventrículo',mitral_valve:'Válvula mitral',pulmonary_valve:'Válvula pulmonar',tricuspid_valve:'Válvula tricúspide',
+  papillary_muscle_of_heart_ant:'Músculo papilar anterior',papillary_muscle_of_heart_antlat:'Músculo papilar anterolateral',papillary_muscle_of_heart_med:'Músculo papilar medial',papillary_muscle_of_heart_pos:'Músculo papilar posterior',papillary_muscle_of_heart_posmed:'Músculo papilar posteromedial',
+  arytenoid_cartilage:'Cartílago aritenoides',corniculate_cartilage:'Cartílago corniculado',cricoid_cartilage:'Cartílago cricoides',epiglotic_cartilage:'Epiglotis',thyroid_cartilage:'Cartílago tiroides (nuez)',tracheal_cartilage:'Anillos de la tráquea',bronchial_cartilage:'Cartílago bronquial',
+  trachea:'Tráquea',carina:'Carina (división de la tráquea)',hilum:'Hilio pulmonar',hilum_upper:'Hilio pulmonar (parte superior)',hilum_middle:'Hilio pulmonar (parte media)',hilum_lower:'Hilio pulmonar (parte inferior)',lungs_left_main_bronchus:'Bronquio principal',main_lobar_bronchus:'Bronquio principal',
+  bare_area_of_liver:'Área desnuda del hígado',capsule_of_the_liver:'Cápsula del hígado',caudate_lobe:'Lóbulo caudado',quadrate_lobe:'Lóbulo cuadrado',colic_impression_of_liver:'Impresión del colon',coronary_ligament_of_liver:'Ligamento coronario',diaphragmatic_surface_of_liver:'Cara diafragmática del hígado',duodenal_impression_of_liver:'Impresión del duodeno',esophageal_impression_of_liver:'Impresión del esófago',falciform_ligament:'Ligamento falciforme',gastric_impression_of_liver:'Impresión del estómago',hepataduodenal_ligament:'Ligamento hepatoduodenal',ligamentum_venosum:'Ligamento venoso',porta_hepatis:'Hilio hepático (porta hepatis)',renal_impression_of_liver:'Impresión del riñón',round_ligament_of_liver:'Ligamento redondo del hígado',suprarenal_impression_of_liver:'Impresión suprarrenal',triangular_ligament_of_liver:'Ligamento triangular',superomedial_segment1:'Segmento superomedial',
+  gallbladder:'Vesícula biliar',body_of_pancreas:'Cuerpo del páncreas',head_of_pancreas:'Cabeza del páncreas',neck_of_pancreas:'Cuello del páncreas',tail_of_pancreas:'Cola del páncreas',uncinate_process:'Proceso unciforme del páncreas',
+  colic_surface_of_spleen:'Cara cólica del bazo',diaphragmatic_surface_of_spleen:'Cara diafragmática del bazo',gastric_surface_of_spleen:'Cara gástrica del bazo',hilum_of_spleen:'Hilio del bazo',renal_surface_of_spleen:'Cara renal del bazo',
+  hilum_of_kidney:'Hilio renal',kidney_capsule:'Cápsula renal',outer_cortex_of_kidney:'Corteza renal',renal_column:'Columnas renales',renal_pyramid:'Pirámide renal',major_calyx:'Cáliz mayor',minor_calyx:'Cáliz menor',renal_papilla:'Papila renal',renal_pelvis:'Pelvis renal',ureter:'Uréter',
+  fundus_of_urinary_bladder_dome:'Cúpula de la vejiga',trigone_of_urinary_bladder:'Trígono de la vejiga',ureteral_orifice:'Orificio del uréter',urinary_bladder_neck_smooth_muscle:'Cuello de la vejiga',
+  duodenal_ampulla:'Ampolla duodenal',duodenum_ascending:'Duodeno (porción ascendente)',duodenum_descending:'Duodeno (porción descendente)',duodenum_horizontal:'Duodeno (porción horizontal)',ileum_terminal:'Íleon terminal',jejenum:'Yeyuno e íleon',sphincter_of_heptopancreatic_ampulla:'Esfínter de Oddi',
+  ascending_colon:'Colon ascendente',caecum:'Ciego',descending_colon:'Colon descendente',hepatic_flexure_of_colon:'Ángulo hepático del colon',ileocecal_valve:'Válvula ileocecal',rectum:'Recto',sigmoid_colon:'Colon sigmoide',splenic_flexure_of_colon:'Ángulo esplénico del colon',transverse_colon:'Colon transverso',vermiform_appendix:'Apéndice',
+  abdominal_ostium_of_uterine_tube:'Orificio uterino de la trompa',anterior_wall_of_uterus:'Pared anterior del útero',body_of_uterus:'Cuerpo del útero',cornua:'Cuernos del útero',external_cervical_os:'Orificio cervical externo',fundus_of_uterus:'Fondo del útero',internal_cervical_os:'Orificio cervical interno',lower_uterine_segment:'Segmento uterino inferior',posterior_wall_of_uterus:'Pared posterior del útero',
+  ovary:'Ovario',ampulla_of_uterine_tube:'Ampolla de la trompa',fibria_of_uterine_tube:'Fimbrias de la trompa',isthmus_of_fallopian_tube:'Istmo de la trompa',uterine_tube_infundibulum:'Infundíbulo de la trompa',
+  cervicovaginal_junction:'Unión del cuello uterino y la vagina',cardinal_ligament_of_uterus:'Ligamento cardinal',round_ligament_of_uterus:'Ligamento redondo del útero',uterosacral_ligament:'Ligamento uterosacro',mesosalpinx:'Mesosálpinx',mesovarium:'Mesoovario',ovarian_ligament:'Ligamento ovárico',suspensory_ligament_of_ovary:'Ligamento suspensorio del ovario',uterovesical_pouch:'Fondo de saco vesicouterino',
+  thymus_lobe:'Lóbulo del timo',
+  anterior_cardiac_vein:'Vena cardíaca anterior',anterior_descending_artery:'Arteria descendente anterior',anterior_segmental_right_hepatic_artery:'Arteria hepática derecha, rama anterior',aortic_arch:'Arco aórtico',ascending_aorta:'Aorta ascendente',brachiocephalic_artery:'Tronco braquiocefálico',branch_of_portal_vein:'Rama de la vena porta',celiac_trunk:'Tronco celíaco',central_retinal_artery:'Arteria central de la retina',central_retinal_vein:'Vena central de la retina',circumflex_artery:'Arteria circunfleja',colic_artery:'Arteria cólica',colic_vein:'Vena cólica',common_carotid_artery:'Arteria carótida común',common_hepatic_artery:'Arteria hepática común',common_iliac_vein:'Vena ilíaca común',coronary_artery:'Arteria coronaria',coronary_sinus:'Seno coronario',cystic_artery:'Arteria cística',cystic_vein:'Vena cística',descending_aorta:'Aorta descendente',diagonal_branch_of_left_anterior_descending_artery:'Rama diagonal de la descendente anterior',great_cardiac_vein:'Vena cardíaca mayor',hepatic_artery:'Arteria hepática',hepatic_portal_vein:'Vena porta',hepatic_vein:'Vena hepática',ileocolic_artery:'Arteria ileocólica',ileocolic_vein:'Vena ileocólica',inferior_mesenteric_artery:'Arteria mesentérica inferior',inferior_mesenteric_vein:'Vena mesentérica inferior',inferior_ophthalmic_vein:'Vena oftálmica inferior',inferior_pancreaticoduodenal_vein:'Vena pancreaticoduodenal inferior',inferior_rectal_vein:'Vena rectal inferior',inferior_vena_cava:'Vena cava inferior',internal_iliac_vein:'Vena ilíaca interna',internal_pudendal_vein:'Vena pudenda interna',marginal_artery:'Arteria marginal',marginal_artery_of_Drummond:'Arteria marginal de Drummond',marginal_branch:'Rama marginal',marginal_vein:'Vena marginal',median_sacral_vein:'Vena sacra media',middle_cardiac_vein:'Vena cardíaca media',middle_colic_artery:'Arteria cólica media',middle_colic_vein:'Vena cólica media',middle_hepatic_artery_branch_of_left_hepatic_artery:'Arteria hepática media',middle_hepatic_vein:'Vena hepática media',middle_rectal_vein:'Vena rectal media',oblique_vein_of_left_atrium:'Vena oblicua de la aurícula izquierda',ophthalmic_vein:'Vena oftálmica',opthalmic_artery:'Arteria oftálmica',posterior_descending_branch_of_circumflex_branch_of_left_coronary_artery:'Rama descendente posterior',posterior_left_ventricular_branch:'Rama ventricular posterior izquierda',posterior_segmental_right_hepatic_artery:'Arteria hepática derecha, rama posterior',posterior_vein_of_left_ventricle:'Vena posterior del ventrículo izquierdo',proper_hepatic_artery:'Arteria hepática propia',pulmonary_artery:'Arteria pulmonar',pulmonary_trunk:'Tronco pulmonar',pulmonary_vein_L_inf:'Vena pulmonar inferior izquierda',pulmonary_vein_L_sup:'Vena pulmonar superior izquierda',pulmonary_vein_R_inf:'Vena pulmonar inferior derecha',pulmonary_vein_R_sup:'Vena pulmonar superior derecha',renal_artery:'Arteria renal',renal_vein:'Vena renal',sigmoid_artery:'Arteria sigmoidea',sigmoid_vein:'Vena sigmoidea',small_cardiac_vein:'Vena cardíaca menor',splenic_artery:'Arteria esplénica',splenic_vein:'Vena esplénica',subclavian_artery:'Arteria subclavia',superior_mesenteric_artery:'Arteria mesentérica superior',superior_mesenteric_vein:'Vena mesentérica superior',superior_ophthalmic_vein:'Vena oftálmica superior',superior_rectal_artery:'Arteria rectal superior',superior_rectal_vein:'Vena rectal superior',superior_vena_cava:'Vena cava superior',uterine_artery:'Arteria uterina',uterine_vein:'Vena uterina'
+};
+const BRAIN = [[/caudate/,'Núcleo caudado'],[/putamen/,'Putamen'],[/globus_pallidus/,'Globo pálido'],[/accumbens/,'Núcleo accumbens'],[/claustrum/,'Claustro'],[/amygd|central_nuclear|lateral_nucleus|basolateral|basomedial|cortical_nucleus|medial_nucleus/,'Amígdala'],[/hippocamp/,'Hipocampo'],[/thalam|geniculate|pulvinar|ventral_posterior|midline_nuclear|reuniens/,'Tálamo'],[/HTH|hypothalamus|mammillothalamic/,'Hipotálamo'],[/subthalamic|zona_incerta/,'Subtálamo'],[/substantia_nigra/,'Sustancia negra'],[/red_nucleus/,'Núcleo rojo'],[/pineal/,'Glándula pineal'],[/habenular/,'Habénula'],[/colliculus|pretectal|midbrain|cerebral_peduncle|cerebral_aqueduct/,'Mesencéfalo'],[/pons|pontine/,'Puente (protuberancia)'],[/medulla_oblongata|inferior_olive/,'Bulbo raquídeo'],[/cerebell|vermis/,'Cerebelo'],[/ventricle/,'Ventrículo cerebral'],[/corpus_callosum/,'Cuerpo calloso'],[/fornix/,'Fórnix'],[/anterior_commissure/,'Comisura anterior'],[/optic_chiasm/,'Quiasma óptico'],[/optic_tract|optic_radiation/,'Vía óptica'],[/olfactory|piriform/,'Vía olfatoria'],[/precentral/,'Circunvolución precentral (motora)'],[/postcentral/,'Circunvolución poscentral (sensitiva)'],[/insul/,'Ínsula'],[/cingulate|paracingulate/,'Circunvolución del cíngulo'],[/frontal|orbital|gyrus_rectus|frontomarginal|subcallosal|rostral_gyrus|paracentral/,'Lóbulo frontal'],[/temporal|Heschl|planum/,'Lóbulo temporal'],[/parietal|supramarginal|angular|precuneus/,'Lóbulo parietal'],[/occipital|cuneus|lingual|fusiform/,'Lóbulo occipital'],[/parahippocampal|perirhinal|gyrus_ambiens|isthmus/,'Corteza parahipocampal'],[/septal|basal_forebrain|stria_terminalis/,'Prosencéfalo basal'],[/white_matter/,'Sustancia blanca'],[/deep_nuclei/,'Núcleos del cerebelo']];
+function hraName(raw, file) {
+  let s = raw.replace(/^(VH_F_|Allen_|SBU_F_|lungs_)/, ''), side = '';
+  if (/^left_/.test(s) || /_L(_[a-k])?$/.test(s) || /_L$/.test(s)) side = 'izquierdo'; if (/^right_/.test(s) || /_R(_[a-k])?$/.test(s)) side = 'derecho';
+  if (/pulmonary_vein_/.test(s)) side = '';
+  const en = s.replace(/_/g, ' ');
+  let b = s.replace(/_(L|R)(_[a-k])?$/, '').replace(/_[a-k]$/, '').replace(/^(left|right)_/, '').replace(/_(L|R)$/, '');
+  let es;
+  if (file === 'brain') { const f = BRAIN.find(([r]) => r.test(b)); es = f ? f[1] : 'Estructura del cerebro'; }
+  else if (/^(cervical|thoracic|lumbar)_vertebra_(\d+)/.test(b)) { const [, t, n] = b.match(/^(cervical|thoracic|lumbar)_vertebra_(\d+)/); es = `Vértebra ${{cervical:'cervical C', thoracic:'torácica T', lumbar:'lumbar L'}[t]}${n}`; }
+  else if (/^C(\d)_segment/.test(b)) es = `Médula espinal, segmento cervical C${b[1]}`;
+  else if (/spinal_cord_segment/.test(b)) { const [, o, t] = b.match(/^(\w+?)_(thoracic|lumbar|sacral)/); es = `Médula espinal, segmento ${{thoracic:'torácico T', lumbar:'lumbar L', sacral:'sacro S'}[t]}${ORD[o] || ''}`; }
+  else if (ES[b]) es = ES[b];
+  else if (/bronchopulmonary_segm|bronchus|bronchi$/.test(b)) { const seg = /segm/.test(b), w = b.replace(/_?bronchopulmonary_segm\w*|_?bronch(us|i)$/, '').split('_').filter(Boolean);
+    const lin = w.includes('lingula'); const adj = w.filter(x => x !== 'lingula').map(x => ADJ[x] || x).reverse().join(' ');
+    es = (seg ? 'Segmento pulmonar' : 'Bronquio') + (adj ? ' ' + adj : '') + (lin ? ' de la língula' : ''); }
+  else if (/_segment$/.test(b)) es = 'Segmento ' + b.replace(/_segment$/, '').split('_').map(x => ADJ[x] || x).join(' ') + ' del hígado';
+  else es = en.charAt(0).toUpperCase() + en.slice(1);
+  if (side && file !== 'brain') es += side === 'izquierdo' ? ' · lado izquierdo' : ' · lado derecho';
+  if (file === 'brain' && side) es += side === 'izquierdo' ? ' · hemisferio izquierdo' : ' · hemisferio derecho';
+  return {es, en};
+}
+// Pasa de enteros cuantizados a números normales (three r128 no los convierte al calcular)
+function dequant(g) {
+  for (const k in g.attributes) { const a = g.attributes[k]; if (!a.normalized || a.array instanceof Float32Array) continue;
+    const m = a.array instanceof Int8Array ? 127 : a.array instanceof Uint8Array ? 255 : a.array instanceof Int16Array ? 32767 : 65535, n = a.count, w = a.itemSize, f = new Float32Array(n * w);
+    const get = [a.getX, a.getY, a.getZ, a.getW];   // vale también para atributos intercalados
+    for (let i = 0; i < n; i++) for (let j = 0; j < w; j++) f[i * w + j] = Math.max(get[j].call(a, i) / m, -1);
+    g.setAttribute(k, new THREE.BufferAttribute(f, w)); }
+  g.computeVertexNormals(); g.computeBoundingSphere(); g.computeBoundingBox();
+}
+const isVein = n => /vein|vena|sinus/.test(n);
+function loadHRA() {
+  if (!THREE.GLTFLoader) return;
+  const ld = new THREE.GLTFLoader();
+  HFILES.forEach(([key, label, kind, mode, binfo]) => ld.load(`models/hra/${key}.glb`, g => {
+    const root = g.scene; root.userData.key = key;
+    root.traverse(o => { if (!o.isMesh) return; dequant(o.geometry);
+      const raw = (o.name || o.parent?.name || ''), c = o.material.color ? o.material.color.clone() : new THREE.Color(.8, .5, .5);
+      if (kind === 'skin') { o.material = skinMat; o.userData.skip = 1; return; }
+      let m;
+      if (kind === 'bone') { m = mat(0xeadfc8, {roughness:.6, clearcoat:.25, transparent:true}); boneMats.push(m); }
+      else if (kind === 'ves') m = mat(isVein(raw) ? 0x2a3c9e : 0xa3121e, {clearcoat:.85, transparent:true});
+      else { if (key === 'liver') c.multiplyScalar(2.2); m = mat(0xffffff, {color:c, clearcoat:.7, clearcoatRoughness:.25, roughness:.45, transparent:true, sheen:new THREE.Color(0x2a2232)}); }
+      if (kind !== 'bone') organMats.push(m);
+      o.material = m; o.userData.hra = {key, label, mode, binfo, ...hraName(raw, key)}; HRA.meshes.push(o); });
+    (kind === 'skin' ? hraSkinG : kind === 'bone' ? hraBoneG : kind === 'ves' ? hraVesG : hraG).add(root);
+    HRA.files[key] = root; HRA.n++;
+    $('hraLoad').textContent = `Cargando el cuerpo real: ${HRA.n} de ${HFILES.length}`;
+    if (HRA.n === HFILES.length) hraReady();
+  }, undefined, () => { HRA.n++; if (HRA.n === HFILES.length) hraReady(); }));
+}
+function hraReady() {
+  if (!HRA.files.heart || !HRA.files.skin) { $('hraLoad').hidden = true; return; }   // sin el atlas, queda el cuerpo hecho con código
+  HRA.ready = true; $('hraLoad').hidden = true;
+  loadSkeleton();
+  body.updateMatrixWorld(true);
+  const cen = k => { const b = new THREE.Box3().setFromObject(HRA.files[k]); return world.worldToLocal(b.getCenter(V(0, 0, 0))); };
+  HP.copy(cen('heart')); LP.copy(cen('lung'));
+  if (DET.brain) DET.brain.pos.copy(cen('brain')); if (DET.kidneys) DET.kidneys.pos.copy(cen('kidney_l')); if (DET.gyn) DET.gyn.pos.copy(cen('uterus'));
+  const L = {cerebro:'brain', pulmones:'lung', heart:'heart', higado:'liver', bazo:'spleen', rinones:'kidney_l', pancreas:'pancreas', intestino_g:'large_int', intestino_d:'small_int', vejiga:'bladder', utero:'uterus'};
+  BLBL.forEach(l => { if (L[l.id] && HRA.files[L[l.id]]) { const c = cen(L[l.id]); l.o.copy(c); } });
+  bodyPick.forEach(o => { if (!['estomago'].includes(o.userData.id) && o.userData.id !== 'heart') o.visible = false; });
+  body.children.forEach(c => { if (c.material === vesA || c.material === vesV) c.visible = false; });
+  applyState();
+}
+
+// Esqueleto del tronco (tomografía real NIH 3D CM0114), ajustado al cuerpo usando los pulmones como referencia
+function loadSkeleton() {
+  new THREE.GLTFLoader().load('models/casos/cm0114.glb', g => {
+    const mm = {};
+    g.scene.traverse(o => { if (o.isMesh) { dequant(o.geometry); mm[(o.name + (o.parent?.name || ''))] = o; } });
+    const find = k => Object.entries(mm).find(([n]) => n.includes(k))?.[1];
+    const bone = find('Bone'), lung = find('Lung'); if (!bone || !lung || !HRA.files.lung) return;
+    g.scene.updateMatrixWorld(true);
+    const cb = new THREE.Box3().setFromObject(lung);
+    hraG.updateMatrixWorld(true);
+    const hb = new THREE.Box3(); HRA.files.lung.traverse(o => { if (o.isMesh && /segment/.test(o.userData.hra?.en || '')) hb.expandByObject(o); });
+    const inv = new THREE.Matrix4().copy(hraG.matrixWorld).invert(); hb.applyMatrix4(inv);
+    const cs = cb.getSize(V(0, 0, 0)), hs = hb.getSize(V(0, 0, 0)), sx = hs.x / cs.x, sz = -hs.z / cs.z, sy = sx;   // z negativo: la tomografía trae la espalda hacia +z
+    const skel = new THREE.Group(); skel.add(bone);
+    bone.geometry.applyMatrix4(bone.matrixWorld); bone.position.set(0, 0, 0); bone.rotation.set(0, 0, 0); bone.scale.set(1, 1, 1);
+    skel.scale.set(sx, sy, sz);
+    const cc = cb.getCenter(V(0, 0, 0)), hc = hb.getCenter(V(0, 0, 0));
+    skel.position.set(hc.x - cc.x * sx, hb.min.y - cb.min.y * sy, hc.z - cc.z * sz);
+    const m = mat(0xeadfc8, {roughness:.55, clearcoat:.3, transparent:true, side:THREE.DoubleSide}); boneMats.push(m);
+    bone.material = m; bone.userData.hra = {key:'skeleton', label:'Esqueleto', es:'Huesos del tronco', en:'thoracic and pelvic skeleton (CT)', mode:null};
+    HRA.meshes.push(bone);
+    if (HRA.files.pelvis) HRA.files.pelvis.visible = false;
+    HRA.files.vertebrae?.traverse(o => { if (o.isMesh && !/cervical/.test(o.name)) o.visible = false; });
+    hraBoneG.add(skel); HRA.skel = skel;
+  });
+}
+function showHRA(o) {
+  const h = o.userData.hra, base = h.binfo && BINFO[h.binfo];
+  $('infoName').textContent = h.es;
+  const tag = $('infoTag'); tag.textContent = h.label; tag.className = 'tag';
+  $('infoTxt').textContent = HDESC[h.key] || (base ? base.x.replace(/ Tóca(lo|los) para verlos? en detalle\.?/, '') : '');
+  $('facts').innerHTML = [`Parte de: ${h.label}`, `Nombre anatómico en inglés: ${h.en}`].map(f => `<li>${esc(f)}</li>`).join('');
+  HRA.meshes.forEach(m => m.material.emissive && m.material.emissive.setHex(0));
+  if (o.material.emissive) o.material.emissive.setHex(0x5a2a1a);
+  const go = $('infoGo');
+  if (h.mode) { go.style.display = 'block'; go.textContent = `Ver ${h.mode === 'gyn' ? 'el módulo de ginecología' : 'en detalle: ' + {heart:'corazón', lungs:'pulmones', brain:'cerebro', kidneys:'riñones'}[h.mode]}`; go.onclick = () => setMode(h.mode); }
+  else go.style.display = 'none';
+}
+loadHRA();
+
+/* ---------- caso clínico real: tumor de células germinales con metástasis (NIH 3D) ---------- */
+{
+const d = makeDet('caso', {pos:V(0, .2, 0), scale:.3, bodyIds:[], stepsEl:'cSteps'});
+CAM.caso = {p:V(.4, .5, 6.8), t:V(0, -.1, 0)};
+const NAMES = {arteries:['arterias','Arterias'], bone:['huesos','Huesos'], 'colleciton right':['col_d','Colección · lado derecho'], 'collection left':['col_i','Colección · lado izquierdo'], liver:['higado','Hígado'], lkidney:['rinon_i','Riñón izquierdo'], lungs:['pulmones','Pulmones'], rkidney:['rinon_d','Riñón derecho'], skin:['piel','Piel'], spleen:['bazo','Bazo'], tumor:['tumor','Tumor y metástasis'], veins:['venas','Venas']};
+d.info = {
+  intro:{n:'Caso real: tumor de células germinales con metástasis', t:'Caso clínico', c:'v', x:'Modelo 3D reconstruido a partir de la tomografía de un paciente real, anonimizado y publicado en NIH 3D. En verde se ven el tumor y sus metástasis, junto a los órganos que los rodean.', f:['Usa la lista para mostrar u ocultar cada estructura', 'Toca el tumor o cualquier órgano para saber más', 'Fuente: NIH 3D, caso PSC0042']},
+  tumor:{n:'Tumor y metástasis', t:'Oncología', c:'v', x:'Los tumores de células germinales nacen de las células que dan origen a los óvulos o a los espermatozoides. Pueden aparecer en los ovarios o los testículos, o fuera de ellos, en la línea media del cuerpo, como el abdomen o el tórax. Cuando se extienden, suelen ir a los ganglios del abdomen, a los pulmones y al hígado.', f:['Se vigilan con marcadores en sangre como AFP, beta-hCG y LDH', 'Muchos responden muy bien a la quimioterapia, incluso cuando ya hay metástasis', 'Metástasis: células del tumor que viajan y crecen en otro lugar del cuerpo']},
+  col_d:{n:'Colección · lado derecho', t:'Hallazgo', x:'Así está marcada en el modelo original. En tomografía, una colección suele ser una acumulación de líquido.', f:[]},
+  col_i:{n:'Colección · lado izquierdo', t:'Hallazgo', x:'Así está marcada en el modelo original. En tomografía, una colección suele ser una acumulación de líquido.', f:[]},
+  arterias:{n:'Arterias', t:'Vasos', c:'o2', x:'Llevan la sangre desde el corazón. En los casos de cáncer se estudian para ver si el tumor las rodea o las desplaza.', f:[]},
+  venas:{n:'Venas', t:'Vasos', c:'co2', x:'Devuelven la sangre al corazón.', f:[]},
+  huesos:{n:'Huesos', t:'Esqueleto', x:'Costillas, columna y pelvis del paciente, reconstruidas desde la tomografía.', f:[]},
+  higado:{n:'Hígado', t:'Órgano', x:BINFO.higado.x, f:['Es uno de los lugares frecuentes de metástasis']},
+  pulmones:{n:'Pulmones', t:'Órgano', x:'Llevan el oxígeno a la sangre.', f:['Los pulmones son uno de los sitios más comunes de metástasis de estos tumores']},
+  rinon_i:{n:'Riñón izquierdo', t:'Órgano', x:'Filtra la sangre y produce la orina.', f:[]}, rinon_d:{n:'Riñón derecho', t:'Órgano', x:'Filtra la sangre y produce la orina.', f:[]},
+  bazo:{n:'Bazo', t:'Órgano', x:BINFO.bazo.x, f:[]}, piel:{n:'Piel', t:'Órgano', x:'El contorno del cuerpo del paciente.', f:[]}
+};
+d.labels = []; d.walls = [];
+const caseG = new THREE.Group(); d.g.add(caseG);
+const cSkin = skinMat.clone(); cSkin.uniforms = {c:{value:new THREE.Color(0xffc4ae)}, o:{value:1}};
+const vis = {};
+if (THREE.GLTFLoader) new THREE.GLTFLoader().load('models/casos/germinal.glb', g => {
+  const r = g.scene, s = .0089; r.scale.setScalar(s); r.position.set(0, 342 * s, -30 * s); caseG.add(r);
+  r.traverse(o => { if (!o.isMesh) return; dequant(o.geometry);
+    const key = Object.keys(NAMES).find(k => o.name.toLowerCase().includes(k)); if (!key) return;
+    const [id] = NAMES[key], c = o.material.color.clone();
+    if (id === 'piel') o.material = cSkin;
+    const COL = {higado:0x7a2a22, rinon_i:0x93403a, rinon_d:0x93403a, bazo:0x6a2040, pulmones:0xd89a9a, huesos:0xeadfc8, arterias:0xb3141f, venas:0x2c3a9a};
+    if (COL[id]) c.setHex(COL[id]); else c.multiplyScalar(id === 'tumor' ? 1 : 1.3);
+    if (id !== 'piel') o.material = mat(0xffffff, {color:c, clearcoat:.7, roughness:.45, transparent:true, opacity:id === 'higado' ? .55 : 1, depthWrite:id !== 'higado', emissive:id === 'tumor' ? 0x0a4a0a : 0});
+    if (id === 'tumor') o.userData.glow = 1;
+    vis[id] = vis[id] || []; vis[id].push(o); d.reg(id, o);
+  });
+  r.updateMatrixWorld(true);
+  for (const id in d.parts) { const b = new THREE.Box3(); d.parts[id].meshes.forEach(m => b.expandByObject(m)); const c = d.g.worldToLocal(b.getCenter(V(0, 0, 0)));
+    d.parts[id].anchor = c.add(V(c.x >= 0 ? .9 : -.9, 0, .4)); }
+  d.labels = ['tumor', 'higado', 'pulmones', 'rinon_i', 'rinon_d', 'bazo', 'col_d', 'col_i'].filter(i => d.parts[i]);
+  $('cSteps').innerHTML = Object.values(NAMES).filter(([id]) => vis[id]).map(([id, n]) => `<button aria-pressed="true" data-id="${id}"><span class="dot"></span>${esc(n)}</button>`).join('');
+  applyState();
+});
+$('cSteps').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true';
+  b.setAttribute('aria-pressed', on); (vis[b.dataset.id] || []).forEach(m => m.visible = on); if (on) detShow(d, b.dataset.id, true); });
+let tt = 0;
+d.animate = dt => { tt += dt; (vis.tumor || []).forEach(m => m.material.emissive.setRGB(0, .12 + .1 * Math.sin(tt * 3), 0)); };
+}
+
+/* ---------- caso clínico real 2: corazón y arterias con calcio (NIH 3D CM0114) ---------- */
+{
+const d = makeDet('caso2', {pos:V(0, .35, 0), scale:.3, bodyIds:[], stepsEl:'c2Steps'});
+CAM.caso2 = {p:V(.4, .5, 6.8), t:V(0, -.1, 0)};
+const NAMES = {bone:['huesos','Huesos'], bp:['sangre','Sangre en corazón y aorta'], calcium:['calcio','Calcio en las arterias'], lung:['pulmones','Pulmones'], myo:['miocardio','Músculo del corazón'], coronaries:['coronarias','Arterias coronarias']};
+d.info = {
+  intro:{n:'Caso real: corazón y arterias con calcio', t:'Caso clínico', c:'v', x:'Modelo reconstruido a partir de la tomografía de una persona real, publicado en NIH 3D. Muestra el esqueleto del tronco, los pulmones, el músculo del corazón, la sangre dentro del corazón y la aorta, las arterias coronarias y, en blanco brillante, depósitos de calcio en las arterias.', f:['Toca cada estructura para saber más', 'Usa la lista para mostrar u ocultar estructuras', 'Fuente: NIH 3D, modelo CM0114']},
+  calcio:{n:'Calcio en las arterias', t:'Hallazgo', c:'v', x:'Son placas endurecidas en la pared de las arterias. Se asocian a la aterosclerosis, que estrecha las arterias y aumenta el riesgo de infarto y de otras enfermedades de los vasos.', f:['En una tomografía de corazón, el calcio de las coronarias se mide con el llamado puntaje de calcio', 'Fumar, la presión alta, el colesterol alto y la diabetes aumentan el riesgo']},
+  sangre:{n:'Sangre en corazón y aorta', t:'Vasos', c:'o2', x:'Así se ve en una tomografía con contraste: la sangre dentro de las cavidades del corazón y de la aorta, que baja por el abdomen y se divide en las arterias ilíacas hacia las piernas.', f:[]},
+  miocardio:{n:'Músculo del corazón (miocardio)', t:'Corazón', x:'La pared muscular del corazón, que se contrae para bombear la sangre.', f:[]},
+  coronarias:{n:'Arterias coronarias', t:'Vasos', c:'o2', x:INFO.coronarias.x, f:['El calcio en estas arterias es una señal de aterosclerosis']},
+  pulmones:{n:'Pulmones', t:'Órgano', x:'Llevan el oxígeno a la sangre.', f:[]},
+  huesos:{n:'Huesos del tronco', t:'Esqueleto', x:'Costillas, esternón, clavículas, omóplatos, columna, pelvis y cabeza de los fémures.', f:[]}
+};
+d.labels = []; d.walls = [];
+const caseG = new THREE.Group(); d.g.add(caseG);
+const cSkin = skinMat.clone(); cSkin.uniforms = {c:{value:new THREE.Color(0xffc4ae)}, o:{value:1}};
+const vis = {};
+if (THREE.GLTFLoader) new THREE.GLTFLoader().load('models/casos/cm0114.glb', g => {
+  const r = g.scene, s = .0066; r.scale.set(s, s, -s); r.position.set(-32 * s, 282 * s, -5 * s); caseG.add(r);   // espejo en z: frente hacia la cámara
+  r.traverse(o => { if (!o.isMesh) return; dequant(o.geometry);
+    const key = Object.keys(NAMES).find(k => (o.name + (o.parent?.name || '')).toLowerCase().includes(k)); if (!key) return;
+    const [id] = NAMES[key], c = o.material.color.clone();
+    if (id === 'piel') o.material = cSkin;
+    const COL = {huesos:0xeadfc8, sangre:0xb3141f, calcio:0xffffff, pulmones:0xd89a9a, miocardio:0x8a2028, coronarias:0xff4050};
+    if (COL[id]) c.setHex(COL[id]); else c.multiplyScalar(id === 'tumor' ? 1 : 1.3);
+    if (id !== 'piel') o.material = mat(0xffffff, {color:c, clearcoat:.7, roughness:.45, transparent:true, side:THREE.DoubleSide, opacity:id === 'pulmones' ? .35 : 1, depthWrite:id !== 'pulmones', emissive:id === 'calcio' ? 0x555555 : 0});
+    if (id === 'tumor') o.userData.glow = 1;
+    vis[id] = vis[id] || []; vis[id].push(o); d.reg(id, o);
+  });
+  r.updateMatrixWorld(true);
+  for (const id in d.parts) { const b = new THREE.Box3(); d.parts[id].meshes.forEach(m => b.expandByObject(m)); const c = d.g.worldToLocal(b.getCenter(V(0, 0, 0)));
+    d.parts[id].anchor = c.add(V(c.x >= 0 ? .9 : -.9, 0, .4)); }
+  d.labels = ['calcio', 'coronarias', 'miocardio', 'sangre', 'pulmones'].filter(i => d.parts[i]);
+  $('c2Steps').innerHTML = Object.values(NAMES).filter(([id]) => vis[id]).map(([id, n]) => `<button aria-pressed="true" data-id="${id}"><span class="dot"></span>${esc(n)}</button>`).join('');
+  applyState();
+});
+$('c2Steps').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true';
+  b.setAttribute('aria-pressed', on); (vis[b.dataset.id] || []).forEach(m => m.visible = on); if (on) detShow(d, b.dataset.id, true); });
+let tt = 0;
+d.animate = dt => { tt += dt; const k = .25 + .2 * Math.sin(tt * 3); (vis.calcio || []).forEach(m => m.material.emissive.setRGB(k, k, k)); };
+}
+
+/* ---------- caso clínico real 3: vasos del cerebro de un estudio por ataque cerebral (NIH 3D) ---------- */
+{
+const d = makeDet('caso3', {pos:V(0, .3, 0), scale:.3, bodyIds:[], stepsEl:'c3Steps'});
+CAM.caso3 = {p:V(3.2, .7, 5.6), t:V(0, -.05, 0)};
+d.info = {
+  intro:{n:'Caso real: vasos del cerebro', t:'Caso clínico', c:'v', x:'Modelo reconstruido a partir de la angiografía de una persona real estudiada por un ataque cerebral, publicado en NIH 3D. Muestra la red de arterias y venas que rodea y recorre el cerebro.', f:['Gira el modelo para verlo desde abajo: ahí está el polígono de Willis', 'Sigue los pasos para entender cómo ocurre un ataque cerebral', 'Fuente: NIH 3D, modelo de vasos de un caso de ataque cerebral']},
+  vasos:{n:'Vasos del cerebro', t:'Vasos', c:'o2', x:'El cerebro pesa apenas un 2% del cuerpo pero recibe cerca del 15% de la sangre que bombea el corazón. Sin sangre, sus células empiezan a dañarse en pocos minutos.', f:[]},
+  entrada:{n:'Las arterias que llegan', t:'Arterias', c:'o2', x:'', f:['Las carótidas suben por delante del cuello', 'Las vertebrales suben por la columna y se unen en la arteria basilar']},
+  willis:{n:'El polígono de Willis', t:'Arterias', c:'o2', x:'', f:['Si una arteria se tapa, las otras pueden compensar en parte gracias a este anillo']},
+  ramas:{n:'Las ramas del cerebro', t:'Arterias', c:'o2', x:'', f:['Cerebral anterior: parte media y frontal', 'Cerebral media: la más grande; lados del cerebro, movimiento y lenguaje', 'Cerebral posterior: parte de atrás y visión']},
+  venas:{n:'El regreso por las venas', t:'Venas', c:'co2', x:'', f:['El seno sagital superior corre por la línea media de arriba', 'Los senos transversos y las yugulares devuelven la sangre al corazón']},
+  isq:{n:'Ataque cerebral isquémico', t:'Enfermedad', x:'', f:['Es el tipo más común, cerca de 8 de cada 10 casos', 'Se trata con medicamentos que disuelven el coágulo o sacándolo por un catéter, solo en las primeras horas']},
+  hem:{n:'Ataque cerebral hemorrágico', t:'Enfermedad', x:'', f:['La presión alta sin control es la causa más frecuente', 'Un aneurisma es una bolsita débil en la pared de una arteria que puede romperse']},
+  alarma:{n:'Señales de alarma', t:'Emergencia', x:'', f:['Rostro: un lado de la cara caído', 'Brazo: debilidad o adormecimiento de un lado', 'Habla: palabras arrastradas o no se entiende', 'Tiempo: llama a emergencias de inmediato y anota la hora']}
+};
+d.steps = [
+  {ids:['entrada'], c:'#ff6b6b', n:'La sangre llega por el cuello', x:'Cuatro arterias suben al cerebro: dos carótidas por delante y dos vertebrales por detrás.'},
+  {ids:['willis'], c:'#ff6b6b', n:'Se reparte en un anillo', x:'En la base del cerebro esas arterias se unen en un anillo llamado polígono de Willis.'},
+  {ids:['ramas'], c:'#ff6b6b', n:'Las ramas riegan cada zona', x:'Del anillo salen las arterias cerebrales anterior, media y posterior, que se dividen en ramas cada vez más finas.'},
+  {ids:['venas'], c:'#6680f5', n:'Regresa por las venas', x:'La sangre ya usada se junta en canales grandes llamados senos venosos y baja por las yugulares.'},
+  {ids:['isq'], c:'#f1c27a', n:'Si una arteria se tapa', x:'Un coágulo o una placa bloquea una arteria y la zona que ella riega se queda sin oxígeno.'},
+  {ids:['hem'], c:'#f1c27a', n:'Si una arteria se rompe', x:'La sangre sale dentro del cerebro o a su alrededor y daña el tejido por presión.'},
+  {ids:['alarma'], c:'#4fc3b8', n:'Actuar rápido salva cerebro', x:'Cada minuto sin tratamiento se pierden millones de neuronas.'}
+];
+d.labels = []; d.walls = [];
+const caseG = new THREE.Group(); d.g.add(caseG);
+let ves = null;
+if (THREE.GLTFLoader) new THREE.GLTFLoader().load('models/casos/stroke.glb', g => {
+  const r = g.scene, s = .018;
+  r.traverse(o => { if (!o.isMesh) return; dequant(o.geometry); o.geometry.computeVertexNormals();
+    o.material = mat(0x9e1e2a, {clearcoat:.7, roughness:.42, side:THREE.DoubleSide}); d.reg('vasos', o); ves = o; });
+  const b = new THREE.Box3().setFromObject(r), c = b.getCenter(V(0, 0, 0));
+  r.scale.setScalar(s); r.position.set(-c.x * s, -c.y * s, -c.z * s); caseG.add(r);
+  d.parts.vasos.anchor = V(1.1, .5, .3);
+  applyState();
+});
+detSteps(d);
+let tt = 0;
+d.animate = dt => { tt += dt; if (ves) { const k = .5 + .5 * Math.sin(tt * 7.3); ves.material.emissive.setRGB(.08 * k + .02, 0, 0); } caseG.rotation.y += dt * .12; };
+}
+
 /* ---------- estado y UI ---------- */
-const state = Object.assign({beat:true, flow:true, cut:false, labels:true, bpm:70, skin:true, bone:true, mode:'body', breath:true, air:true, rpm:14, signal:true, lobes:false, filter:true, gynTab:'anat', play:true, week:12}, window.claude?.hot?.data || {});
+const state = Object.assign({beat:true, flow:true, cut:false, labels:true, bpm:70, skin:true, bone:true, ves:true, mode:'body', breath:true, air:true, rpm:14, signal:true, lobes:false, filter:true, gynTab:'anat', play:true, week:12}, window.claude?.hot?.data || {});
 window.claude?.hot?.snapshot?.(() => state);
 const setPressed = (id, v) => $(id).setAttribute('aria-pressed', v);
 function applyState() {
   setPressed('tBeat', state.beat); setPressed('tFlow', state.flow); setPressed('tCut', state.cut); setPressed('tLbl', state.labels);
   $('bpm').value = state.bpm; $('bpmV').textContent = state.bpm;
   const cut = state.cut && state.mode === 'heart';
+  glbMats.forEach(m => { m.opacity = cut ? .16 : 1; m.depthWrite = !cut; });
+  ['tricuspide','pvalv','mitral','aortica','tabique','electrico'].forEach(id => parts[id].meshes.forEach(m => m.visible = !glbMesh || cut));
   walls.forEach(w => { w.material.opacity = cut ? 0.16 : 1; w.material.depthWrite = !cut; });
-  setPressed('tSkin', state.skin); setPressed('tBone', state.bone); setPressed('tBreath', state.breath); setPressed('tAir', state.air);
+  setPressed('tSkin', state.skin); setPressed('tBone', state.bone); setPressed('tVes', state.ves); setPressed('tBreath', state.breath); setPressed('tAir', state.air);
   $('rpm').value = state.rpm; $('rpmV').textContent = state.rpm;
   const lcut = state.cut && state.mode === 'lungs';
   lwalls.forEach(w => { w.material.opacity = lcut ? 0.2 : 1; w.material.depthWrite = !lcut; });
@@ -1577,7 +1925,7 @@ function applyState() {
   $('chipBrain').classList.toggle('on', state.mode === 'brain'); $('chipGyn').classList.toggle('on', state.mode === 'gyn'); setPressed('tPlay', state.play); $('chipKid').classList.toggle('on', state.mode === 'kidneys');
   setPressed('tSignal', state.signal); setPressed('tLobes', state.lobes); setPressed('tFilter', state.filter);
   for (const k in DET) { const d = DET[k], c = state.cut && state.mode === k; if (d.cutFn) d.cutFn(c); else d.walls.forEach(w => { w.material.opacity = c ? .15 : 1; w.material.depthWrite = !c; }); }
-  $('modeTitle').textContent = {body:'Cuerpo humano', heart:'Corazón', lungs:'Pulmones', brain:'Cerebro', kidneys:'Riñones', gyn:'Ginecología'}[state.mode];
+  $('modeTitle').textContent = {body:'Cuerpo humano', heart:'Corazón', lungs:'Pulmones', brain:'Cerebro', kidneys:'Riñones', gyn:'Ginecología', caso:'Caso clínico', caso2:'Caso clínico', caso3:'Caso clínico'}[state.mode];
   document.querySelectorAll('.nav').forEach(b => b.setAttribute('aria-current', b.classList.contains('on') ? 'page' : 'false'));
 
   document.body.className = 'm-' + state.mode;
@@ -1586,14 +1934,15 @@ function applyState() {
   moveInd();
   drawLabels();
 }
-[['tBeat','beat'],['tFlow','flow'],['tCut','cut'],['tLbl','labels'],['tSkin','skin'],['tBone','bone'],['tBreath','breath'],['tAir','air'],['tSignal','signal'],['tLobes','lobes'],['tFilter','filter'],['tPlay','play']].forEach(([b, k]) => $(b).addEventListener('click', () => { state[k] = !state[k]; applyState(); }));
+[['tBeat','beat'],['tCut','cut'],['tLbl','labels'],['tSkin','skin'],['tBone','bone'],['tVes','ves'],['tBreath','breath'],['tAir','air'],['tSignal','signal'],['tLobes','lobes'],['tFilter','filter'],['tPlay','play']].forEach(([b, k]) => $(b).addEventListener('click', () => { state[k] = !state[k]; if ((k === 'skin' && state.skin) || (k === 'bone' && !state.bone)) state.skel = false; applyState(); }));
+$('tFlow').addEventListener('click', () => { state.flow = !state.flow; if (state.flow && glbMesh) state.cut = true; applyState(); });
 $('rpm').addEventListener('input', e => { state.rpm = +e.target.value; $('rpmV').textContent = state.rpm; });
 $('bpm').addEventListener('input', e => { state.bpm = +e.target.value; $('bpmV').textContent = state.bpm; });
 
 const LABELS = ['ad','vd','ai','vi','aorta','pulmonar','vcs','vci','vpulm','coronarias','tabique','tricuspide','pvalv','mitral','aortica','electrico'];
 const inside = new Set(['tabique','tricuspide','pvalv','mitral','aortica','electrico']);
 function drawLabels() {
-  if (state.mode === 'body') { $('labels').innerHTML = state.labels ? '<svg id="lines" width="100%" height="100%" style="position:absolute;inset:0">' + BLBL.map((l, i) => `<line data-l="${i}" stroke="#f1d9a8" stroke-opacity=".7" stroke-width="1"/><circle data-c="${i}" r="3" fill="#f1d9a8"/>`).join('') + '</svg>' + BLBL.map((l, i) => `<div class="lbl ${l.side > 0 ? 'r' : 'l'}" data-b="${i}">${esc(BINFO[l.id].n)}</div>`).join('') : ''; return; }
+  if (state.mode === 'body') { $('labels').innerHTML = state.labels ? '<svg id="lines" width="100%" height="100%" style="position:absolute;inset:0">' + BLBL.map((l, i) => `<line data-l="${i}" stroke="#bcd6df" stroke-opacity=".6" stroke-width="1"/><circle data-c="${i}" r="3" fill="#bcd6df"/>`).join('') + '</svg>' + BLBL.map((l, i) => `<div class="lbl ${l.side > 0 ? 'r' : 'l'}" data-b="${i}">${esc(BINFO[l.id].n)}</div>`).join('') : ''; return; }
   if (DET[state.mode]) { const d = DET[state.mode]; $('labels').innerHTML = d.labels.filter(id => state.labels && (state.cut || !d.inside.has(id))).map(id => `<div class="lbl${d.inside.has(id) ? ' v' : ''}" data-g="${id}">${esc(d.info[id].n)}</div>`).join(''); return; }
   if (state.mode === 'lungs') { $('labels').innerHTML = LLABELS.filter(id => state.labels && (state.cut || !linside.has(id))).map(id => `<div class="lbl${linside.has(id) ? ' v' : ''}" data-k="${id}">${esc(LINFO[id].n)}</div>`).join(''); return; }
   $('labels').innerHTML = LABELS.filter(id => state.labels && (state.cut || !inside.has(id)))
@@ -1604,11 +1953,14 @@ function placeLabels() {
   const w = stage.clientWidth, h = stage.clientHeight;
   const scr = v => { tmp.copy(v); world.localToWorld(tmp); tmp.project(camera); return [(tmp.x*.5+.5)*w, (-tmp.y*.5+.5)*h]; };
   if (state.mode === 'body') {
+    const sr = stage.getBoundingClientRect(), tb = (w < 1024 ? document.querySelector('.tools') : document.querySelector('.top')).getBoundingClientRect().bottom - sr.top + 16;
     BLBL.forEach((l, i) => {
       const [ax, ay] = scr(w < 700 ? V(l.p.x * .58, l.p.y, l.p.z) : l.p), [ox, oy] = scr(l.o), el = $('labels').querySelector(`[data-b="${i}"]`), ln = $('labels').querySelector(`[data-l="${i}"]`), c = $('labels').querySelector(`[data-c="${i}"]`);
       if (!el) return;
-      el.style.left = ax + 'px'; el.style.top = ay + 'px';
-      ln.setAttribute('x1', ax); ln.setAttribute('y1', ay); ln.setAttribute('x2', ox); ln.setAttribute('y2', oy);
+      const ew = el.offsetWidth, cx = l.side > 0 ? Math.min(ax, w - ew - 8) : Math.max(ax, ew + 8);
+      const cy = Math.max(ay, tb);
+      el.style.left = cx + 'px'; el.style.top = cy + 'px';
+      ln.setAttribute('x1', cx); ln.setAttribute('y1', cy); ln.setAttribute('x2', ox); ln.setAttribute('y2', oy);
       c.setAttribute('cx', ox); c.setAttribute('cy', oy);
     });
     return;
@@ -1659,8 +2011,13 @@ renderer.domElement.addEventListener('pointerup', e => {
   const r = renderer.domElement.getBoundingClientRect();
   ptr.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
   ray.setFromCamera(ptr, camera);
+  if (state.mode === 'body' && HRA.ready) {
+    const shown = o => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+    const hh = ray.intersectObjects(HRA.meshes, false).filter(h => shown(h.object));
+    if (hh.length) { showHRA(hh[0].object); return; }
+  }
   if (state.mode === 'body') {
-    const bh = ray.intersectObjects(bodyPick, false);
+    const bh = ray.intersectObjects(bodyPick, false).filter(h => h.object.visible);
     if (!bh.length) { showBody('cuerpo'); return; }
     const id = bh[0].object.userData.id;
     const go = {heart:'heart', pulmones:'lungs', cerebro:'brain', rinones:'kidneys', utero:'gyn'}[id];
@@ -1679,7 +2036,13 @@ renderer.domElement.addEventListener('pointerup', e => {
     const hit = (state.cut && lh.find(h => !lwalls.includes(h.object))) || lh[0];
     showLung(hit.object.userData.id); return;
   }
-  const hits = ray.intersectObjects(pick, false).filter(h => h.object.visible);
+  let hits = ray.intersectObjects(pick, false).filter(h => h.object.visible);
+  if (glbMesh && !state.cut) {   // con el modelo realista: la parte más cercana al punto tocado
+    const gh = ray.intersectObject(glbMesh, false);
+    if (gh.length) { const lp = heart.worldToLocal(gh[0].point.clone()); let best = 'corazon', bd = 1e9;
+      EXT.forEach(id => parts[id].meshes.forEach(m => { const g = m.geometry; if (!g.boundingSphere) g.computeBoundingSphere();
+        const c = g.boundingSphere.center.clone().applyMatrix4(m.matrix); const dd = c.distanceTo(lp) - g.boundingSphere.radius * Math.max(m.scale.x, m.scale.y) * .6; if (dd < bd) { bd = dd; best = id; } }));
+      hits = [{object:{userData:{id:best}}}]; } }
   if (!hits.length) { show('corazon'); return; }
   const hit = (state.cut && hits.find(h => !walls.includes(h.object))) || hits[0];
   show(hit.object.userData.id);
@@ -1744,11 +2107,11 @@ renderer.setAnimationLoop(() => {
   for (const k in DET) { const d = DET[k];
     d.mv = Math.min(1, Math.max(0, d.mv + (state.mode === k ? 1 : -1) * dt / 1.7)); d.k = ease(d.mv); detK = Math.max(detK, d.k);
     d.g.position.lerpVectors(d.pos, ORIGIN, d.k); d.g.scale.setScalar(d.scale + (1 - d.scale) * d.k); d.g.visible = d.mv > .001;
-    d.bodyHide.forEach(o => o.visible = d.mv < .02);
+    d.bodyHide.forEach(o => o.visible = d.mv < .02 && !HRA.ready);
     if (d.g.visible && d.animate) d.animate(dt); }
   LG.position.lerpVectors(LP, ORIGIN, mkL); LG.scale.setScalar(LS + (1 - LS) * mkL); LG.visible = mvL > 0.001;
-  heart.visible = mkL < 0.1 && detK < 0.1;
-  bodyLungs.forEach(o => o.visible = mvL < 0.02);
+  heart.visible = mkL < 0.1 && detK < 0.1 && (!HRA.ready || mk > .01);
+  bodyLungs.forEach(o => o.visible = mvL < 0.02 && !HRA.ready);
   setBodyFade(1 - Math.min(1, Math.max(mk, mkL, detK) * 1.5));
   elapsed += dt;
   if (LG.visible) animateLungs(dt, elapsed);
@@ -1759,6 +2122,7 @@ renderer.setAnimationLoop(() => {
   const atr = state.beat && ph < 0.13 ? Math.sin(ph / 0.13 * Math.PI) : 0;
   const sys = state.beat && ph >= 0.15 && ph < 0.5 ? Math.sin((ph - 0.15) / 0.35 * Math.PI) : 0;
   [RV, LV].forEach(m => { const b = m.userData.base, k = 1 - 0.075 * sys; m.scale.set(b[0]*k, b[1]*(1 - 0.05*sys), b[2]*k); });
+  heartGLB.scale.set(1 - .03 * sys + .015 * atr, 1 - .02 * sys, 1 - .03 * sys + .015 * atr);
   [RA, LA].forEach(m => { const b = m.userData.base, k = 1 - 0.09 * atr; m.scale.set(b[0]*k, b[1]*k, b[2]*k); });
   const av = state.beat ? ease(ph < 0.15 || ph > 0.55 ? 1 : 0.0) : 1;
   const sl = ease(Math.min(1, sys * 1.6));
@@ -1766,7 +2130,7 @@ renderer.setAnimationLoop(() => {
   ['pvalv','aortica'].forEach(id => valves[id].forEach(l => l.scale.setScalar(1 - 0.85 * sl)));
   SA.material.emissiveIntensity = state.beat ? Math.max(0, 1 - ph / 0.08) * 2 : 0;
   AV.material.emissiveIntensity = state.beat ? Math.max(0, 1 - Math.abs(ph - 0.14) / 0.05) * 2 : 0;
-  flows.forEach(f => f.im.visible = state.flow && state.mode === 'heart' && mk > 0.95);
+  flows.forEach(f => f.im.visible = state.flow && state.mode === 'heart' && mk > 0.95 && (!glbMesh || state.cut));
   if (state.flow && state.mode === 'heart') {
     prog += dt * (state.bpm / 70) * (0.035 + 0.22 * sys + 0.06 * atr);
     const m4 = new THREE.Matrix4();
@@ -1789,7 +2153,7 @@ resize();
 
 /* ---------- interfaz: indicador de navegación, panel deslizable y transiciones ---------- */
 function moveInd() {
-  const b = document.querySelector('.nav.on'), ind = $('navInd'); if (!b || !ind) return;
+  const b = document.querySelector('.nav.on'), ind = $('navInd'); if (!ind) return; ind.style.opacity = b ? 1 : 0; if (!b) return;
   ind.style.width = b.offsetWidth + 'px'; ind.style.height = b.offsetHeight + 'px';
   ind.style.transform = `translate(${b.offsetLeft}px, ${b.offsetTop}px)`;
 }
@@ -1984,7 +2348,7 @@ box.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 
 let lastFocus = null;
 function openEx() { lastFocus = document.activeElement; dlg.hidden = false; requestAnimationFrame(() => dlg.classList.add('in')); if (EX.screen === 'q' || EX.screen === 'res') render(); else { EX.screen = 'setup'; render(); } $('exClose').focus(); }
 function closeEx() { dlg.classList.remove('in'); setTimeout(() => { dlg.hidden = true; }, 180); lastFocus?.focus?.(); }
-$('chipExam').addEventListener('click', openEx);
+$('chipExam').addEventListener('click', openEx); $('examTop').addEventListener('click', openEx);
 $('exClose').addEventListener('click', closeEx);
 dlg.addEventListener('click', e => { if (e.target === dlg) closeEx(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !dlg.hidden) closeEx(); });
