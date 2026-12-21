@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a0f14">
+<meta name="theme-color" content="#040b17">
 <title>Corpus: anatomía humana en 3D</title>
 <meta name="claude:search" content="App de anatomía humana en 3D para celular y computadora: un cuerpo translúcido con esqueleto y órganos que se tocan para abrir el corazón, los pulmones, el cerebro y los riñones en vistas detalladas y animadas. El corazón late con flujo de sangre, los pulmones respiran, el cerebro muestra señales nerviosas y el riñón filtra la sangre. Incluye un módulo de ginecología (ciclo menstrual, fecundación, embarazo, enfermedades y estudios) y exámenes de opción múltiple que se generan al azar con código para compartir. Es un atlas anatómico interactivo.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -11,11 +11,11 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Corpus">
-<meta name="description" content="Corpus: atlas de anatomía humana en 3D con modelos reales, órganos animados, ginecología, casos clínicos y exámenes.">
+<meta name="description" content="Corpus: atlas de anatomía humana en 3D con cuerpo de mujer y de hombre, modelos reales, órganos animados, ginecología, casos clínicos y exámenes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0a0f14;--surf:rgba(15,23,30,.84);--surf2:#0f171e;--line:rgba(190,220,235,.09);--line2:rgba(190,220,235,.17);--ink:#edf3f6;--mute:#a3b4bf;--acc:#4fc3b8;--acc-ink:#04221f;--acc-soft:rgba(79,195,184,.14);--acc-line:rgba(79,195,184,.55);--red:#e5484d;--blue:#6680f5;--gold:#f1c27a;--ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1);--rail:92px;--panel:392px;--nav-h:64px}
+:root{color-scheme:dark;--bg:#040b17;--surf:rgba(9,22,44,.84);--surf2:#071226;--line:rgba(120,170,255,.12);--line2:rgba(120,170,255,.24);--ink:#eef5ff;--mute:#a3b6d2;--acc:#3d8bff;--acc-btn:#1f6fe5;--acc-ink:#ffffff;--acc-soft:rgba(56,140,255,.14);--acc-line:rgba(56,140,255,.55);--red:#e5484d;--blue:#6680f5;--gold:#f1c27a;--ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1);--rail:92px;--panel:392px;--nav-h:64px}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
@@ -40,9 +40,9 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
 #rail::-webkit-scrollbar{display:none}
 @media (min-width:1024px) and (max-height:760px){#rail .nav{min-height:52px;padding:4px;gap:3px}#rail .nav svg{width:22px;height:22px}#rail .brand{gap:4px;padding-bottom:10px}#rail .mark{width:36px;height:36px;border-radius:11px}#rail .navlist{gap:2px;margin-top:8px}#rail{padding:12px 10px}#stage .tools{bottom:14px}}
 @media (min-width:1024px) and (max-width:1279px){.hint{display:none}}
-#rail{display:flex;flex-direction:column;align-items:stretch;padding:16px 10px;background:#0c1319;border-right:1px solid var(--line);z-index:30}
+#rail{display:flex;flex-direction:column;align-items:stretch;padding:16px 10px;background:#06101f;border-right:1px solid var(--line);z-index:30}
 .brand{display:grid;place-items:center;gap:6px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:radial-gradient(circle at 30% 25%,#7fe0d6,#1f8d84 72%);box-shadow:0 6px 20px rgba(79,195,184,.28)}
+.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:radial-gradient(circle at 30% 25%,#7cc0ff,#1f5fd6 72%);box-shadow:0 6px 20px rgba(56,140,255,.28)}
 .mark svg{width:24px;height:24px}
 .brand small{font-size:10px;font-weight:600;color:var(--mute);margin-top:-4px}
 .bname{font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1}
@@ -59,16 +59,23 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
 @media (min-width:1024px){
   #app{grid-template-columns:var(--side) minmax(0,1fr) var(--panel)}
   #rail{display:none}
-  #side{display:flex;flex-direction:column;gap:4px;padding:18px 14px 16px;background:linear-gradient(180deg,#0e1820,#0b1218);border-right:1px solid var(--line);overflow-y:auto;scrollbar-width:none;z-index:30}
+  #side{display:flex;flex-direction:column;gap:4px;padding:18px 14px 16px;background:linear-gradient(180deg,#0a1830,#050d1a);border-right:1px solid var(--line);overflow-y:auto;scrollbar-width:none;z-index:30}
 }
 #side::-webkit-scrollbar{display:none}
 :root{--side:256px}
 @media (min-width:1024px) and (max-width:1365px){:root{--side:212px;--panel:336px}.srow{font-size:13px;gap:9px}.sp{display:none}.sn{display:inline-block}.sn::first-letter{text-transform:uppercase}.srow i{width:30px;height:30px}.sbrand small{font-size:11px}#side{padding:16px 10px 14px}.vtools{right:10px}.vtools button{width:42px;height:42px}}
 .sbrand{display:flex;align-items:center;gap:11px;padding:0 4px 16px;margin-bottom:6px;border-bottom:1px solid var(--line)}
 .sbrand .mark{flex:none}
+.sexSeg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:10px;padding:4px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.sexSeg button{min-height:38px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-size:14px;font-weight:700}
+.sexSeg button[aria-checked=true]{background:linear-gradient(180deg,#3d8bff,#1f6fe5);color:#fff;box-shadow:0 4px 16px rgba(31,111,229,.4)}
+.sexMob{margin-top:16px}
+@media (min-width:1024px){.sexMob{display:none}}
 .sbrand b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .sbrand small{display:block;font-size:12px;color:var(--mute);line-height:1.3}
-.sfull{display:flex;align-items:center;gap:10px;min-height:48px;margin:8px 0 4px;padding:0 14px;border:1px solid var(--acc-line);border-radius:14px;background:linear-gradient(90deg,rgba(79,195,184,.22),rgba(79,195,184,.06));font-size:15px;font-weight:700;text-align:left}
+.sfull.on{background:linear-gradient(90deg,#2f7dff,#1a56c9);border-color:#5aa0ff;box-shadow:0 0 24px rgba(56,140,255,.5)}
+.sfull.on svg{stroke:#fff}
+.sfull{display:flex;align-items:center;gap:10px;min-height:48px;margin:8px 0 4px;padding:0 14px;border:1px solid var(--acc-line);border-radius:14px;background:linear-gradient(90deg,rgba(56,140,255,.22),rgba(56,140,255,.06));font-size:15px;font-weight:700;text-align:left}
 .sfull svg{width:22px;height:22px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sfull:not(.on){border-color:var(--line2);background:rgba(255,255,255,.03)}
 .shead{margin:12px 6px 4px;font-size:13px;font-weight:700;color:var(--mute)}
@@ -76,7 +83,7 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
 .srow{display:flex;align-items:center;gap:11px;min-height:42px;padding:4px 8px;border:1px solid transparent;border-radius:12px;background:transparent;font-size:14px;font-weight:600;color:#d5e1e7;text-align:left}
 .srow i{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);transition:transform 200ms var(--ease-out)}
 .srow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.srow.on{border-color:var(--acc-line);background:var(--acc-soft);color:var(--ink)}
+.srow.on{border-color:var(--acc-line);background:linear-gradient(90deg,rgba(56,140,255,.24),rgba(56,140,255,.05));color:var(--ink);box-shadow:0 0 18px rgba(56,140,255,.25),inset 0 0 0 1px rgba(120,180,255,.2)}
 @media (hover:hover) and (pointer:fine){.srow:hover{background:rgba(255,255,255,.04);color:var(--ink)}.srow:hover i{transform:scale(1.06)}.sfull:hover{border-color:var(--acc-line)}}
 .sfoot{display:grid;gap:8px;margin-top:auto;padding-top:16px}
 .sfoot button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;border-radius:14px;font-weight:700}
@@ -85,30 +92,31 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
 .sEx{border:1px solid var(--line2);background:rgba(255,255,255,.03)}
 /* herramientas de la vista, en columna a la derecha */
 .vtools{position:absolute;right:16px;top:50%;z-index:3;display:flex;flex-direction:column;gap:8px;transform:translateY(-50%)}
-.vtools button{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:var(--surf);backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(0,0,0,.35);color:#cfe0e7}
+.vtools button{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(120,180,255,.35);background:var(--surf);backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(0,0,0,.35);color:#cfe0e7}
 .vtools svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .vtools button[aria-pressed=true]{border-color:var(--acc-line);background:var(--acc-soft);color:var(--acc)}
 .vtools button[aria-pressed=true] svg{animation:spin 2.4s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (hover:hover) and (pointer:fine){.vtools button:hover{color:var(--ink);border-color:var(--acc-line)}}
-.vtools .tip{position:absolute;right:56px;padding:4px 9px;border-radius:8px;background:rgba(10,15,20,.9);border:1px solid var(--line2);font-size:12px;font-weight:600;white-space:nowrap;opacity:0;transform:translateX(4px);transition:opacity 150ms ease,transform 150ms var(--ease-out);pointer-events:none}
+.vtools .tip{position:absolute;right:56px;padding:4px 9px;border-radius:8px;background:rgba(6,16,34,.92);border:1px solid var(--line2);font-size:12px;font-weight:600;white-space:nowrap;opacity:0;transform:translateX(4px);transition:opacity 150ms ease,transform 150ms var(--ease-out);pointer-events:none}
 .vtools button{position:relative}
 @media (hover:hover) and (pointer:fine){.vtools button:hover .tip{opacity:1;transform:none}}
 @media (max-width:1023px){.vtools{right:10px;top:46%;gap:6px}.vtools button{width:40px;height:40px}.vtools .zoom{display:none}}
 #stage.stereo .vtools{display:none}
 /* tarjeta de información */
-#info{padding:18px 18px 16px;border-radius:20px;border:1px solid var(--line2);background:linear-gradient(160deg,rgba(79,195,184,.08),rgba(255,255,255,.015) 45%)}
+#info{padding:18px 18px 16px;border-radius:20px;border:1px solid var(--line2);box-shadow:0 0 0 1px rgba(56,140,255,.08),0 0 32px rgba(56,140,255,.12);background:linear-gradient(160deg,rgba(56,140,255,.08),rgba(255,255,255,.015) 45%)}
 #facts{list-style:none;padding:0;margin:12px 0 0;color:#c9d6dd}
 #facts li{position:relative;margin:0;padding:9px 0 9px 26px;border-top:1px solid var(--line)}
-#facts li::before{content:"";position:absolute;left:3px;top:15px;width:9px;height:9px;border-radius:50%;border:2px solid var(--acc);box-shadow:0 0 0 3px rgba(79,195,184,.12)}
+#facts li::before{content:"";position:absolute;left:3px;top:15px;width:9px;height:9px;border-radius:50%;border:2px solid var(--acc);box-shadow:0 0 0 3px rgba(56,140,255,.12)}
 @media (max-width:1023px){#info{padding:0;border:0;background:none}}
 /* nombres flotantes con más presencia */
-.lbl{padding:5px 12px;border-radius:999px;font-size:13px;background:rgba(9,15,21,.84);border:1px solid rgba(130,205,215,.32);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:background-color 200ms ease,color 200ms ease,box-shadow 200ms ease,scale 200ms var(--ease-out)}
-.lbl.sel{background:linear-gradient(180deg,#5fd3c8,#2fa79c);color:var(--acc-ink);border-color:transparent;box-shadow:0 0 0 4px rgba(79,195,184,.25),0 8px 24px rgba(79,195,184,.3);scale:1.08;font-weight:800}
+.lbl{padding:5px 12px;border-radius:999px;font-size:13px;background:rgba(6,16,34,.86);border:1px solid rgba(130,205,215,.32);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:background-color 200ms ease,color 200ms ease,box-shadow 200ms ease,scale 200ms var(--ease-out)}
+.lbl.sel{background:linear-gradient(180deg,#59a8ff,#1f6fe5);color:#fff;border-color:transparent;box-shadow:0 0 0 4px rgba(56,140,255,.25),0 8px 24px rgba(56,140,255,.3);scale:1.08;font-weight:800}
 @media (max-width:1023px){.lbl{font-size:11px;padding:3px 8px}}
 </style>
 <nav id="side" aria-label="Sistemas del cuerpo">
   <div class="sbrand"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.7A7.6 7.6 0 1 0 17.6 17.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M12.4 15.6s-3.3-2-3.3-4.6a1.85 1.85 0 0 1 3.3-1.2 1.85 1.85 0 0 1 3.3 1.2c0 2.6-3.3 4.6-3.3 4.6z" fill="#fff"/></svg></span><div><b>Corpus</b><small>Anatomía humana interactiva</small></div></div>
+  <div class="sexSeg" role="radiogroup" aria-label="Tipo de cuerpo"><button role="radio" data-sx="mujer">Mujer</button><button role="radio" data-sx="hombre">Hombre</button></div>
   <button class="sfull on" data-go="body"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.6" r="2.2"/><path d="M12 7.6v7.2M7.5 9.8 12 8.3l4.5 1.5M9.4 21l2.6-6.2 2.6 6.2"/></svg>Cuerpo completo</button>
   <h2 class="shead">Sistemas del cuerpo</h2>
   <div class="slist">
@@ -148,10 +156,10 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
 </nav>
 
 <style>
-#stage{position:relative;overflow:hidden;background:radial-gradient(110% 90% at 50% 42%,#1d2c37 0,#111b23 48%,#0a0f14 86%)}
+#stage{position:relative;overflow:hidden;background:radial-gradient(110% 90% at 50% 42%,#12345f 0,#0b1d38 48%,#040b17 86%)}
 #stage canvas{position:relative;z-index:1;display:block;touch-action:none}
-#stage::before{content:"";position:absolute;left:50%;top:44%;width:min(70vw,780px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(79,195,184,.13),rgba(79,195,184,0) 62%);transform:translate(-50%,-50%);animation:glow 9s ease-in-out infinite;pointer-events:none}
-#stage::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(190,220,235,.07) 1px,transparent 1px);background-size:26px 26px;mask-image:radial-gradient(70% 60% at 50% 45%,#000,transparent);pointer-events:none}
+#stage::before{content:"";position:absolute;left:50%;top:44%;width:min(70vw,780px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(56,140,255,.13),rgba(56,140,255,0) 62%);transform:translate(-50%,-50%);animation:glow 9s ease-in-out infinite;pointer-events:none}
+#stage::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(120,170,255,.07) 1px,transparent 1px);background-size:26px 26px;mask-image:radial-gradient(70% 60% at 50% 45%,#000,transparent);pointer-events:none}
 @keyframes glow{0%,100%{transform:translate(-50%,-50%) scale(.92);opacity:.75}50%{transform:translate(-50%,-50%) scale(1.06);opacity:1}}
 #labels,.top,.tools,#hraLoad,#exitStereo{z-index:3}
 #loading{position:absolute;inset:0;z-index:5;display:grid;place-items:center;align-content:center;gap:14px;background:var(--bg);color:var(--mute);font-weight:600;transition:opacity 420ms ease}
@@ -174,7 +182,7 @@ body.intro .top{opacity:0}
 @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes beat{0%,100%{transform:scale(.9)}20%{transform:scale(1.06)}40%{transform:scale(.95)}55%{transform:scale(1)}}
 #labels{position:absolute;inset:0;pointer-events:none;transition:opacity 200ms ease}
-.lbl{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:600;white-space:nowrap;padding:4px 9px;border-radius:8px;background:rgba(10,15,20,.8);border:1px solid var(--line2);backdrop-filter:blur(6px)}
+.lbl{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:600;white-space:nowrap;padding:4px 9px;border-radius:8px;background:rgba(6,16,34,.82);border:1px solid var(--line2);backdrop-filter:blur(6px)}
 .lbl.r{transform:translate(0,-50%)}.lbl.l{transform:translate(-100%,-50%)}
 .lbl.v{border-color:rgba(241,194,122,.6);color:var(--gold)}
 .top{position:absolute;top:18px;left:22px;right:22px;z-index:3;display:flex;align-items:center;gap:12px;pointer-events:none}
@@ -189,7 +197,7 @@ body.intro .top{opacity:0}
 .tools button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:13px;background:transparent;color:var(--mute);font-size:14px;font-weight:600}
 .tools button[aria-pressed=true]{background:rgba(255,255,255,.09);color:var(--ink)}
 .dot{width:8px;height:8px;border-radius:50%;background:#4a5a64;transition:background-color 180ms ease,box-shadow 180ms ease}
-.tools button[aria-pressed=true] .dot{background:var(--acc);box-shadow:0 0 0 3px rgba(79,195,184,.22)}
+.tools button[aria-pressed=true] .dot{background:var(--acc);box-shadow:0 0 0 3px rgba(56,140,255,.22)}
 .bpm{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;font-size:14px;color:var(--mute)}
 .bpm input{width:96px;accent-color:var(--acc)}
 .bpm b{min-width:2.2ch;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -244,7 +252,7 @@ body.intro .top{opacity:0}
 #infoTxt{margin:0 0 10px;max-width:62ch}
 #facts{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
 #facts li{margin:3px 0}
-#infoGo{display:none;margin-top:14px;min-height:48px;width:100%;border-radius:14px;border:0;background:var(--acc);color:var(--acc-ink);font-weight:800}
+#infoGo{display:none;margin-top:14px;min-height:48px;width:100%;border-radius:14px;border:0;background:linear-gradient(180deg,#3d8bff,var(--acc-btn));color:#fff;box-shadow:0 6px 22px rgba(31,111,229,.45);font-weight:800}
 .hraLoad{position:absolute;left:22px;bottom:92px;z-index:3;margin:0;padding:6px 12px;border-radius:10px;background:var(--surf);border:1px solid var(--line);font-size:13px;color:var(--mute)}
 .caseBtn{margin-top:12px;width:100%}
 body.m-caso #tCut,body.m-caso2 #tCut,body.m-caso3 #tCut,body.m-organ #tCut{display:none}
@@ -252,7 +260,7 @@ body.m-caso #tCut,body.m-caso2 #tCut,body.m-caso3 #tCut,body.m-organ #tCut{displ
 #panel h3{margin:26px 0 10px;font-size:14px;font-weight:700;color:var(--mute)}
 .olist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .olist button{min-height:46px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02);text-align:left;font-size:14px;font-weight:600}
-.olist button.big{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;border-color:rgba(79,195,184,.32);background:linear-gradient(90deg,rgba(79,195,184,.13),rgba(79,195,184,.03))}
+.olist button.big{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;border-color:rgba(56,140,255,.32);background:linear-gradient(90deg,rgba(56,140,255,.13),rgba(56,140,255,.03))}
 .olist button.big::after{content:"";flex:none;width:8px;height:8px;border-top:2px solid var(--acc);border-right:2px solid var(--acc);transform:rotate(45deg)}
 .olist button.case{border-color:rgba(241,194,122,.35);background:linear-gradient(90deg,rgba(241,194,122,.12),rgba(241,194,122,.02))}
 .olist button.case::after{border-color:var(--gold)}
@@ -260,7 +268,7 @@ body.m-caso #tCut,body.m-caso2 #tCut,body.m-caso3 #tCut,body.m-organ #tCut{displ
 .steps{display:grid;gap:8px}
 .steps button{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;min-height:48px;padding:11px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02);text-align:left}
 .steps button.on{border-color:var(--acc);background:var(--acc-soft)}
-.steps i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-style:normal;font-weight:800;font-size:13px;color:#0a0f14}
+.steps i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-style:normal;font-weight:800;font-size:13px;color:#040b17}
 .steps b{display:block;font-size:14px}.steps span{font-size:13px;color:var(--mute)}
 .steps button,.olist button{animation:rise 360ms var(--ease-out) both}
 .steps button:nth-child(2),.olist button:nth-child(2){animation-delay:40ms}.steps button:nth-child(3),.olist button:nth-child(3){animation-delay:80ms}
@@ -272,14 +280,14 @@ body.m-caso #tCut,body.m-caso2 #tCut,body.m-caso3 #tCut,body.m-organ #tCut{displ
 .legend .b::before{background:var(--blue)}.legend .o::before{background:#6fe0ff}.legend .g::before{background:#9a90a4}.legend .y::before{background:#ffd23a}.legend .s::before{background:#ffb640}
 .legend .f::before{background:#86a8ff}.legend .p::before{background:#ffd36e}.legend .t::before{background:#86dc92}.legend .c::before{background:#ff96a6}
 .vr{display:grid;gap:8px}
-.vr button{min-height:48px;border-radius:14px;border:0;background:var(--acc);color:var(--acc-ink);font-weight:800}
+.vr button{min-height:48px;border-radius:14px;border:0;background:linear-gradient(180deg,#3d8bff,var(--acc-btn));color:#fff;box-shadow:0 6px 22px rgba(31,111,229,.45);font-weight:800}
 .vr button.alt{color:var(--ink)}
 .vr button.alt{background:transparent;border:1px solid var(--line2)}
 .vr p{margin:0 0 6px;font-size:13px;color:var(--mute)}
 @media (hover:hover) and (pointer:fine){.olist button:hover,.steps button:hover{border-color:var(--line2);background:rgba(255,255,255,.05);transform:translateY(-1px)}.olist button.big:hover{border-color:var(--acc-line)}.olist button.case:hover{border-color:rgba(241,194,122,.6)}.olist button.big:hover::after{translate:3px 0}}
 .olist button.big::after{transition:translate 200ms var(--ease-out)}
-#panel{background:linear-gradient(180deg,rgba(79,195,184,.05),transparent 220px),var(--surf2)}
-#infoName{background:linear-gradient(180deg,var(--ink),#c6d6de);-webkit-background-clip:text;background-clip:text;color:transparent}
+#panel{background:linear-gradient(180deg,rgba(56,140,255,.05),transparent 220px),var(--surf2)}
+#infoName{background:linear-gradient(180deg,#fff,#b9d3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 </style>
 <aside id="panel" tabindex="-1" aria-label="Información">
   <div class="grab" id="grab" role="button" tabindex="0" aria-label="Mostrar u ocultar la información"><span></span></div>
@@ -293,6 +301,7 @@ body.m-caso #tCut,body.m-caso2 #tCut,body.m-caso3 #tCut,body.m-organ #tCut{displ
     <ul id="facts"></ul>
     <button id="infoGo">Ver en detalle</button>
   </div>
+  <div class="mb sexMob"><div class="sexSeg" role="radiogroup" aria-label="Tipo de cuerpo"><button role="radio" data-sx="mujer">Mujer</button><button role="radio" data-sx="hombre">Hombre</button></div></div>
   <div class="mb"><h3>Órganos</h3><div class="olist" id="olist"></div></div>
   <div class="mh">
     <div class="legend"><span>Sangre con oxígeno</span><span class="b">Sangre sin oxígeno</span></div>
@@ -351,12 +360,12 @@ body.m-caso #tCut,body.m-caso2 #tCut,body.m-caso3 #tCut,body.m-organ #tCut{displ
 @media (max-width:1023px){
   #app{display:block}
   #stage{position:fixed;inset:0}
-  #rail{position:fixed;left:0;right:0;bottom:0;flex-direction:row;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);background:rgba(12,19,25,.94);backdrop-filter:blur(18px)}
+  #rail{position:fixed;left:0;right:0;bottom:0;flex-direction:row;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);background:rgba(6,16,32,.94);backdrop-filter:blur(18px)}
   .brand{display:none}
   .navlist{flex-direction:row;justify-content:space-around;gap:2px;width:100%;margin:0}
   .nav{flex:1;min-height:56px;padding:6px 2px;font-size:11px;border-radius:14px}
   .nav svg{width:24px;height:24px}
-  #panel{position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));height:min(74dvh,640px);border:1px solid var(--line2);border-bottom:0;border-radius:24px 24px 0 0;padding:0 18px 24px;transform:translateY(calc(100% - 124px));transition:transform 420ms var(--ease-drawer);overflow:hidden;box-shadow:0 -16px 40px rgba(0,0,0,.4);background:rgba(15,23,30,.97);backdrop-filter:blur(18px)}
+  #panel{position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));height:min(74dvh,640px);border:1px solid var(--line2);border-bottom:0;border-radius:24px 24px 0 0;padding:0 18px 24px;transform:translateY(calc(100% - 124px));transition:transform 420ms var(--ease-drawer);overflow:hidden;box-shadow:0 -16px 40px rgba(0,0,0,.4);background:rgba(8,20,40,.97);backdrop-filter:blur(18px)}
   #panel.open{transform:translateY(0);overflow-y:auto}
   .grab{display:flex;justify-content:center;position:sticky;top:0;z-index:2;margin:0 -18px;padding:10px 0 12px;cursor:grab;touch-action:none;background:inherit}
   .grab span{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.28)}
@@ -379,7 +388,7 @@ body.m-caso #tCut,body.m-caso2 #tCut,body.m-caso3 #tCut,body.m-organ #tCut{displ
 .gtabs{display:flex;gap:4px;margin:0 0 16px;padding:4px;border-radius:14px;background:rgba(255,255,255,.05);overflow-x:auto;scrollbar-width:none}
 .gtabs::-webkit-scrollbar{display:none}
 .gtabs button{flex:none;min-height:40px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-size:13px;font-weight:700}
-.gtabs button[aria-selected=true]{background:var(--ink);color:#0a0f14}
+.gtabs button[aria-selected=true]{background:var(--ink);color:#040b17}
 .dayrow{display:flex;align-items:baseline;justify-content:space-between;margin-top:18px;font-weight:600}
 .dayrow b{font-size:28px;font-variant-numeric:tabular-nums}
 #gDay{width:100%;accent-color:var(--acc);min-height:32px}
@@ -396,7 +405,7 @@ body.m-caso #tCut,body.m-caso2 #tCut,body.m-caso3 #tCut,body.m-organ #tCut{displ
 .exam{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,8,11,.62);backdrop-filter:blur(6px);opacity:0;transition:opacity 180ms ease}
 .exam[hidden]{display:none}
 .exam.in{opacity:1}
-.exCard{display:flex;flex-direction:column;width:min(720px,100%);max-height:min(860px,calc(100dvh - 40px));min-height:0;border-radius:24px;background:#111a22;border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.5);transform:scale(.96);transition:transform 240ms var(--ease-out)}
+.exCard{display:flex;flex-direction:column;width:min(720px,100%);max-height:min(860px,calc(100dvh - 40px));min-height:0;border-radius:24px;background:#0a1730;border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.5);transform:scale(.96);transition:transform 240ms var(--ease-out)}
 .exam.in .exCard{transform:none}
 .exHead{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}
 .exHead h2{margin:0;font-size:24px;font-weight:800}
@@ -409,12 +418,12 @@ body.m-caso #tCut,body.m-caso2 #tCut,body.m-caso3 #tCut,body.m-organ #tCut{displ
 .exChips{display:flex;flex-wrap:wrap;gap:8px}
 .exChips button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:transparent;font-size:14px;font-weight:600;color:var(--mute)}
 .exChips button[aria-pressed=true]{color:var(--ink);background:rgba(255,255,255,.08)}
-.exChips button[aria-pressed=true] .dot{background:var(--acc);box-shadow:0 0 0 3px rgba(79,195,184,.22)}
+.exChips button[aria-pressed=true] .dot{background:var(--acc);box-shadow:0 0 0 3px rgba(56,140,255,.22)}
 .exSeg{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:rgba(255,255,255,.05)}
 .exSeg button{min-width:64px;min-height:42px;border:0;border-radius:10px;background:transparent;font-weight:700;color:var(--mute)}
-.exSeg button[aria-checked=true]{background:var(--ink);color:#0a0f14}
+.exSeg button[aria-checked=true]{background:var(--ink);color:#040b17}
 .exErr{min-height:1.2em;margin:10px 0 0;color:#ff9a9e;font-size:14px}
-.exPrimary{min-height:52px;padding:0 22px;border:0;border-radius:14px;background:var(--acc);color:var(--acc-ink);font-weight:800;font-size:16px}
+.exPrimary{min-height:52px;padding:0 22px;border:0;border-radius:14px;background:linear-gradient(180deg,#3d8bff,var(--acc-btn));color:#fff;box-shadow:0 6px 22px rgba(31,111,229,.45);font-weight:800;font-size:16px}
 .exPrimary:disabled,.exSecondary:disabled{opacity:.4;cursor:not-allowed;transform:none}
 .exSecondary{min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--line2);background:transparent;font-weight:700}
 #exGen{width:100%;margin-top:6px}
@@ -429,7 +438,7 @@ body.m-caso #tCut,body.m-caso2 #tCut,body.m-caso3 #tCut,body.m-organ #tCut{displ
 .exOpts button{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;min-height:56px;padding:10px 14px;border-radius:14px;border:1px solid var(--line2);background:rgba(255,255,255,.02);text-align:left;font-size:15px}
 .exOpts i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.07);font-style:normal;font-weight:800}
 .exOpts button[aria-checked=true]{border-color:var(--acc);background:var(--acc-soft)}
-.exOpts button[aria-checked=true] i{background:var(--acc);color:var(--acc-ink)}
+.exOpts button[aria-checked=true] i{background:linear-gradient(180deg,#3d8bff,var(--acc-btn));color:#fff;box-shadow:0 6px 22px rgba(31,111,229,.45)}
 .exNav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
 .exScore{display:flex;align-items:center;gap:20px}
 .exScore svg{width:120px;height:120px;flex:none;transform:rotate(-90deg)}
@@ -739,6 +748,7 @@ const bodyPick = [], organMats = [], boneMats = [], BLBL = [];
 const HP = V(0.04, 0.78, 0.08), HS = 0.14, ORIGIN = V(0, 0, 0);
 const CAM = {body:{p:V(0.25, 0.35, 6.1), t:V(0, -0.12, 0)}, heart:{p:V(0.4, 0.5, 6.2), t:V(0, 0.25, 0)}, lungs:{p:V(0.8, 0.5, 8.0), t:V(0.6, 0.3, 0)}};
 const BINFO = {
+  prostata:{n:'Próstata',t:'Sistema reproductor masculino',c:'',x:'Glándula del tamaño de una nuez que rodea la uretra debajo de la vejiga. Produce parte del líquido del semen.',f:['Pesa unos 20 a 25 gramos en el adulto','La mayoría de los cánceres de próstata nacen en la zona periférica','Con la edad suele crecer la zona de transición (hiperplasia benigna)']},
   cuerpo:{n:'El cuerpo humano',t:'Vista general',c:'',x:'Toca un órgano para conocerlo. El corazón se abre en una vista 3D detallada donde puedes verlo latir por dentro.',f:['Un adulto tiene unos 5 litros de sangre','La sangre da una vuelta completa al cuerpo en cerca de 1 minuto','El esqueleto adulto tiene 206 huesos']},
   cerebro:{n:'Cerebro',t:'Sistema nervioso',c:'',x:'El centro de control del cuerpo: piensa, recuerda, siente y coordina cada movimiento. Tócalo para verlo en detalle.',f:['Pesa alrededor de 1,3–1,4 kg','Usa cerca del 20% de la energía del cuerpo','Tiene unos 86.000 millones de neuronas']},
   pulmones:{n:'Pulmones',t:'Sistema respiratorio',c:'',x:'Pasan el oxígeno del aire a la sangre y sacan el dióxido de carbono. Tócalos para verlos en detalle.',f:['Unos 300–500 millones de alvéolos','Respiramos unas 12–20 veces por minuto en reposo']},
@@ -921,8 +931,8 @@ function showBody(id) {
   document.querySelectorAll('#olist button').forEach(b => b.classList.toggle('on', b.dataset.id === id));
   $('infoGo').style.display = 'none';
 }
-$('olist').innerHTML = `<button class="big" data-id="heart">Corazón: ver en 3D detallado</button><button class="big" data-id="pulmones">Pulmones: ver en 3D detallado</button><button class="big" data-id="cerebro">Cerebro: ver en 3D detallado</button><button class="big" data-id="rinones">Riñones: ver en 3D detallado</button><button class="big" data-id="utero">Ginecología: útero, ovarios y embarazo</button><button class="big" data-id="esqueleto">Esqueleto: costillas, columna y pelvis</button><button class="big" data-id="prostata">Próstata (cuerpo masculino)</button><button class="big case" data-id="caso">Caso real: tumor con metástasis</button><button class="big case" data-id="caso2">Caso real: corazón y arterias con calcio</button><button class="big case" data-id="caso3">Caso real: vasos del cerebro y ataque cerebral</button>` + Object.keys(BINFO).filter(k => !['cuerpo','heart','pulmones','cerebro','rinones','utero'].includes(k)).map(k => `<button data-id="${k}">${esc(BINFO[k].n)}</button>`).join('');
-$('olist').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const go = {heart:'heart', pulmones:'lungs', cerebro:'brain', rinones:'kidneys', utero:'gyn', caso:'caso', caso2:'caso2', caso3:'caso3'}[b.dataset.id]; if (go) setMode(go); else if (b.dataset.id === 'esqueleto') showSkeleton(); else if (b.dataset.id === 'prostata') openOrgan('prostata'); else { const id = b.dataset.id, hk = {higado:'liver', pancreas:'pancreas', bazo:'spleen', vejiga:'bladder', intestino_d:'small_int', intestino_g:'large_int'}[id];
+$('olist').innerHTML = `<button class="big" data-id="heart">Corazón: ver en 3D detallado</button><button class="big" data-id="pulmones">Pulmones: ver en 3D detallado</button><button class="big" data-id="cerebro">Cerebro: ver en 3D detallado</button><button class="big" data-id="rinones">Riñones: ver en 3D detallado</button><button class="big" data-id="utero">Ginecología: útero, ovarios y embarazo</button><button class="big" data-id="esqueleto">Esqueleto: costillas, columna y pelvis</button><button class="big" data-id="prostata">Próstata (cuerpo masculino)</button><button class="big case" data-id="caso">Caso real: tumor con metástasis</button><button class="big case" data-id="caso2">Caso real: corazón y arterias con calcio</button><button class="big case" data-id="caso3">Caso real: vasos del cerebro y ataque cerebral</button>` + Object.keys(BINFO).filter(k => !['cuerpo','heart','pulmones','cerebro','rinones','utero','prostata'].includes(k)).map(k => `<button data-id="${k}">${esc(BINFO[k].n)}</button>`).join('');
+$('olist').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const go = {heart:'heart', pulmones:'lungs', cerebro:'brain', rinones:'kidneys', utero:'gyn', caso:'caso', caso2:'caso2', caso3:'caso3'}[b.dataset.id]; if (go) setMode(go); else if (b.dataset.id === 'esqueleto') showSkeleton(); else if (b.dataset.id === 'prostata') openOrgan(HRA.files.prostate ? 'prostate' : 'prostata'); else { const id = b.dataset.id, hk = {higado:'liver', pancreas:'pancreas', bazo:'spleen', vejiga:'bladder', intestino_d:'small_int', intestino_g:'large_int'}[id];
   if (id === 'estomago') openOrgan('estomago'); else if (hk && HRA.files[hk]) openOrgan(hk); else showBody(id); } });
 function showSkeleton() {
   state.skin = false; state.bone = true; state.skel = true; applyState();
@@ -1741,7 +1751,11 @@ setL(.7);
 const HRA = {ready:false, meshes:[], files:{}, n:0};
 const hraG = new THREE.Group(), hraSkinG = new THREE.Group(), hraBoneG = new THREE.Group(), hraVesG = new THREE.Group();
 hraG.add(hraSkinG, hraBoneG, hraVesG); hraG.scale.setScalar(2.58); hraG.position.set(0, -.3, .15); body.add(hraG);
-const HFILES = [
+const SEX = (() => { const q = new URLSearchParams(location.search).get('cuerpo'); if (q === 'hombre' || q === 'mujer') return q; try { return localStorage.getItem('corpus-cuerpo') || 'mujer'; } catch (e) { return 'mujer'; } })();
+const HDIR = SEX === 'hombre' ? 'models/hra_m/' : 'models/hra/';
+if (SEX === 'hombre') { hraG.scale.setScalar(2.35); hraG.position.set(0, -.2, 0); }
+document.body.classList.add('sx-' + SEX);
+const HFILES_F = [
   ['skin','Piel','skin'],['pelvis','Pelvis','bone'],['vertebrae','Columna vertebral','bone'],['spinal','Médula espinal','org'],
   ['heart','Corazón','org','heart','heart'],['vessels','Vasos sanguíneos','ves'],['lung','Pulmones y vías respiratorias','org','lungs','pulmones'],
   ['liver','Hígado','org',null,'higado'],['gallbladder','Vesícula biliar','org'],['pancreas','Páncreas','org',null,'pancreas'],['spleen','Bazo','org',null,'bazo'],
@@ -1750,7 +1764,9 @@ const HFILES = [
   ['uterus','Útero','org','gyn','utero'],['ovary_l','Ovario izquierdo','org','gyn'],['ovary_r','Ovario derecho','org','gyn'],['tube_l','Trompa de Falopio izquierda','org','gyn'],['tube_r','Trompa de Falopio derecha','org','gyn'],
   ['vagina','Vagina','org','gyn'],['ligaments','Ligamentos del útero y los ovarios','org','gyn'],['thymus','Timo','org'],['brain','Cerebro','org','brain','cerebro']
 ];
+const HFILES = SEX === 'hombre' ? HFILES_F.filter(h => !['uterus','ovary_l','ovary_r','tube_l','tube_r','vagina','ligaments'].includes(h[0])).concat([['prostate','Próstata y vesículas seminales','org',null,'prostata'],['urethra','Uretra','org',null,'vejiga']]) : HFILES_F;
 const HDESC = {
+  prostate:'Glándula del tamaño de una nuez que rodea la uretra debajo de la vejiga. Produce parte del líquido del semen; las vesículas seminales y los conductos deferentes llevan y nutren a los espermatozoides.', urethra:'Conducto que lleva la orina desde la vejiga hacia afuera. En el hombre también lleva el semen y es más larga, unos 20 cm.',
   skin:'El órgano más grande del cuerpo: protege, regula la temperatura y siente el tacto.',
   pelvis:'Anillo de huesos que sostiene el tronco, protege los órganos de la pelvis y une la columna con las piernas. En la mujer es más ancha, para el parto.',
   vertebrae:'Las vértebras protegen la médula espinal y sostienen el cuerpo. Se dividen en cervicales, torácicas y lumbares, más el sacro y el cóccix.',
@@ -1788,7 +1804,7 @@ const ES = {
 };
 const BRAIN = [[/caudate/,'Núcleo caudado'],[/putamen/,'Putamen'],[/globus_pallidus/,'Globo pálido'],[/accumbens/,'Núcleo accumbens'],[/claustrum/,'Claustro'],[/amygd|central_nuclear|lateral_nucleus|basolateral|basomedial|cortical_nucleus|medial_nucleus/,'Amígdala'],[/hippocamp/,'Hipocampo'],[/thalam|geniculate|pulvinar|ventral_posterior|midline_nuclear|reuniens/,'Tálamo'],[/HTH|hypothalamus|mammillothalamic/,'Hipotálamo'],[/subthalamic|zona_incerta/,'Subtálamo'],[/substantia_nigra/,'Sustancia negra'],[/red_nucleus/,'Núcleo rojo'],[/pineal/,'Glándula pineal'],[/habenular/,'Habénula'],[/colliculus|pretectal|midbrain|cerebral_peduncle|cerebral_aqueduct/,'Mesencéfalo'],[/pons|pontine/,'Puente (protuberancia)'],[/medulla_oblongata|inferior_olive/,'Bulbo raquídeo'],[/cerebell|vermis/,'Cerebelo'],[/ventricle/,'Ventrículo cerebral'],[/corpus_callosum/,'Cuerpo calloso'],[/fornix/,'Fórnix'],[/anterior_commissure/,'Comisura anterior'],[/optic_chiasm/,'Quiasma óptico'],[/optic_tract|optic_radiation/,'Vía óptica'],[/olfactory|piriform/,'Vía olfatoria'],[/precentral/,'Circunvolución precentral (motora)'],[/postcentral/,'Circunvolución poscentral (sensitiva)'],[/insul/,'Ínsula'],[/cingulate|paracingulate/,'Circunvolución del cíngulo'],[/frontal|orbital|gyrus_rectus|frontomarginal|subcallosal|rostral_gyrus|paracentral/,'Lóbulo frontal'],[/temporal|Heschl|planum/,'Lóbulo temporal'],[/parietal|supramarginal|angular|precuneus/,'Lóbulo parietal'],[/occipital|cuneus|lingual|fusiform/,'Lóbulo occipital'],[/parahippocampal|perirhinal|gyrus_ambiens|isthmus/,'Corteza parahipocampal'],[/septal|basal_forebrain|stria_terminalis/,'Prosencéfalo basal'],[/white_matter/,'Sustancia blanca'],[/deep_nuclei/,'Núcleos del cerebelo']];
 function hraName(raw, file) {
-  let s = raw.replace(/^(VH_F_|Allen_|SBU_F_|lungs_)/, ''), side = '';
+  let s = raw.replace(/^(VH_[FM]_|Allen_|SBU_[FM]_|lungs_)/, ''), side = '';
   if (/^left_/.test(s) || /_L(_[a-k])?$/.test(s) || /_L$/.test(s)) side = 'izquierdo'; if (/^right_/.test(s) || /_R(_[a-k])?$/.test(s)) side = 'derecho';
   if (/pulmonary_vein_/.test(s)) side = '';
   const en = s.replace(/_/g, ' ');
@@ -1821,7 +1837,7 @@ const isVein = n => /vein|vena|sinus/.test(n);
 function loadHRA() {
   if (!THREE.GLTFLoader) return;
   const ld = new THREE.GLTFLoader();
-  HFILES.forEach(([key, label, kind, mode, binfo]) => ld.load(`models/hra/${key}.glb`, g => {
+  HFILES.forEach(([key, label, kind, mode, binfo]) => ld.load(HDIR + key + '.glb', g => {
     const root = g.scene; root.userData.key = key;
     root.traverse(o => { if (!o.isMesh) return; dequant(o.geometry);
       const raw = (o.name || o.parent?.name || ''), c = o.material.color ? o.material.color.clone() : new THREE.Color(.8, .5, .5);
@@ -1845,9 +1861,11 @@ function hraReady() {
   body.updateMatrixWorld(true);
   const cen = k => { const b = new THREE.Box3().setFromObject(HRA.files[k]); return world.worldToLocal(b.getCenter(V(0, 0, 0))); };
   HP.copy(cen('heart')); LP.copy(cen('lung'));
-  if (DET.brain) DET.brain.pos.copy(cen('brain')); if (DET.kidneys) DET.kidneys.pos.copy(cen('kidney_l')); if (DET.gyn) DET.gyn.pos.copy(cen('uterus'));
+  if (DET.brain) DET.brain.pos.copy(cen('brain')); if (DET.kidneys) DET.kidneys.pos.copy(cen('kidney_l')); if (DET.gyn) DET.gyn.pos.copy(cen(HRA.files.uterus ? 'uterus' : 'bladder'));
   const L = {cerebro:'brain', pulmones:'lung', heart:'heart', higado:'liver', bazo:'spleen', rinones:'kidney_l', pancreas:'pancreas', intestino_g:'large_int', intestino_d:'small_int', vejiga:'bladder', utero:'uterus'};
+  if (SEX === 'hombre') { const u = BLBL.find(l => l.id === 'utero'); if (u && HRA.files.prostate) { u.id = 'prostata'; u.o.copy(cen('prostate')); } }
   BLBL.forEach(l => { if (L[l.id] && HRA.files[L[l.id]]) { const c = cen(L[l.id]); l.o.copy(c); } });
+  drawLabels();
   bodyPick.forEach(o => { if (!['estomago'].includes(o.userData.id) && o.userData.id !== 'heart') o.visible = false; });
   body.children.forEach(c => { if (c.material === vesA || c.material === vesV) c.visible = false; });
   applyState();
@@ -2005,7 +2023,7 @@ d.steps = [
   {ids:['venas'], c:'#6680f5', n:'Regresa por las venas', x:'La sangre ya usada se junta en canales grandes llamados senos venosos y baja por las yugulares.'},
   {ids:['isq'], c:'#f1c27a', n:'Si una arteria se tapa', x:'Un coágulo o una placa bloquea una arteria y la zona que ella riega se queda sin oxígeno.'},
   {ids:['hem'], c:'#f1c27a', n:'Si una arteria se rompe', x:'La sangre sale dentro del cerebro o a su alrededor y daña el tejido por presión.'},
-  {ids:['alarma'], c:'#4fc3b8', n:'Actuar rápido salva cerebro', x:'Cada minuto sin tratamiento se pierden millones de neuronas.'}
+  {ids:['alarma'], c:'#3d8bff', n:'Actuar rápido salva cerebro', x:'Cada minuto sin tratamiento se pierden millones de neuronas.'}
 ];
 d.labels = []; d.walls = [];
 const caseG = new THREE.Group(); d.g.add(caseG);
@@ -2134,7 +2152,7 @@ window.openOrgan = function openOrgan(key) {
     // el órgano en el cuerpo viene girado y escalado con el cuerpo: copiamos solo la rotación del cuerpo
     const w = new THREE.Group(); w.quaternion.copy(hraG.quaternion); w.add(c);
     fit(w, startBox);
-    regParts(c, m => m.userData.hra?.es);
+    regParts(c, m => (key === 'prostate' && (PROS[(m.name || '').replace(/^VH_M_/, '')] || PROS[(m.parent?.name || '').replace(/^VH_M_/, '')])) || m.userData.hra?.es);
   }
   if (state.mode === 'organ') { detShow(d, 'intro'); drawLabels(); } else setMode('organ');
 };
@@ -2179,7 +2197,7 @@ $('bpm').addEventListener('input', e => { state.bpm = +e.target.value; $('bpmV')
 const LABELS = ['ad','vd','ai','vi','aorta','pulmonar','vcs','vci','vpulm','coronarias','tabique','tricuspide','pvalv','mitral','aortica','electrico'];
 const inside = new Set(['tabique','tricuspide','pvalv','mitral','aortica','electrico']);
 function drawLabels() {
-  if (state.mode === 'body') { $('labels').innerHTML = state.labels ? '<svg id="lines" width="100%" height="100%" style="position:absolute;inset:0">' + BLBL.map((l, i) => `<line data-l="${i}" stroke="#bcd6df" stroke-opacity=".6" stroke-width="1"/><circle data-c="${i}" r="3" fill="#bcd6df"/>`).join('') + '</svg>' + BLBL.map((l, i) => `<div class="lbl ${l.side > 0 ? 'r' : 'l'}" data-b="${i}">${esc(BINFO[l.id].n)}</div>`).join('') : ''; return; }
+  if (state.mode === 'body') { $('labels').innerHTML = state.labels ? '<svg id="lines" width="100%" height="100%" style="position:absolute;inset:0">' + BLBL.map((l, i) => `<line data-l="${i}" stroke="#9cc4ff" stroke-opacity=".6" stroke-width="1"/><circle data-c="${i}" r="3" fill="#9cc4ff"/>`).join('') + '</svg>' + BLBL.map((l, i) => `<div class="lbl ${l.side > 0 ? 'r' : 'l'}" data-b="${i}">${esc(BINFO[l.id].n)}</div>`).join('') : ''; return; }
   if (DET[state.mode]) { const d = DET[state.mode]; $('labels').innerHTML = d.labels.filter(id => state.labels && (state.cut || !d.inside.has(id))).map(id => `<div class="lbl${d.inside.has(id) ? ' v' : ''}" data-g="${id}">${esc(d.info[id].n)}</div>`).join(''); return; }
   if (state.mode === 'lungs') { $('labels').innerHTML = LLABELS.filter(id => state.labels && (state.cut || !linside.has(id))).map(id => `<div class="lbl${linside.has(id) ? ' v' : ''}" data-k="${id}">${esc(LINFO[id].n)}</div>`).join(''); return; }
   $('labels').innerHTML = LABELS.filter(id => state.labels && (state.cut || !inside.has(id)))
@@ -2590,12 +2608,17 @@ let lastFocus = null;
 function openEx() { lastFocus = document.activeElement; dlg.hidden = false; requestAnimationFrame(() => dlg.classList.add('in')); if (EX.screen === 'q' || EX.screen === 'res') render(); else { EX.screen = 'setup'; render(); } $('exClose').focus(); }
 function closeEx() { dlg.classList.remove('in'); setTimeout(() => { dlg.hidden = true; }, 180); lastFocus?.focus?.(); }
 $('chipExam').addEventListener('click', openEx); $('examTop').addEventListener('click', openEx);
+// Cuerpo de mujer o de hombre: se guarda y se recarga la página con el otro atlas
+document.querySelectorAll('.sexSeg button').forEach(b => { b.setAttribute('aria-checked', b.dataset.sx === SEX);
+  b.addEventListener('click', () => { if (b.dataset.sx === SEX) return; try { localStorage.setItem('corpus-cuerpo', b.dataset.sx); } catch (e) {}
+    const u = new URL(location.href); u.searchParams.set('cuerpo', b.dataset.sx); $('loading').classList.remove('done'); setTimeout(() => location.href = u.toString(), 120); }); });
 // Menú lateral de sistemas (computadora ancha)
 $('side').addEventListener('click', e => { const b = e.target.closest('button[data-go]'); if (!b) return; const g = b.dataset.go;
   if (g === 'vr') return $('btnStereo').click(); if (g === 'exam') return openEx();
   if (['skeleton', 'digest', 'skin'].includes(g)) { setMode('body');
     if (g === 'skeleton') showSkeleton(); else if (g === 'digest') showBody('estomago'); else { state.skin = true; state.skel = false; applyState(); showBody('cuerpo'); }
     state.sideKey = g; syncSide(); return; }
+  if (g === 'gyn' && SEX === 'hombre' && HRA.files.prostate) { state.sideKey = null; openOrgan('prostate'); return; }
   state.sideKey = null; setMode(g); });
 function syncSide() { const m = state.mode; let k = m;
   if (m === 'body') k = state.skel ? 'skeleton' : (state.sideKey === 'digest' || state.sideKey === 'skin') ? state.sideKey : 'body';
