@@ -1787,7 +1787,7 @@ hraG.add(hraSkinG, hraBoneG, hraVesG); hraG.scale.setScalar(2.58); hraG.position
 const SEX = (() => { const q = new URLSearchParams(location.search).get('cuerpo'); if (q === 'hombre' || q === 'mujer') return q; try { return localStorage.getItem('corpus-cuerpo') || 'mujer'; } catch (e) { return 'mujer'; } })();
 const HDIR = SEX === 'hombre' ? 'models/hra_m/' : 'models/hra/';
 if (SEX === 'hombre') { hraG.scale.setScalar(2.35); hraG.position.set(0, -.2, 0); }
-document.body.classList.add('sx-' + SEX);
+document.body.classList.add('sx-' + SEX); window.__sx = SEX;
 const HFILES_F = [
   ['skin','Piel','skin'],['pelvis','Pelvis','bone'],['vertebrae','Columna vertebral','bone'],['spinal','Médula espinal','org'],
   ['heart','Corazón','org','heart','heart'],['vessels','Vasos sanguíneos','ves'],['lung','Pulmones y vías respiratorias','org','lungs','pulmones'],
@@ -2260,6 +2260,17 @@ const SIM = {
   }
 };
 const simV = {}; let simT = 0, simMats = new Map(), simFlash = null;
+// Onda de presión que sale del corazón y recorre las arterias en cada latido (se dibuja en la tarjeta gráfica)
+const SIMU = {uFront:{value:0}, uW:{value:.16}, uAmp:{value:0}, uMode:{value:0}, uT:{value:0}, uHC:{value:new THREE.Vector3()}, uCol:{value:new THREE.Color(1, .3, .2)}};
+const simPatched = new Set();
+function simPatch(m) {
+  if (simPatched.has(m)) return; simPatched.add(m);
+  m.onBeforeCompile = sh => { Object.assign(sh.uniforms, SIMU);
+    sh.vertexShader = 'varying vec3 vSimP;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vSimP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    sh.fragmentShader = 'varying vec3 vSimP; uniform float uFront, uW, uAmp, uMode, uT; uniform vec3 uHC, uCol;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>',
+      '#include <emissivemap_fragment>\n float sDd = distance(vSimP, uHC); float sA = exp(-pow((sDd - uFront) / uW, 2.0)); float sB = pow(max(0.0, sin(sDd * 9.0 - uT * 2.6)), 10.0);\n totalEmissiveRadiance += uCol * mix(sA, sB, uMode) * uAmp;'); };
+  m.customProgramCacheKey = () => 'simwave'; m.needsUpdate = true;
+}
 function simMeshesOf(keys) { const out = []; keys.forEach(k => { if (k === '__stomach') { bodyPick.filter(o => o.userData.id === 'estomago').forEach(o => out.push(o)); return; } HRA.files[k]?.traverse(o => { if (o.isMesh) out.push(o); }); }); return out; }
 function simCalc() {
   const S = SIM[state.sim], v = simV[state.sim], L = S.level(v), tf = .3 + .7 * Math.min(v.yrs, 15) / 15;
@@ -2284,7 +2295,7 @@ function simBuild() {
   const S = SIM[state.sim], v = simV[state.sim] || (simV[state.sim] = Object.fromEntries(S.sliders.map(s => [s.id, s.v])));
   $('simBox').innerHTML = `<div class="simHead"><div><span class="simRead" id="simRead"></span> <span class="simUnit" id="simUnit"></span></div><span class="simCat" id="simCat"></span></div>
   <canvas id="simCanvas" class="simCanvas" role="img"></canvas>
-  <p class="note">${state.sim === 'bp' ? 'Corte de una arteria: mira cómo la empuja cada latido y cómo se engruesa la pared con los años.' : 'Arriba, la sangre con azúcar (puntos amarillos). Abajo, una célula: la insulina (verde) abre la puerta para que el azúcar entre.'}</p>
+  <p class="note">${state.sim === 'bp' ? 'En el cuerpo, cada latido manda una onda de presión por las arterias: más alta y brillante con más presión, y más rápida si las arterias están rígidas. Aquí, el corte de una arteria: mira cómo la empuja cada latido y cómo se engruesa la pared con los años.' : 'En el cuerpo, el brillo amarillo que corre por los vasos es el azúcar en la sangre: más intenso cuanto más alta. Arriba, la sangre con azúcar (puntos amarillos). Abajo, una célula: la insulina (verde) abre la puerta para que el azúcar entre.'}</p>
   ${S.sliders.map(s => `<label class="simSl"><span>${s.label}</span><b id="sv_${s.id}">${v[s.id]}</b><input type="range" id="s_${s.id}" min="${s.min}" max="${s.max}" step="${s.step}" value="${v[s.id]}"></label>`).join('')}
   <div class="simPresets" id="simPresets">${S.presets.map((p, i) => `<button data-i="${i}" ${p.length === 3 ? `data-sys="${p[1]}" data-dia="${p[2]}"` : `data-g="${p[1]}"`}>${p[0]}</button>`).join('')}</div>
   <h3>Qué le pasa a cada órgano</h3><div class="simOrgans" id="simOrgans"></div>
@@ -2309,12 +2320,16 @@ function simStart(k) {
   const S = SIM[k]; simMats = new Map(); S.organs.forEach(o => simMeshesOf(o.keys).forEach(m => simMats.set(m.material, o.id)));
   simMeshesOf(['vessels']).forEach(m => simMats.set(m.material, simMats.get(m.material) || 'vasos'));
   (S.steps || []).forEach(s => simMeshesOf(s.keys).forEach(m => { if (!simMats.has(m.material)) simMats.set(m.material, '_'); }));
+  simMeshesOf(['vessels']).forEach(m => simPatch(m.material));
+  if (HRA.files.heart) { const hb = new THREE.Box3().setFromObject(HRA.files.heart); hb.getCenter(SIMU.uHC.value); }
+  state.skin = false; state.bone = false; applyState();
   simBuild(); syncSide();
-  const c = CAM.body; if (c) { camFrom = {p:camera.position.clone(), t:controls.target.clone()}; camTo = {p:c.p.clone(), t:c.t.clone()}; tr = 0; }
+  const c = {p:V(.35, .55, 4.3), t:V(0, .3, 0)}; if (c) { camFrom = {p:camera.position.clone(), t:controls.target.clone()}; camTo = {p:c.p.clone(), t:c.t.clone()}; tr = 0; }
 }
 function simStop(toBody) {
-  if (!state.sim) return; state.sim = null; document.body.classList.remove('simOn'); $('infoTag').style.cssText = '';
+  if (!state.sim) return; state.sim = null; document.body.classList.remove('simOn'); SIMU.uAmp.value = 0; $('infoTag').style.cssText = '';
   simMats.forEach((_, m) => m.emissive && m.emissive.setHex(0)); simMats = new Map(); simFlash = null;
+  state.skin = true; state.bone = true; applyState();
   if (toBody) showBody('cuerpo'); syncSide();
 }
 function simPick(key) {
@@ -2329,6 +2344,12 @@ function simTick(dt) {
   if (!state.sim || state.mode !== 'body') return; simT += dt;
   const {v, L, dmg} = simCalc(), hr = state.sim === 'bp' ? (L < 0 ? 95 : 70 + Math.max(0, L - 2) * 8) : (L < 0 ? 105 : 72);
   const ph = (simT * hr / 60) % 1, beat = Math.exp(-ph * 7) + .35 * Math.exp(-Math.max(0, ph - .3) * 9) * (ph > .3);
+  // la onda: más alta con más presión y más rápida cuando las arterias están rígidas (como pasa en la vida real)
+  if (HRA.files.heart) { const hb = new THREE.Box3().setFromObject(HRA.files.heart); hb.getCenter(SIMU.uHC.value); }
+  SIMU.uT.value = simT;
+  if (state.sim === 'bp') { const st = dmg.arterias || 0, reach = 2.6 * (.8 + .7 * st); SIMU.uMode.value = 0; SIMU.uFront.value = ph * reach; SIMU.uW.value = .12 + .1 * Math.max(0, (v.sys - 90) / 130);
+    SIMU.uAmp.value = L < 0 ? .8 : 1.2 + 3.2 * Math.max(0, (v.sys - 90) / 130); SIMU.uCol.value.set(['#7aa8ff', '#ff7a5a', '#ff9a3a', '#ff7a3a', '#ff4a3a', '#ff2a4a'][L + 1]); }
+  else { SIMU.uMode.value = 1; SIMU.uAmp.value = Math.max(.4, Math.min(3, (v.g - 40) / 90)); SIMU.uCol.value.set(L < 0 ? '#7aa8ff' : '#ffd54a'); }
   simMats.forEach((id, m) => { if (!m.emissive) return; const d = dmg[id] ?? 0;
     if (id === 'arterias' || id === 'vasos') { const p = state.sim === 'bp' ? Math.min(1.4, (v.sys - 70) / 110) : Math.min(1, (v.g - 70) / 230);
       if (state.sim === 'bp') _ec.setRGB(.35 * p * beat + .25 * d, .02 * beat, 0); else _ec.setRGB(.3 * Math.max(0, p) + .1 * beat, .22 * Math.max(0, p), 0); }
@@ -2401,7 +2422,7 @@ function applyState() {
   $('modeTitle').textContent = {body:'Cuerpo humano', heart:'Corazón', lungs:'Pulmones', brain:'Cerebro', kidneys:'Riñones', gyn:'Ginecología', caso:'Caso clínico', caso2:'Caso clínico', caso3:'Caso clínico', organ:'Explorar órgano'}[state.mode];
   document.querySelectorAll('.nav').forEach(b => b.setAttribute('aria-current', b.classList.contains('on') ? 'page' : 'false'));
 
-  document.body.className = 'm-' + state.mode;
+  document.body.className = 'm-' + state.mode + (state.sim ? ' simOn' : '') + (window.__sx ? ' sx-' + window.__sx : '') + (document.body.classList.contains('intro') ? ' intro' : '');
   $('chipBody').classList.toggle('on', state.mode === 'body'); $('chipHeart').classList.toggle('on', state.mode === 'heart');
   document.querySelectorAll('.nav').forEach(b => b.setAttribute('aria-current', b.classList.contains('on') ? 'page' : 'false'));
   moveInd();
