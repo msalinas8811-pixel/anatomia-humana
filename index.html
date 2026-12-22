@@ -101,7 +101,7 @@ body:not(.m-body) .mb,body:not(.m-heart) .mh,body:not(.m-lungs) .ml,body:not(.m-
 .vtools .tip{position:absolute;right:56px;padding:4px 9px;border-radius:8px;background:rgba(6,16,34,.92);border:1px solid var(--line2);font-size:12px;font-weight:600;white-space:nowrap;opacity:0;transform:translateX(4px);transition:opacity 150ms ease,transform 150ms var(--ease-out);pointer-events:none}
 .vtools button{position:relative}
 @media (hover:hover) and (pointer:fine){.vtools button:hover .tip{opacity:1;transform:none}}
-@media (max-width:1023px){.vtools{right:10px;top:46%;gap:6px}.vtools button{width:40px;height:40px}.vtools .zoom{display:none}}
+@media (max-width:1023px){.vtools{right:8px;top:58%;gap:5px}.vtools button{width:40px;height:40px}.vtools .zoom{display:none}}
 #stage.stereo .vtools{display:none}
 /* tarjeta de información */
 #info{padding:18px 18px 16px;border-radius:20px;border:1px solid var(--line2);box-shadow:0 0 0 1px rgba(56,140,255,.08),0 0 32px rgba(56,140,255,.12);background:linear-gradient(160deg,rgba(56,140,255,.08),rgba(255,255,255,.015) 45%)}
@@ -781,7 +781,7 @@ flow([V(-1.2,0.45,-0.8),V(-0.3,0.45,-0.68),...leftIn,V(-0.25,2.0,0),V(-0.38,2.4,
 const body = new THREE.Group(); world.add(body);
 const bodyPick = [], organMats = [], boneMats = [], BLBL = [];
 const HP = V(0.04, 0.78, 0.08), HS = 0.14, ORIGIN = V(0, 0, 0);
-const CAM = {body:{p:V(0.25, 0.35, 6.1), t:V(0, -0.12, 0)}, heart:{p:V(0.4, 0.5, 6.2), t:V(0, 0.25, 0)}, lungs:{p:V(0.8, 0.5, 8.0), t:V(0.6, 0.3, 0)}};
+const CAM = {body:matchMedia('(max-width:1023px)').matches ? {p:V(0.25, 0.95, 6.6), t:V(0, 0.48, 0)} : {p:V(0.25, 0.35, 6.1), t:V(0, -0.12, 0)}, heart:{p:V(0.4, 0.5, 6.2), t:V(0, 0.25, 0)}, lungs:{p:V(0.8, 0.5, 8.0), t:V(0.6, 0.3, 0)}};
 const BINFO = {
   ojos:{n:'Ojos',t:'Órgano de los sentidos',c:'',x:'Captan la luz y la convierten en señales para el cerebro. La córnea y el cristalino enfocan la imagen sobre la retina, que la envía por el nervio óptico.',f:['Cada ojo mide unos 24 mm','La retina tiene unos 120 millones de bastones y 6 millones de conos','La presión alta y la diabetes dañan primero los vasos de la retina']},
   prostata:{n:'Próstata',t:'Sistema reproductor masculino',c:'',x:'Glándula del tamaño de una nuez que rodea la uretra debajo de la vejiga. Produce parte del líquido del semen.',f:['Pesa unos 20 a 25 gramos en el adulto','La mayoría de los cánceres de próstata nacen en la zona periférica','Con la edad suele crecer la zona de transición (hiperplasia benigna)']},
@@ -948,11 +948,13 @@ function setBodyFade(f) {
   const sd = state.sim && state.mode === 'body';
   organMats.forEach(m => { const o2 = sd && !simMats.has(m) ? of * .2 : of; m.opacity = o2; m.depthWrite = o2 > .9; m.transparent = o2 < .99; });
 }
+// En pantallas verticales (celular) la cámara se aleja un poco para que el órgano quepa completo
+function fitCam(mode) { const c = CAM[mode]; if (!c || mode === 'body' || camera.aspect >= .85) return c; const k = Math.min(2.1, .95 / camera.aspect); return {p:c.t.clone().add(c.p.clone().sub(c.t).multiplyScalar(k)), t:c.t.clone()}; }
 function setMode(mode) {
   state.skel = false; if (mode !== 'body' && state.sim) simStop(false);
   if (state.mode === mode && tr >= 1) return;
   state.mode = mode;
-  camFrom = {p:camera.position.clone(), t:controls.target.clone()}; camTo = CAM[mode]; tr = 0; focus = null;
+  camFrom = {p:camera.position.clone(), t:controls.target.clone()}; camTo = fitCam(mode); tr = 0; focus = null;
   $('infoGo').style.display = 'none';
   controls.minDistance = mode === 'body' ? 1.2 : 1.6;
   applyState();
@@ -2431,7 +2433,7 @@ function applyState() {
   $('chipBrain').classList.toggle('on', state.mode === 'brain'); $('chipGyn').classList.toggle('on', state.mode === 'gyn'); setPressed('tPlay', state.play); $('chipKid').classList.toggle('on', state.mode === 'kidneys');
   setPressed('tSignal', state.signal); setPressed('tLobes', state.lobes); setPressed('tFilter', state.filter);
   for (const k in DET) { const d = DET[k], c = state.cut && state.mode === k; if (d.cutFn) d.cutFn(c); else d.walls.forEach(w => { w.material.opacity = c ? .15 : 1; w.material.depthWrite = !c; }); }
-  $('modeTitle').textContent = {body:'Cuerpo humano', heart:'Corazón', lungs:'Pulmones', brain:'Cerebro', kidneys:'Riñones', gyn:'Ginecología', caso:'Caso clínico', caso2:'Caso clínico', caso3:'Caso clínico', organ:'Explorar órgano'}[state.mode];
+  $('modeTitle').textContent = {body:'Cuerpo humano', heart:'Corazón', lungs:'Pulmones', brain:'Cerebro', kidneys:'Riñones', gyn:'Ginecología', caso:'Caso clínico', caso2:'Caso clínico', caso3:'Caso clínico', organ:'Explorar'}[state.mode];
   document.querySelectorAll('.nav').forEach(b => b.setAttribute('aria-current', b.classList.contains('on') ? 'page' : 'false'));
 
   document.body.className = 'm-' + state.mode + (state.sim ? ' simOn' : '') + (window.__sx ? ' sx-' + window.__sx : '') + (document.body.classList.contains('intro') ? ' intro' : '');
@@ -2524,6 +2526,7 @@ renderer.domElement.addEventListener('pointerup', e => {
       if (h.mode) { setMode(h.mode); return; }
       if (['pelvis', 'vertebrae', 'skeleton'].includes(h.key)) { showSkeleton(); return; }
       if (h.key !== 'skin') { openOrgan(h.key); return; }
+      if (world.worldToLocal(hh[0].point.clone()).y > 1.42) { openOrgan('cabeza'); return; }   // tocar la cabeza abre el cráneo
       return; }
   }
   if (state.mode === 'body') {
@@ -2892,7 +2895,7 @@ $('vIn').addEventListener('click', () => zoomBy(.72));
 const panY = k => { const t = controls.target.clone(), dd = camera.position.distanceTo(t) * .16 * k, up = V(0, dd, 0); camFly(camera.position.clone().add(up), t.add(up)); };
 $('vUp').addEventListener('click', () => panY(1)); $('vDown').addEventListener('click', () => panY(-1));
 addEventListener('keydown', e => { if (e.target.closest && e.target.closest('input,textarea,[role=slider]')) return; if (e.key === 'PageUp') panY(1); if (e.key === 'PageDown') panY(-1); }); $('vOut').addEventListener('click', () => zoomBy(1.38));
-$('vReset').addEventListener('click', () => { const c = CAM[state.mode]; if (c) camFly(c.p.clone(), c.t.clone()); controls.autoRotate = false; $('vRot').setAttribute('aria-pressed', false); });
+$('vReset').addEventListener('click', () => { const c = fitCam(state.mode); if (c) camFly(c.p.clone(), c.t.clone()); controls.autoRotate = false; $('vRot').setAttribute('aria-pressed', false); });
 if (!document.documentElement.requestFullscreen) $('vFull').hidden = true;
 $('vFull').addEventListener('click', () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}));
 $('exClose').addEventListener('click', closeEx);
