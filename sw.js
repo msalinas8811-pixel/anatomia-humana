@@ -1,6 +1,6 @@
 // Guarda la app para que funcione sin conexión. La página siempre se pide primero a internet,
 // así cada visita trae la versión más nueva; si no hay conexión, se usa la copia guardada.
-const CACHE = 'corpus-v11';
+const CACHE = 'corpus-v12';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './models/heart.glb',
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
   'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js',

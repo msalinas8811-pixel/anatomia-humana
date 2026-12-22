@@ -217,7 +217,7 @@ body.intro .top{opacity:0}
   <div class="top">
     <button id="back" class="md"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Cuerpo</button>
     <h1 id="modeTitle">Cuerpo humano</h1>
-    <p class="hint">Arrastra para girar, pellizca para acercar, toca una parte</p>
+    <p class="hint">Gira arrastrando, acerca con la rueda, sube o baja con clic derecho</p>
     <button id="examTop" class="examTop" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 3.5V5h6V3.5M8.5 10.5l1.5 1.5 3-3M8.5 16h7"/></svg>Examen</button>
   </div>
   <button id="exitStereo">Salir del visor</button>
@@ -225,6 +225,8 @@ body.intro .top{opacity:0}
     <button id="vRot" aria-pressed="false" aria-label="Girar solo 360°"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg><span class="tip">Girar 360°</span></button>
     <button id="vIn" class="zoom" aria-label="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4M11 8.3v5.4M8.3 11h5.4"/></svg><span class="tip">Acercar</span></button>
     <button id="vOut" class="zoom" aria-label="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4M8.3 11h5.4"/></svg><span class="tip">Alejar</span></button>
+    <button id="vUp" aria-label="Subir la vista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg><span class="tip">Subir</span></button>
+    <button id="vDown" aria-label="Bajar la vista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="tip">Bajar</span></button>
     <button id="vReset" aria-label="Volver a la vista inicial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/><circle cx="12" cy="12" r="1.6"/></svg><span class="tip">Vista inicial</span></button>
     <button id="vFull" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/></svg><span class="tip">Pantalla completa</span></button>
   </div>
@@ -638,7 +640,7 @@ const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 100);
 camera.position.set(0.4, 0.5, 6.2);
 const controls = new THREE.OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.target.set(0, 0.25, 0);
-controls.minDistance = 2.2; controls.maxDistance = 12; controls.enablePan = false;
+controls.minDistance = 2.2; controls.maxDistance = 12; controls.enablePan = true; controls.screenSpacePanning = true; controls.panSpeed = .8;
 const stereo = new THREE.StereoEffect(renderer);
 scene.add(new THREE.HemisphereLight(0xffe6e6, 0x2a0a0a, 0.75));
 const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(3, 4, 5); scene.add(key);
@@ -2641,6 +2643,10 @@ renderer.setAnimationLoop(() => {
   if (intro < 1) { intro = Math.min(1, intro + dt / 2.4); camera.position.lerpVectors(camStart, camEnd, ease(intro)); }
   if (focus) { controls.target.lerp(focus, 0.08); if (controls.target.distanceTo(focus) < 0.01) focus = null; }
   controls.update();
+  // El modelo siempre queda centrado: solo se puede subir y bajar (arrastrar con dos dedos o clic derecho, o con los botones)
+  if (tr >= 1 && intro >= 1 && CAM[state.mode]) { const c = CAM[state.mode].t, tg = controls.target, rng = state.mode === 'body' ? [2.4, 2.1] : [1.3, 1.3];
+    const ny = Math.min(c.y + rng[1], Math.max(c.y - rng[0], tg.y)), d = V(c.x - tg.x, ny - tg.y, c.z - tg.z);
+    if (d.lengthSq() > 1e-8) { tg.add(d); camera.position.add(d); } }
   if (stereoOn) stereo.render(scene, camera);
   else { renderer.render(scene, camera); placeLabels(); }
 });
@@ -2871,7 +2877,10 @@ controls.autoRotateSpeed = 1.4;
 $('vRot').addEventListener('click', () => { controls.autoRotate = !controls.autoRotate; $('vRot').setAttribute('aria-pressed', controls.autoRotate); });
 const camFly = (p, t) => { camFrom = {p:camera.position.clone(), t:controls.target.clone()}; camTo = {p, t}; tr = 0; };
 const zoomBy = f => { const t = controls.target.clone(), off = camera.position.clone().sub(t), dd = Math.min(Math.max(off.length() * f, controls.minDistance || .3), controls.maxDistance || 40); camFly(t.clone().add(off.setLength(dd)), t); };
-$('vIn').addEventListener('click', () => zoomBy(.72)); $('vOut').addEventListener('click', () => zoomBy(1.38));
+$('vIn').addEventListener('click', () => zoomBy(.72));
+const panY = k => { const t = controls.target.clone(), dd = camera.position.distanceTo(t) * .16 * k, up = V(0, dd, 0); camFly(camera.position.clone().add(up), t.add(up)); };
+$('vUp').addEventListener('click', () => panY(1)); $('vDown').addEventListener('click', () => panY(-1));
+addEventListener('keydown', e => { if (e.target.closest && e.target.closest('input,textarea,[role=slider]')) return; if (e.key === 'PageUp') panY(1); if (e.key === 'PageDown') panY(-1); }); $('vOut').addEventListener('click', () => zoomBy(1.38));
 $('vReset').addEventListener('click', () => { const c = CAM[state.mode]; if (c) camFly(c.p.clone(), c.t.clone()); controls.autoRotate = false; $('vRot').setAttribute('aria-pressed', false); });
 if (!document.documentElement.requestFullscreen) $('vFull').hidden = true;
 $('vFull').addEventListener('click', () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}));
