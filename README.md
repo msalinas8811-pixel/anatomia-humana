@@ -87,6 +87,8 @@ git push -u origin main
 - **`models/casos/cm0114.glb`**: modelo CM0114 de NIH 3D (tomografía de tórax y abdomen). Se usa como segundo caso clínico y como esqueleto del tronco. Confirma su licencia en la página del modelo. Fue convertido de X3D a GLB y simplificado.
 - **Modelos realistas de pulmones, cerebro, riñón y estómago** (`models/lung_real.glb`, `models/brain_real.glb`, `models/kidney_real.glb`, `models/stomach_real.glb`): descargados por el autor de bibliotecas públicas de modelos 3D y simplificados para la web. Confirma la licencia de cada uno en su página de origen y da el crédito que pida (los modelos de Sketchfab suelen pedir atribución).
 - **`models/hra_m/`**: cuerpo masculino del Atlas de Referencia Humano (HuBMAP CCF, VH Male v1.2), licencia CC BY 4.0. Se elige con el botón Mujer / Hombre o con `?cuerpo=hombre` en la dirección.
+- **`models/head.glb`** (cabeza con cráneo, ojos y dientes) y **`models/encefalo.glb`** (encéfalo y médula espinal): aportados por el autor desde bibliotecas públicas de modelos 3D. Confirma su licencia en la página de origen.
+- **Ojos (`models/hra/eye_*.glb`, `models/hra_m/eye_*.glb`)**: Atlas de Referencia Humano, CC BY 4.0.
 - **`models/prostate.glb`**: próstata del cuerpo masculino del Atlas de Referencia Humano (HuBMAP), licencia CC BY 4.0.
 - **`models/casos/stroke.glb`**: vasos del cerebro de un caso de ataque cerebral, de NIH 3D. Confirma su licencia en la página del modelo. Fue simplificado para la web.
 
